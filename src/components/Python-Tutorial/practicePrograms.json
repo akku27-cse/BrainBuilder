@@ -14,7 +14,79 @@
     "description": "Write a Python function to add two numbers and return the result.",
     "difficulty": "easy",
     "category": "basic",
-    "solution": "def add(a, b):\n    return a + b",
-    "explanation": "This function takes two arguments and returns their sum."
+    "solution": "def add(a, b):\n    return a + b\n\nprint(add(7, 5))",
+    "explanation": "The function returns a value that the caller can print or use in another expression. Here it prints 12."
+  },
+  {
+    "id": 3,
+    "title": "Split into teams",
+    "description": "Divide 23 students into teams of five. Print the number of complete teams and how many students remain.",
+    "difficulty": "easy",
+    "category": "arithmetic",
+    "solution": "students = 23\nsize = 5\nprint(students // size, students % size)",
+    "explanation": "Floor division counts the 4 complete teams. The remainder operator gives the 3 students left over."
+  },
+  {
+    "id": 4,
+    "title": "Count rainy days",
+    "description": "Count the days with positive rainfall in [0, 4, 2, 0, 8].",
+    "difficulty": "easy",
+    "category": "loops",
+    "solution": "rain = [0, 4, 2, 0, 8]\nwet = 0\nfor amount in rain:\n    if amount > 0:\n        wet += 1\nprint(wet)",
+    "explanation": "A positive amount increments the counter once, regardless of the amount of rain. The result is 3."
+  },
+  {
+    "id": 5,
+    "title": "Keep unique names in order",
+    "description": "Remove duplicates from Ava, Leo, Ava, Mia and Leo, preserving the order of the first occurrences.",
+    "difficulty": "medium",
+    "category": "collections",
+    "solution": "names = ['Ava', 'Leo', 'Ava', 'Mia', 'Leo']\nseen = set()\nunique = []\nfor name in names:\n    if name not in seen:\n        seen.add(name)\n        unique.append(name)\nprint(', '.join(unique))",
+    "explanation": "The set tracks membership while the list preserves the order of first appearance. The output is Ava, Leo, Mia."
+  },
+  {
+    "id": 6,
+    "title": "Group titles by initial",
+    "description": "Group the titles Dune, Emma and Dracula by their initial letter. Preserve the order of titles inside each group.",
+    "difficulty": "medium",
+    "category": "dictionaries",
+    "solution": "titles = ['Dune', 'Emma', 'Dracula']\ngroups = {}\nfor title in titles:\n    groups.setdefault(title[0], []).append(title)\nfor initial, books in groups.items():\n    print(initial, ', '.join(books))",
+    "explanation": "setdefault creates a list for a new initial and returns the existing list on a repeat. D groups Dune and Dracula, and E groups Emma."
+  },
+  {
+    "id": 7,
+    "title": "Read valid scores",
+    "description": "Given the strings \"90\", \"absent\", \"70\" and \"101\", print the mean of valid integer scores from 0 to 100. Handle an empty result.",
+    "difficulty": "medium",
+    "category": "exceptions",
+    "solution": "scores = []\nfor raw in ['90', 'absent', '70', '101']:\n    try:\n        score = int(raw)\n    except ValueError:\n        continue\n    if 0 <= score <= 100:\n        scores.append(score)\nprint(sum(scores) / len(scores) if scores else 'No scores')",
+    "explanation": "The conversion skips absent and the range check rejects 101. The remaining two scores average 80.0. The conditional expression avoids division by zero."
+  },
+  {
+    "id": 8,
+    "title": "Track borrowed books",
+    "description": "Create a Shelf class with a borrow method. It should return a book title until the shelf is empty, then return None. Borrow the last title first.",
+    "difficulty": "medium",
+    "category": "classes",
+    "solution": "class Shelf:\n    def __init__(self, titles):\n        self.titles = list(titles)\n\n    def borrow(self):\n        if self.titles:\n            return self.titles.pop()\n        return None\n\nshelf = Shelf(['Dune', 'Emma'])\nfor _ in range(3):\n    print(shelf.borrow())",
+    "explanation": "Each shelf copies its initial list. pop removes and returns the last item, so the calls print Emma, Dune and None in that order."
+  },
+  {
+    "id": 9,
+    "title": "Generate batches",
+    "description": "Build a generator that groups any iterable into batches of a positive integer size. Keep the last incomplete batch. Group the numbers 1 through 7 in threes.",
+    "difficulty": "hard",
+    "category": "generators",
+    "solution": "def batches(items, size):\n    if size < 1:\n        raise ValueError('Size must be positive')\n    batch = []\n    for item in items:\n        batch.append(item)\n        if len(batch) == size:\n            yield batch\n            batch = []\n    if batch:\n        yield batch\n\nfor group in batches(range(1, 8), 3):\n    print(group)",
+    "explanation": "The generator builds one list at a time. A fresh list after each yield keeps previously emitted groups intact. The groups are [1, 2, 3], [4, 5, 6] and [7]."
+  },
+  {
+    "id": 10,
+    "title": "Find the longest unique stretch",
+    "description": "Return the length of the longest substring with no repeated characters. Process \"abcabcbb\" in one pass.",
+    "difficulty": "hard",
+    "category": "algorithms",
+    "solution": "def longest_unique(text):\n    last = {}\n    left = best = 0\n    for right, char in enumerate(text):\n        if char in last:\n            left = max(left, last[char] + 1)\n        last[char] = right\n        best = max(best, right - left + 1)\n    return best\n\nprint(longest_unique('abcabcbb'))",
+    "explanation": "The window begins just after the most recent conflicting occurrence. max prevents the left edge from moving backward. The longest length is 3, and each input position is visited once."
   }
 ]

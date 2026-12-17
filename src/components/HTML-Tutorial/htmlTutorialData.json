@@ -1,13 +1,155 @@
 {
-  "HTML HOME": { "notes": "Explore the different sections to learn about HTML concepts, syntax, and best practices." },
-  "HTML Intro": { "notes": "HTML stands for HyperText Markup Language and is the standard markup language for creating web pages." },
-  "HTML Syntax": { "notes": "HTML elements are represented by tags such as <p>, <a>, <div>, etc." },
-  "HTML Elements": { "notes": "Elements are the building blocks of HTML pages." },
-  "HTML Attributes": { "notes": "Attributes provide additional information about elements." },
-  "HTML Headings": { "notes": "Headings are defined with <h1> to <h6> tags." },
-  "HTML Paragraphs": { "notes": "Paragraphs are defined with the <p> tag." },
-  "HTML Links": { "notes": "Links are defined with the <a> tag." },
-  "HTML Images": { "notes": "Images are defined with the <img> tag." },
-  "HTML Lists": { "notes": "Lists can be ordered (<ol>) or unordered (<ul>)." },
-  "HTML Tables": { "notes": "Tables are defined with the <table> tag." }
+  "HTML HOME": {
+    "section": "Basics",
+    "icon": "home",
+    "description": "HTML gives web content structure. Build a tiny reading list to see how the browser turns markup into a page.",
+    "example": "<h1>Reading list</h1>\n<p>Next up: The Time Machine</p>",
+    "output": "Reading list\nNext up: The Time Machine",
+    "explanation": "The heading names the page. The paragraph below it contains the next book to read.",
+    "notes": "Save this as index.html and open it in a browser. The next lesson shows where these elements belong in a full document."
+  },
+  "HTML Intro": {
+    "section": "Basics",
+    "icon": "information",
+    "description": "HTML stands for HyperText Markup Language. Start a document with a doctype, a language, metadata and a body.",
+    "example": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\"\n      content=\"width=device-width, initial-scale=1\">\n    <title>Book club</title>\n  </head>\n  <body>\n    <h1>Reading list</h1>\n  </body>\n</html>",
+    "output": "Browser tab: Book club\nPage heading: Reading list",
+    "explanation": "The doctype enables standards mode. The head describes the document, and the body holds the content people see.",
+    "notes": "Set lang to the language of the page to help screen readers pronounce its text."
+  },
+  "HTML Syntax": {
+    "section": "Basics",
+    "icon": "code-tags",
+    "description": "A start tag and an end tag enclose the contents of most elements.",
+    "example": "<p>Bring a <strong>signed</strong> form.</p>\n<p>Room A &amp; Room B</p>",
+    "output": "Bring a signed form.\nRoom A & Room B",
+    "explanation": "The strong element marks a word as important inside the paragraph. Close the inner element first. The character reference &amp; represents a literal ampersand.",
+    "notes": "Use &lt; and &gt; to show angle brackets as text."
+  },
+  "HTML Elements": {
+    "section": "Basics",
+    "icon": "shape-outline",
+    "description": "Choose elements that express the role of the content. An article can group a heading, text and a divider.",
+    "example": "<article>\n  <h2>Club news</h2>\n  <p>We have a new venue.</p>\n  <hr>\n  <p>Our next book arrives Friday.</p>\n</article>",
+    "output": "An article with a heading and two paragraphs separated by a thematic break.",
+    "explanation": "The article groups related information. The hr element marks a change of topic.",
+    "notes": "Void elements such as hr, br and img have no end tag."
+  },
+  "HTML Attributes": {
+    "section": "Basics",
+    "icon": "tag-outline",
+    "description": "Attributes add information or behavior in the opening tag.",
+    "example": "<p id=\"notice\" class=\"status urgent\">\n  Registration ends today.\n</p>\n<button type=\"button\" disabled>Booked</button>",
+    "output": "Registration ends today.\nA disabled Booked button.",
+    "explanation": "The id identifies this paragraph. Its class attribute assigns two reusable names. The disabled attribute prevents the button from being activated.",
+    "notes": "A boolean attribute is true when present. Remove disabled to re-enable the button."
+  },
+  "HTML Headings": {
+    "section": "Content and media",
+    "icon": "format-header-1",
+    "description": "Heading levels h1 through h6 organize a page into sections and subsections.",
+    "example": "<h1>Book club</h1>\n<h2>Meetings</h2>\n<h3>April</h3>\n<h2>Members</h2>",
+    "output": "Book club\n  Meetings\n    April\n  Members",
+    "explanation": "April belongs to Meetings. Members starts a new section at the same level as Meetings.",
+    "notes": "Choose levels by structure. Use CSS to change the size of a heading."
+  },
+  "HTML Paragraphs": {
+    "section": "Content and media",
+    "icon": "format-paragraph",
+    "description": "Use a paragraph for each distinct thought. A line break can separate lines of an address or poem.",
+    "example": "<p>Meet us at the library.</p>\n<p>City Library<br>12 Oak Lane</p>",
+    "output": "Meet us at the library.\n\nCity Library\n12 Oak Lane",
+    "explanation": "The second paragraph contains a line break. In ordinary text, the browser collapses runs of spaces and line breaks into one space.",
+    "notes": "Control spacing between paragraphs with CSS margins."
+  },
+  "HTML Links": {
+    "section": "Content and media",
+    "icon": "link",
+    "description": "An anchor with an href lets people open another page or jump to a named part of this one.",
+    "example": "<a href=\"books.html\">Browse books</a>\n<a href=\"#hours\">Opening hours</a>\n<h2 id=\"hours\">Opening hours</h2>",
+    "output": "Two links. The second jumps to the Opening hours heading.",
+    "explanation": "The browser resolves books.html relative to the page URL. A leading # points to an id within the document.",
+    "notes": "Give every destination a unique id and use link text that describes where it goes."
+  },
+  "HTML Images": {
+    "section": "Content and media",
+    "icon": "image-outline",
+    "description": "An image needs a source and a suitable text alternative. The alternative depends on the purpose of the image.",
+    "example": "<img src=\"entrance.jpg\"\n     alt=\"The entrance is beside a red mailbox\"\n     width=\"640\" height=\"480\">",
+    "output": "The entrance photo appears when entrance.jpg is available. Its alternative text conveys the landmark.",
+    "explanation": "Width and height supply an aspect ratio so the browser can reserve space while the image loads.",
+    "notes": "Use alt=\"\" for purely decorative images. If an image is the only content of a link, describe the destination."
+  },
+  "HTML Lists": {
+    "section": "Page structure",
+    "icon": "format-list-bulleted",
+    "description": "Use ul for a collection and ol for steps whose sequence matters.",
+    "example": "<ul>\n  <li>Pen</li>\n  <li>Notebook</li>\n</ul>\n<ol>\n  <li>Read the chapter.</li>\n  <li>Write a summary.</li>\n</ol>",
+    "output": "• Pen\n• Notebook\n\n1. Read the chapter.\n2. Write a summary.",
+    "explanation": "Each li creates one item. The browser supplies bullets or numbers and exposes the list structure to assistive technology.",
+    "notes": "Nest a sublist inside the li it belongs to."
+  },
+  "HTML Tables": {
+    "section": "Page structure",
+    "icon": "table",
+    "description": "Use a table when row and column headings explain the meaning of each value.",
+    "example": "<table>\n  <caption>Books borrowed</caption>\n  <thead>\n    <tr><th scope=\"col\">Month</th><th scope=\"col\">Books</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">April</th><td>18</td></tr>\n  </tbody>\n</table>",
+    "output": "Books borrowed\nMonth   Books\nApril   18",
+    "explanation": "A tr groups cells into a row. The th cells identify the column and row for the data cell containing 18.",
+    "notes": "Use CSS Grid or Flexbox for page layout."
+  },
+  "HTML Landmarks": {
+    "section": "Page structure",
+    "icon": "map-marker-outline",
+    "description": "Landmarks help readers find navigation, primary content and supporting information.",
+    "example": "<header>\n  <nav aria-label=\"Books\">\n    <a href=\"#new\">New arrivals</a>\n  </nav>\n</header>\n<main>\n  <h1>Catalogue</h1>\n  <h2 id=\"new\">New arrivals</h2>\n</main>\n<footer>City Library</footer>",
+    "output": "A navigation link, the catalogue and a footer.",
+    "explanation": "The main element marks the central content. The page header and footer provide surrounding context.",
+    "notes": "Use one visible main element. Distinguish multiple navigation areas with meaningful labels."
+  },
+  "HTML Forms": {
+    "section": "Forms",
+    "icon": "form-textbox",
+    "description": "A form gathers values from controls and submits them as named fields.",
+    "example": "<form action=\"/books\" method=\"get\">\n  <label for=\"query\">Book title</label>\n  <input id=\"query\" name=\"title\" type=\"search\">\n  <button type=\"submit\">Search</button>\n</form>",
+    "output": "Entering Dune and submitting requests /books?title=Dune.",
+    "explanation": "The label points to the input id. The name determines the parameter sent to the server. GET puts the field in the URL.",
+    "notes": "The action needs a matching server endpoint to return results."
+  },
+  "HTML Form Validation": {
+    "section": "Forms",
+    "icon": "check-circle-outline",
+    "description": "Built-in validation can catch missing or malformed fields before submission.",
+    "example": "<form action=\"/join\" method=\"post\">\n  <label for=\"email\">Email (required)</label>\n  <input id=\"email\" name=\"email\"\n         type=\"email\" required>\n  <button type=\"submit\">Join</button>\n</form>",
+    "output": "The browser blocks a blank field or a value such as “reader” when the form is submitted.",
+    "explanation": "The required attribute checks that a value exists. The email input checks its format. Neither verifies that the mailbox exists.",
+    "notes": "Validate submitted data on the server as well."
+  },
+  "HTML Responsive Images": {
+    "section": "Advanced topics",
+    "icon": "image-multiple-outline",
+    "description": "Provide multiple image sources so the browser can choose a composition that fits the available space.",
+    "example": "<picture>\n  <source media=\"(min-width: 48rem)\"\n          srcset=\"library-wide.jpg\">\n  <img src=\"library-close.jpg\"\n       alt=\"Readers gathered around a table\">\n</picture>",
+    "output": "At 48rem or wider the browser selects the wide image. Smaller screens get the close view.",
+    "explanation": "The browser evaluates source elements in order. The img supplies the default source and the text alternative for the picture.",
+    "notes": "Use width descriptors and sizes on img when the same composition is available at multiple resolutions."
+  },
+  "HTML Interactive Details": {
+    "section": "Advanced topics",
+    "icon": "chevron-down",
+    "description": "Add a disclosure control with details and summary. It works with a keyboard and requires no script.",
+    "example": "<details>\n  <summary>How long is a loan?</summary>\n  <p>Three weeks.</p>\n</details>",
+    "output": "The question is visible. Activating it reveals or hides “Three weeks.”",
+    "explanation": "The first summary labels the disclosure. The browser tracks whether the content is open.",
+    "notes": "Add the open attribute to start expanded."
+  },
+  "HTML Script Loading": {
+    "section": "Advanced topics",
+    "icon": "script-text-outline",
+    "description": "Use defer on external classic scripts that need access to the parsed page.",
+    "example": "<script defer src=\"catalogue.js\"></script>\n<script defer src=\"filters.js\"></script>",
+    "output": "catalogue.js executes before filters.js after the document has been parsed.",
+    "explanation": "The browser can download both scripts as it parses the HTML. Deferred classic scripts keep their document order and run before DOMContentLoaded.",
+    "notes": "Use async for independent scripts that can run as soon as they finish downloading."
+  }
 }

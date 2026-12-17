@@ -1,55 +1,147 @@
 {
   "Introduction": {
+    "section": "Basics",
     "icon": "information",
-    "description": "React JS is a JavaScript library for building user interfaces.",
-    "notes": "React is declarative, efficient, and flexible."
+    "description": "React builds a page from small components. Each component describes what should appear for its current data.",
+    "example": "export default function App() {\n  const lessons = 3;\n  return <h1>{lessons} lessons today</h1>;\n}",
+    "output": "3 lessons today",
+    "explanation": "In a React web project, the entry point renders App inside the page. React turns the heading into a browser element. Change the number and the heading updates when App renders again.",
+    "notes": "The examples use JSX. Paste a complete example into App.jsx in a React project that uses the automatic JSX transform."
   },
   "JSX": {
+    "section": "Basics",
     "icon": "code-braces",
-    "description": "JSX is a syntax extension for JavaScript, used with React to describe UI structure.",
-    "example": "const element = <h1>Hello, world!</h1>;",
-    "notes": "JSX looks like HTML but is actually syntactic sugar for React.createElement."
+    "description": "JSX combines markup and JavaScript expressions. Use braces to insert a value or the result of a calculation.",
+    "example": "export default function App() {\n  const student = 'Lina';\n  const solved = 4;\n  return (\n    <section className=\"report\">\n      <h2>Hello, {student}!</h2>\n      <p>{solved * 5} points</p>\n    </section>\n  );\n}",
+    "output": "Hello, Lina!\n20 points",
+    "explanation": "The braces around student read a variable. The second pair multiplies the score before React renders the paragraph. className sets the HTML class.",
+    "notes": "Close each tag, including self-closing tags such as <img />. Use a fragment, <>...</>, to group siblings without adding another DOM element."
   },
   "Components": {
+    "section": "Basics",
     "icon": "cube-outline",
-    "description": "Components are the building blocks of a React app.",
-    "example": "function Welcome(props) { return <h1>Hello, {props.name}</h1>; }",
-    "notes": "Components can be functional or class-based."
+    "description": "A function component returns the elements for one part of a page. A parent can render it multiple times.",
+    "example": "function Welcome() {\n  return <h2>Welcome back!</h2>;\n}\n\nexport default function App() {\n  return (\n    <main>\n      <Welcome />\n      <p>Pick a course to continue.</p>\n    </main>\n  );\n}",
+    "output": "Welcome back!\nPick a course to continue.",
+    "explanation": "React calls App, then renders Welcome where its tag appears. Each component can be read and edited independently.",
+    "notes": "Capitalize component names so JSX distinguishes them from built-in elements such as main and p."
   },
   "Props": {
+    "section": "Basics",
     "icon": "package-variant",
-    "description": "Props are used to pass data from parent to child components.",
-    "example": "<Welcome name=\"Sara\" />",
-    "notes": "Props are read-only."
+    "description": "Props are inputs passed from a parent to a child. One component can display a different greeting for each person.",
+    "example": "function Welcome({name = 'friend'}) {\n  return <p>Hello, {name}!</p>;\n}\n\nexport default function App() {\n  return (\n    <>\n      <Welcome name=\"Sara\" />\n      <Welcome />\n    </>\n  );\n}",
+    "output": "Hello, Sara!\nHello, friend!",
+    "explanation": "Destructuring reads name from the props object. The second greeting uses the default because the parent omitted name.",
+    "notes": "Treat props as read-only. When a child needs to request an update, pass it a callback from the parent."
   },
   "State": {
+    "section": "Basics",
     "icon": "database",
-    "description": "State is used to manage data that changes over time in a component.",
-    "example": "const [count, setCount] = useState(0);",
-    "notes": "State is local to the component."
+    "description": "State is information a component remembers between renders. useState returns a value and a function that schedules an update.",
+    "example": "import {useState} from 'react';\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n  return (\n    <button onClick={() => setCount(n => n + 1)}>\n      Count: {count}\n    </button>\n  );\n}",
+    "output": "Initially: Count: 0\nAfter two clicks: Count: 2",
+    "explanation": "On each click React applies the updater to the pending count. The next render reads the updated value and displays it in the button.",
+    "notes": "Use an updater when the next state depends on the previous state. Multiple calls will then compose in order."
   },
   "Events": {
+    "section": "Basics",
     "icon": "gesture-tap",
-    "description": "Events are used to handle user interactions in React.",
-    "example": "<button onClick={handleClick}>Click me</button>",
-    "notes": "Event handlers are camelCase in React."
+    "description": "Pass a function to a React event prop to respond to a user action.",
+    "example": "import {useState} from 'react';\n\nexport default function App() {\n  const [message, setMessage] = useState('Ready');\n  function handleClick() {\n    setMessage('Saved');\n  }\n\n  return (\n    <>\n      <button onClick={handleClick}>Save</button>\n      <p role=\"status\">{message}</p>\n    </>\n  );\n}",
+    "output": "Before click: Ready\nAfter click: Saved",
+    "explanation": "React calls handleClick when the user activates Save. Passing handleClick() would call it during rendering.",
+    "notes": "Use a button for actions so keyboard users can activate them too."
+  },
+  "Conditional Rendering": {
+    "section": "Interactive pages",
+    "icon": "code-braces",
+    "description": "Choose what to display by branching on props or state. An early return is useful when the rest of a screen needs data.",
+    "example": "function Results({names}) {\n  if (names.length === 0) {\n    return <p>No matches</p>;\n  }\n  return <p>First match: {names[0]}</p>;\n}\n\nexport default function App() {\n  return <Results names={['Lea', 'Dev']} />;\n}",
+    "output": "First match: Lea",
+    "explanation": "The empty case returns before the component reads the first name. Pass an empty array to see the fallback.",
+    "notes": "When using && in JSX, put a boolean on the left. The number 0 can appear as visible text."
+  },
+  "Lists and Keys": {
+    "section": "Interactive pages",
+    "icon": "format-list-bulleted",
+    "description": "Map each record to an element and give it a stable key so React can follow the same item through sorting or deletion.",
+    "example": "const lessons = [\n  {id: 9, title: 'Props', done: true},\n  {id: 3, title: 'State', done: false},\n  {id: 6, title: 'Events', done: false},\n];\n\nexport default function App() {\n  const pending = lessons.filter(item => !item.done);\n  return (\n    <ul>\n      {pending.map(item => (\n        <li key={item.id}>{item.title}</li>\n      ))}\n    </ul>\n  );\n}",
+    "output": "• State\n• Events",
+    "explanation": "filter creates a list of incomplete lessons. map turns each into a list item. The key remains the same when a different lesson gets completed.",
+    "notes": "Keys need to be unique among siblings. Use IDs from the data when items can move."
+  },
+  "Controlled Forms": {
+    "section": "Interactive pages",
+    "icon": "form-textbox",
+    "description": "A controlled input reads its value from state. Its change handler keeps the state in sync with typing.",
+    "example": "import {useState} from 'react';\n\nexport default function App() {\n  const [name, setName] = useState('');\n  return (\n    <>\n      <label>\n        Name\n        <input value={name}\n          onChange={e => setName(e.target.value)} />\n      </label>\n      <p>Hello, {name.trim() || 'friend'}!</p>\n    </>\n  );\n}",
+    "output": "Empty field: Hello, friend!\nAfter typing Jo: Hello, Jo!",
+    "explanation": "Each change stores the exact input text. The greeting trims spaces only for display, so editing and cursor movement stay predictable.",
+    "notes": "Initialize a controlled text field with an empty string. Keep derived text such as the greeting out of state."
   },
   "Hooks": {
+    "section": "Advanced",
     "icon": "hook",
-    "description": "Hooks let you use state and other React features in functional components.",
-    "example": "useEffect(() => { /* side effect */ }, []);",
-    "notes": "Hooks are only available in functional components."
+    "description": "Hooks let function components use React features. A custom Hook packages reusable behavior and starts with the word use.",
+    "example": "import {useState} from 'react';\n\nfunction useToggle(initial) {\n  const [on, setOn] = useState(initial);\n  return [on, () => setOn(value => !value)];\n}\n\nexport default function App() {\n  const [open, toggle] = useToggle(false);\n  return (\n    <>\n      <button onClick={toggle} aria-expanded={open}>\n        Hint\n      </button>\n      {open && <p>Try using a stable key.</p>}\n    </>\n  );\n}",
+    "output": "Initially: Hint\nAfter one click: Hint and a short tip",
+    "explanation": "useToggle combines a boolean state value with its update function. A second call to useToggle in another component gets its own state.",
+    "notes": "Call Hooks at the top level of a component or custom Hook, before conditional returns. Keep them out of loops and event handlers."
   },
   "Context API": {
+    "section": "Advanced",
     "icon": "account-group",
-    "description": "Context provides a way to pass data through the component tree without having to pass props down manually at every level.",
-    "example": "const MyContext = React.createContext();",
-    "notes": "Useful for global data like themes or user info."
+    "description": "Context lets a parent provide a value to distant descendants. A component reads it with useContext.",
+    "example": "import {createContext, useContext} from 'react';\n\nconst Language = createContext('English');\n\nfunction Label() {\n  const language = useContext(Language);\n  return <p>Language: {language}</p>;\n}\n\nfunction Toolbar() {\n  return <header><Label /></header>;\n}\n\nexport default function App() {\n  return (\n    <Language.Provider value=\"Bengali\">\n      <Toolbar />\n    </Language.Provider>\n  );\n}",
+    "output": "Language: Bengali",
+    "explanation": "Label reads the closest matching provider above it. Toolbar simply renders Label. The default English applies if the tree has no provider.",
+    "notes": "Use context for shared values such as a locale. Ordinary props are easier to follow when only a direct child needs the value."
   },
   "Lifecycle": {
+    "section": "Advanced",
     "icon": "clock-outline",
-    "description": "Lifecycle methods are special methods in class components that run at different points in a component's life.",
-    "example": "componentDidMount, componentDidUpdate, componentWillUnmount",
-    "notes": "Hooks provide similar functionality in functional components."
+    "description": "A component mounts, updates and eventually unmounts. useEffect synchronizes the rendered component with external systems such as timers.",
+    "example": "import {useEffect, useState} from 'react';\n\nexport default function App() {\n  const [seconds, setSeconds] = useState(0);\n  useEffect(() => {\n    const timer = setInterval(() => {\n      setSeconds(n => n + 1);\n    }, 1000);\n    return () => clearInterval(timer);\n  }, []);\n\n  return <p>Ticks: {seconds}</p>;\n}",
+    "output": "Ticks: 0\nTicks: 1\nTicks: 2",
+    "explanation": "The effect installs a timer after the component appears. The returned function stops it when the component leaves. A functional update avoids reading an outdated counter.",
+    "notes": "Class components have componentDidMount, componentDidUpdate and componentWillUnmount. With Hooks, group setup and cleanup by the resource they manage."
+  },
+  "Reducers": {
+    "section": "Advanced",
+    "icon": "state-machine",
+    "description": "useReducer centralizes related state transitions. Events dispatch actions and a pure reducer calculates the next state.",
+    "example": "import {useReducer} from 'react';\n\nfunction reducer(score, action) {\n  switch (action.type) {\n    case 'correct': return score + 5;\n    case 'reset': return 0;\n    default: return score;\n  }\n}\n\nexport default function App() {\n  const [score, dispatch] = useReducer(reducer, 0);\n  return (\n    <>\n      <p>Score: {score}</p>\n      <button onClick={() => dispatch({type: 'correct'})}>\n        Correct\n      </button>\n      <button onClick={() => dispatch({type: 'reset'})}>\n        Reset\n      </button>\n    </>\n  );\n}",
+    "output": "Two correct answers: Score: 10\nAfter reset: Score: 0",
+    "explanation": "Each click sends a description of what happened. The reducer maps that action and the current score to a new score.",
+    "notes": "For object state, return a new object when a field changes. Keep network requests and timers outside the reducer."
+  },
+  "Memoization": {
+    "section": "Advanced",
+    "icon": "speedometer",
+    "description": "useMemo can reuse the result of a calculation when its dependencies stay the same.",
+    "example": "import {useMemo, useState} from 'react';\n\nconst scores = [9, 3, 7];\n\nexport default function App() {\n  const [reverse, setReverse] = useState(false);\n  const ranked = useMemo(() => {\n    const sorted = [...scores].sort((a, b) => a - b);\n    return reverse ? sorted.reverse() : sorted;\n  }, [reverse]);\n\n  return (\n    <button onClick={() => setReverse(r => !r)}>\n      {ranked.join(', ')}\n    </button>\n  );\n}",
+    "output": "3, 7, 9\nAfter a click: 9, 7, 3",
+    "explanation": "The calculation copies scores before sorting. Changing reverse invalidates the cache. A render with the same reverse value can reuse the calculated order.",
+    "notes": "This small list is cheap to sort. Measure the cost on representative data before adding memoization."
+  },
+  "API Reference": {
+    "section": "References",
+    "icon": "book-open",
+    "description": "useState and useReducer manage local state. useRef keeps a value across renders, and useEffect synchronizes external resources. memo can skip renders when props are unchanged.",
+    "example": "import {useRef} from 'react';\n\nexport default function App() {\n  const search = useRef(null);\n  return (\n    <>\n      <input ref={search} aria-label=\"Search\" />\n      <button onClick={() => search.current?.focus()}>\n        Focus search\n      </button>\n    </>\n  );\n}",
+    "output": "Clicking Focus search places the cursor in the field.",
+    "explanation": "React assigns the DOM node to search.current after mounting. The event handler uses the node directly for an operation the browser already understands.",
+    "notes": "useMemo caches a calculation, useCallback caches a function, and lazy with Suspense can defer loading a component."
+  },
+  "Useful Libraries": {
+    "section": "References",
+    "icon": "library",
+    "description": "React Router maps browser URLs to components. For projects that need them, TanStack Query manages remote data, React Hook Form organizes forms, and Redux Toolkit or Zustand manage shared state.",
+    "syntax": "npm install react-router-dom@6",
+    "example": "import {BrowserRouter, Link, Route, Routes} from 'react-router-dom';\n\nexport default function App() {\n  return (\n    <BrowserRouter>\n      <Link to=\"/\">Home</Link>{' '}\n      <Link to=\"/courses\">Courses</Link>\n      <Routes>\n        <Route path=\"/\" element={<p>Welcome</p>} />\n        <Route path=\"/courses\" element={<p>Course list</p>} />\n      </Routes>\n    </BrowserRouter>\n  );\n}",
+    "output": "At /: Welcome\nAt /courses: Course list",
+    "explanation": "The links change the URL, and Routes renders the matching page. The example uses the React Router v6 declarative API.",
+    "notes": "Install only the packages your web project needs. A simple form can start with useState."
   }
 }

@@ -6,15 +6,87 @@
     "difficulty": "easy",
     "category": "basic",
     "solution": "p { color: blue; }",
-    "explanation": "This rule targets all <p> elements and sets their text color to blue."
+    "explanation": "The p selector matches every paragraph. The color property sets its foreground color."
   },
   {
     "id": 2,
     "title": "Center a Div",
-    "description": "Write a CSS rule to horizontally center a div with a fixed width.",
+    "description": "Horizontally center a block with class center-div and width 200px in a wider parent.",
     "difficulty": "easy",
     "category": "basic",
-    "solution": ".center-div { width: 200px; margin: 0 auto; }",
-    "explanation": "margin: 0 auto centers the div horizontally when a width is set."
+    "solution": ".center-div {\n  width: 200px;\n  margin: 0 auto;\n}",
+    "explanation": "The fixed width leaves space to distribute. The auto margins share that space equally."
+  },
+  {
+    "id": 3,
+    "title": "Highlight a Direct Child",
+    "description": "Apply bold text only to paragraphs that are immediate children of an element with class summary.",
+    "difficulty": "easy",
+    "category": "selectors",
+    "solution": ".summary > p {\n  font-weight: bold;\n}",
+    "explanation": "The direct child combinator excludes paragraphs nested more deeply inside another element."
+  },
+  {
+    "id": 4,
+    "title": "Keep a Card Within Its Parent",
+    "description": "Give a .card the full width of its parent including 16px of padding and a 2px solid gray border on every side.",
+    "difficulty": "easy",
+    "category": "box model",
+    "solution": ".card {\n  width: 100%;\n  box-sizing: border-box;\n  padding: 16px;\n  border: 2px solid gray;\n}",
+    "explanation": "Border-box makes the padding and borders count toward the declared width."
+  },
+  {
+    "id": 5,
+    "title": "Arrange Toolbar Actions",
+    "description": "Let .toolbar items wrap with a 12px gap. Center them vertically and push the last .save button to the end of the row in a left-to-right layout.",
+    "difficulty": "medium",
+    "category": "flexbox",
+    "solution": ".toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 12px;\n}\n.toolbar .save { margin-left: auto; }",
+    "explanation": "Flexbox lays out the row and aligns its items. The auto margin takes any unused space before Save."
+  },
+  {
+    "id": 6,
+    "title": "Overlay a Book Label",
+    "description": "Pin .label to the bottom-left of its .cover parent with 12px on both sides. Use a dark background and white text.",
+    "difficulty": "medium",
+    "category": "positioning",
+    "solution": ".cover { position: relative; }\n.cover .label {\n  position: absolute;\n  bottom: 12px;\n  left: 12px;\n  padding: 0.5rem;\n  color: white;\n  background: #17213d;\n}",
+    "explanation": "The positioned cover sets the reference for the offsets, so each label follows its own cover."
+  },
+  {
+    "id": 7,
+    "title": "Switch Columns at Two Widths",
+    "description": "Create a .gallery with a 1rem gap. Use one column, two from 40rem and three from 64rem.",
+    "difficulty": "medium",
+    "category": "responsive layout",
+    "solution": ".gallery {\n  display: grid;\n  gap: 1rem;\n  grid-template-columns: 1fr;\n}\n@media (min-width: 40rem) {\n  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}\n@media (min-width: 64rem) {\n  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }\n}",
+    "explanation": "The widest view matches both media rules. Equal specificity lets the last declaration set three columns."
+  },
+  {
+    "id": 8,
+    "title": "Theme a Course Section",
+    "description": "Set the accent for all .course links to navy. In a .course with the extra class featured, use purple. Reuse the accent in the underline.",
+    "difficulty": "medium",
+    "category": "custom properties",
+    "solution": ".course { --accent: navy; }\n.course.featured { --accent: purple; }\n.course a {\n  color: var(--accent);\n  text-decoration: underline;\n  text-decoration-color: var(--accent);\n}",
+    "explanation": "The compound selector matches both classes on one element. Child links inherit the custom property from their course container."
+  },
+  {
+    "id": 9,
+    "title": "Make a Fluid Card Grid",
+    "description": "Fit as many equal columns as possible in .catalogue. Aim for a minimum of 16rem per card but allow a single column to shrink on a narrower screen. Leave a 1rem gap.",
+    "difficulty": "hard",
+    "category": "grid",
+    "solution": ".catalogue {\n  display: grid;\n  gap: 1rem;\n  grid-template-columns:\n    repeat(auto-fit, minmax(min(100%, 16rem), 1fr));\n}\n.catalogue > * { overflow-wrap: anywhere; }",
+    "explanation": "The inner min() caps the minimum at the container width. Auto-fit collapses empty tracks, and 1fr lets the remaining columns share extra room."
+  },
+  {
+    "id": 10,
+    "title": "Design an Accessible Action",
+    "description": "Style a .join button for a white page with white text on navy. Show a clear keyboard focus outline. Add a 2px hover lift only for hover-capable devices whose users allow motion.",
+    "difficulty": "hard",
+    "category": "interaction",
+    "solution": ".join {\n  color: white;\n  background-color: navy;\n  padding: 0.8rem 1.2rem;\n}\n.join:focus-visible {\n  outline: 3px solid navy;\n  outline-offset: 4px;\n}\n@media (hover: hover) and (prefers-reduced-motion: no-preference) {\n  .join { transition: transform 150ms ease; }\n  .join:hover { transform: translateY(-2px); }\n}",
+    "explanation": "The focus rule is independent of the media query. The transition and the translation require both hover support and permission for motion."
   }
 ]

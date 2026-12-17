@@ -1,211 +1,263 @@
-import React, { useState, useEffect } from 'react';
+import React, {useState, useCallback} from 'react';
 import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  ScrollView,
-  Dimensions,
   BackHandler,
-  Platform,
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  useWindowDimensions,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/FontAwesome';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import * as Animatable from 'react-native-animatable';
+import {useFocusEffect} from '@react-navigation/native';
+import {
+  useDrawerStatus,
+  type DrawerScreenProps,
+} from '@react-navigation/drawer';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {
+  DrawerRoutes,
+  useStudyNavigation,
+} from '../navigation/useStudyNavigation';
+import {
+  courses,
+  courseIds,
+  libraryLessons,
+  lessonsByKey,
+  matches,
+} from '../common/courses';
+import {useLibrary} from '../common/Library';
+import {
+  Badge,
+  Empty,
+  IconButton,
+  LessonRow,
+  Page,
+  Progress,
+  Search,
+  ui,
+} from '../common/ui';
 
-const { width } = Dimensions.get('window');
-const CARD_WIDTH = (width - 40) / 2 - 10;
+export default function HomeScreen({
+  navigation,
+}: DrawerScreenProps<DrawerRoutes, 'Home'>) {
+  const [query, setQuery] = useState('');
+  const [exitHint, setExitHint] = useState(false);
+  const {width, fontScale} = useWindowDimensions();
+  const {colors, lastLesson, completed} = useLibrary();
+  const nav = useStudyNavigation();
+  const previous = lastLesson ? lessonsByKey.get(lastLesson) : undefined;
+  const searching = Boolean(query.trim());
+  const visible = courseIds.filter(id => matches(query, courses[id].name));
+  const results = searching
+    ? libraryLessons.filter(({lesson, courseId}) =>
+        matches(query, courses[courseId].name, lesson.title),
+      )
+    : [];
+  const columns =
+    width / fontScale < 345 ? 1 : width / fontScale >= 700 ? 3 : 2;
+  const drawer = useDrawerStatus();
 
-const languages = [
-  { name: 'C Tutorial', icon: 'language-c', iconSet: 'MaterialCommunityIcons', color: '#6495ED', screen: 'CTutorial' },
-  { name: 'C++ Tutorial', icon: 'language-cpp', iconSet: 'MaterialCommunityIcons', color: '#00599C', screen: 'CppTutorial' },
-  { name: 'Java Tutorial', icon: 'language-java', iconSet: 'MaterialCommunityIcons', color: '#007396' },
-  { name: 'Python Tutorial', icon: 'language-python', iconSet: 'MaterialCommunityIcons', color: '#3776AB' },
-  { name: 'JavaScript Tutorial', icon: 'language-javascript', iconSet: 'MaterialCommunityIcons', color: '#F7DF1E' },
-  { name: 'HTML Tutorial', icon: 'language-html5', iconSet: 'MaterialCommunityIcons', color: '#E34F26' },
-  { name: 'CSS Tutorial', icon: 'language-css3', iconSet: 'MaterialCommunityIcons', color: '#1572B6' },
-  { name: 'SQL Tutorial', icon: 'database', iconSet: 'MaterialCommunityIcons', color: '#4479A1' },
-  { name: 'React JS Tutorial', icon: 'react', iconSet: 'FontAwesome5', color: '#61DAFB' },
-  { name: 'React Native Tutorial', icon: 'react', iconSet: 'FontAwesome5', color: '#61DAFB' },
-];
-
-const HomeScreen = ({ navigation }: any) => {
-  const [showExitToast, setShowExitToast] = useState(false);
-  let backPressCount = 0;
-
-  const handleCardPress = (screenName: string) => {
-    navigation.navigate(screenName);
-  };
-
-  useEffect(() => {
-    const backAction = () => {
-      if (backPressCount === 0) {
-        backPressCount += 1;
-        setShowExitToast(true);
-        
-        // Reset after 2 seconds
-        setTimeout(() => {
-          backPressCount = 0;
-          setShowExitToast(false);
-        }, 2000);
-        
-        return true;
-      } else if (backPressCount === 1) {
-        BackHandler.exitApp();
-        return true;
+  // Only the focused home screen should handle the double-back exit gesture.
+  useFocusEffect(
+    useCallback(() => {
+      if (drawer === 'open') {
+        return;
       }
-      return false;
-    };
-
-    const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction
-    );
-
-    return () => backHandler.remove();
-  }, []);
-
-  const renderIcon = (iconSet: string, iconName: string, size: number, color: string) => {
-    switch (iconSet) {
-      case 'MaterialCommunityIcons':
-        return <MaterialCommunityIcons name={iconName} size={size} color={color} />;
-      case 'FontAwesome5':
-        return <FontAwesome5 name={iconName} size={size} color={color} />;
-      default:
-        return <MaterialCommunityIcons name="code" size={size} color={color} />;
-    }
-  };
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const subscription = BackHandler.addEventListener(
+        'hardwareBackPress',
+        () => {
+          if (query) {
+            setQuery('');
+            return true;
+          }
+          if (timer) {
+            BackHandler.exitApp();
+            return true;
+          }
+          setExitHint(true);
+          timer = setTimeout(() => {
+            timer = undefined;
+            setExitHint(false);
+          }, 2000);
+          return true;
+        },
+      );
+      return () => {
+        subscription.remove();
+        if (timer) {
+          clearTimeout(timer);
+          setExitHint(false);
+        }
+      };
+    }, [drawer, query]),
+  );
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.menuButton}
-          onPress={() => navigation.toggleDrawer()}
-        >
-          <Icon name="bars" size={24} color="#000" />
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>BrainBuilder</Text>
-      </View>
-
-      {/* Animated Cards */}
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.cardContainer}>
-          {languages.map((lang, index) => (
-            <TouchableOpacity 
-              key={index} 
-              onPress={() => handleCardPress(lang.screen)}
-              activeOpacity={0.8}
-            >
-              <Animatable.View
-                animation="zoomIn"
-                delay={index * 150}
-                duration={600}
-                useNativeDriver
-                style={[
-                  styles.card,
-                  {
-                    backgroundColor: lang.color,
-                    transform: [
-                      { perspective: 1000 },
-                      { rotateX: '5deg' },
-                      { rotateY: '3deg' },
-                    ],
-                  },
-                ]}
-              >
-                <View style={styles.iconContainer}>
-                  {renderIcon(lang.iconSet, lang.icon, 40, '#fff')}
+    <Page
+      title="BrainBuilder"
+      menu={navigation.openDrawer}
+      action={
+        <IconButton
+          label="Bookmarks"
+          icon="bookmark-outline"
+          onPress={() => navigation.navigate('Bookmarks')}
+        />
+      }>
+      <Search
+        query={query}
+        setQuery={setQuery}
+        placeholder="Search courses and lessons"
+      />
+      <FlatList
+        key={searching ? 'search' : 'library'}
+        keyboardShouldPersistTaps="handled"
+        data={results}
+        keyExtractor={entry => entry.lesson.key}
+        contentContainerStyle={ui.list}
+        ListHeaderComponent={
+          <View style={ui.section}>
+            {!searching && previous && (
+              <TouchableOpacity
+                accessibilityRole="button"
+                style={[ui.banner, ui.row, styles.resume]}
+                onPress={() => nav.lesson(previous.courseId, previous.lesson)}>
+                <View style={[ui.flex, ui.section]}>
+                  <Text style={[ui.eyebrow, ui.lavender]}>
+                    Continue learning
+                  </Text>
+                  <Text style={[ui.title, ui.white]}>
+                    {previous.lesson.title}
+                  </Text>
+                  <Text style={[ui.small, ui.lavender]}>
+                    {courses[previous.courseId].name} ·{' '}
+                    {previous.lesson.section}
+                  </Text>
                 </View>
-                <Text style={styles.cardText}>{lang.name}</Text>
-              </Animatable.View>
-            </TouchableOpacity>
-          ))}
+                <View style={styles.resumeArrow}>
+                  <Icon name="arrow-right" color="#FFFFFF" size={24} />
+                </View>
+              </TouchableOpacity>
+            )}
+            {visible.length > 0 && (
+              <>
+                <View style={ui.row}>
+                  <Text style={[ui.title, ui.flex, {color: colors.text}]}>
+                    {searching ? 'Courses' : 'Explore courses'}
+                  </Text>
+                  <Text style={[ui.small, {color: colors.muted}]}>
+                    {visible.length}{' '}
+                    {visible.length === 1 ? 'course' : 'courses'}
+                  </Text>
+                </View>
+                <View style={styles.grid}>
+                  {visible.map(id => {
+                    const course = courses[id];
+                    const done = course.lessons.filter(item =>
+                      completed.includes(item.key),
+                    ).length;
+                    const total = course.lessons.length;
+                    return (
+                      <TouchableOpacity
+                        key={id}
+                        accessibilityRole="button"
+                        accessibilityLabel={course.name + ' Tutorial'}
+                        onPress={() => nav.menu(id)}
+                        style={[
+                          ui.card,
+                          styles.course,
+                          columns === 1
+                            ? styles.single
+                            : columns === 2
+                            ? styles.double
+                            : styles.triple,
+                          {
+                            borderColor: colors.border,
+                            backgroundColor: colors.surface,
+                          },
+                        ]}>
+                        <View style={[ui.row, styles.between]}>
+                          <Badge icon={course.icon} color={course.color} />
+                          <Icon
+                            name="arrow-top-right"
+                            size={18}
+                            color={colors.muted}
+                          />
+                        </View>
+                        <Text
+                          style={[
+                            ui.title,
+                            styles.courseName,
+                            {color: colors.text},
+                          ]}>
+                          {course.name}
+                        </Text>
+                        <Text style={[ui.small, {color: colors.muted}]}>
+                          {done
+                            ? done + ' of ' + total + ' complete'
+                            : total + ' lessons'}
+                        </Text>
+                        {done > 0 && <Progress value={done} total={total} />}
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              </>
+            )}
+            {results.length > 0 && (
+              <Text style={[ui.title, {color: colors.text}]}>Lessons</Text>
+            )}
+            {!visible.length && !results.length && <Empty />}
+          </View>
+        }
+        renderItem={({item: {lesson, courseId}}) => (
+          <LessonRow
+            lesson={lesson}
+            meta={courses[courseId].name}
+            onPress={() => nav.lesson(courseId, lesson)}
+          />
+        )}
+      />
+      {exitHint && (
+        <View style={styles.toast} pointerEvents="none">
+          <Text style={ui.white} accessibilityLiveRegion="polite">
+            Press back again to exit
+          </Text>
         </View>
-      </ScrollView>
-
-      {/* Custom Exit Toast */}
-      {showExitToast && (
-        <Animatable.View 
-          animation="fadeInUp"
-          duration={300}
-          style={styles.exitToast}
-        >
-          <Text style={styles.exitToastText}>Press back again to exit</Text>
-        </Animatable.View>
       )}
-    </View>
+    </Page>
   );
-};
+}
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingTop: 10,
-    paddingBottom: 10,
-  },
-  menuButton: {
-    marginLeft: 15,
-    padding: 10,
-  },
-  headerTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginLeft: 20,
-  },
-  scrollContent: {
-    padding: 10,
-  },
-  cardContainer: {
+  grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
+    rowGap: 12,
   },
-  card: {
-    width: CARD_WIDTH,
-    height: CARD_WIDTH * 0.8,
-    marginBottom: 20,
-    borderRadius: 15,
-    justifyContent: 'center',
+  course: {gap: 5, padding: 14, minHeight: 144},
+  single: {width: '100%'},
+  double: {width: '48.3%'},
+  triple: {width: '32%'},
+  courseName: {fontSize: 17, lineHeight: 24, marginTop: 7},
+  between: {justifyContent: 'space-between'},
+  resume: {marginBottom: 8},
+  resumeArrow: {
+    backgroundColor: '#5346CD',
+    width: 46,
+    height: 46,
+    borderRadius: 23,
     alignItems: 'center',
-    elevation: 5,
-    shadowColor: '#000',
-    shadowOffset: { width: 2, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
+    justifyContent: 'center',
   },
-  iconContainer: {
-    marginBottom: 10,
-  },
-  cardText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  exitToast: {
+  toast: {
     position: 'absolute',
-    bottom: 50,
+    bottom: 24,
     alignSelf: 'center',
-    backgroundColor: 'rgba(0,0,0,0.8)',
+    backgroundColor: '#1B1D39',
     paddingHorizontal: 20,
     paddingVertical: 12,
-    borderRadius: 25,
-    zIndex: 999,
-  },
-  exitToastText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '500',
-    fontFamily: Platform.OS === 'android' ? 'Roboto' : 'San Francisco',
+    borderRadius: 24,
   },
 });
-
-export default HomeScreen;

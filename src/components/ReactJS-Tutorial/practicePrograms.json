@@ -5,8 +5,8 @@
     "description": "Create a simple React JS app that displays 'Hello, World!' on the screen.",
     "difficulty": "easy",
     "category": "basic",
-    "solution": "function App() {\n  return <h1>Hello, World!</h1>;\n}",
-    "explanation": "This is the simplest React JS app that renders a heading with a greeting."
+    "solution": "export default function App() {\n  return <h1>Hello, World!</h1>;\n}",
+    "explanation": "The default component returns a heading. Rendering App in a React web project displays the greeting."
   },
   {
     "id": 2,
@@ -14,7 +14,70 @@
     "description": "Build a simple counter app with increment and decrement buttons.",
     "difficulty": "easy",
     "category": "basic",
-    "solution": "import React, { useState } from 'react';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={() => setCount(count + 1)}>+</button>\n      <button onClick={() => setCount(count - 1)}>-</button>\n    </div>\n  );\n}",
-    "explanation": "This app uses useState to manage the count and updates it with button clicks."
+    "solution": "import {useState} from 'react';\n\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={() => setCount(n => n + 1)}>+</button>\n      <button onClick={() => setCount(n => n - 1)}>-</button>\n    </div>\n  );\n}",
+    "explanation": "Each button queues a function that receives the previous count. Pressing + twice and then - leaves the counter at 1."
+  },
+  {
+    "id": 3,
+    "title": "Course Badge",
+    "description": "Write a Course component that shows its title and whether it is complete. Render one completed course and one pending course.",
+    "difficulty": "easy",
+    "category": "props",
+    "solution": "function Course({title, done = false}) {\n  return <p>{title} — {done ? 'Complete' : 'Pending'}</p>;\n}\n\nexport default function App() {\n  return (\n    <>\n      <Course title=\"HTML\" done />\n      <Course title=\"CSS\" />\n    </>\n  );\n}",
+    "explanation": "A bare done prop passes true. The second instance uses the default false, so the two components show different labels."
+  },
+  {
+    "id": 4,
+    "title": "Short Bio Editor",
+    "description": "Let a user type a bio of up to 120 characters and show how many characters remain.",
+    "difficulty": "easy",
+    "category": "forms",
+    "solution": "import {useState} from 'react';\n\nexport default function Bio() {\n  const [text, setText] = useState('');\n  return (\n    <>\n      <label>\n        Bio\n        <textarea maxLength={120} value={text}\n          onChange={e => setText(e.target.value)} />\n      </label>\n      <p>{120 - text.length} characters left</p>\n    </>\n  );\n}",
+    "explanation": "The textarea enforces the limit. Subtracting the current string length on each render keeps the remaining count in sync with deletions and pasted text."
+  },
+  {
+    "id": 5,
+    "title": "Search a Reading List",
+    "description": "Filter book titles as the reader types. Ignore case and surrounding spaces, and show a message when there are no matches.",
+    "difficulty": "medium",
+    "category": "lists",
+    "solution": "import {useState} from 'react';\n\nconst books = [\n  {id: 1, title: 'Learning React'},\n  {id: 2, title: 'Eloquent JavaScript'},\n  {id: 3, title: 'React Patterns'},\n];\n\nexport default function Library() {\n  const [term, setTerm] = useState('');\n  const query = term.trim().toLowerCase();\n  const matches = books.filter(book =>\n    book.title.toLowerCase().includes(query)\n  );\n\n  return (\n    <>\n      <input aria-label=\"Search books\" value={term}\n        onChange={e => setTerm(e.target.value)} />\n      {matches.length > 0\n        ? <ul>{matches.map(book =>\n            <li key={book.id}>{book.title}</li>\n          )}</ul>\n        : <p>No matches</p>}\n    </>\n  );\n}",
+    "explanation": "The original list stays intact. Each render normalizes the query and derives matching books, so clearing the input restores all titles. Stable IDs keep each row associated with the correct book."
+  },
+  {
+    "id": 6,
+    "title": "One Open Hint",
+    "description": "Build three hint buttons. Clicking a hint shows its text, closes the previous hint and hides the same hint if clicked again.",
+    "difficulty": "medium",
+    "category": "shared state",
+    "solution": "import {useState} from 'react';\n\nconst hints = [\n  {id: 1, text: 'Read the input first.'},\n  {id: 2, text: 'List the possible outputs.'},\n  {id: 3, text: 'Check a boundary value.'},\n];\n\nexport default function Hints() {\n  const [active, setActive] = useState(null);\n  return hints.map(hint => {\n    const open = active === hint.id;\n    return (\n      <section key={hint.id}>\n        <button aria-expanded={open}\n          onClick={() => setActive(open ? null : hint.id)}>\n          Hint {hint.id}\n        </button>\n        {open && <p>{hint.text}</p>}\n      </section>\n    );\n  });\n}",
+    "explanation": "One ID represents the entire selection. Because each hint has a unique ID, only one comparison can succeed. A null selection closes every hint."
+  },
+  {
+    "id": 7,
+    "title": "Pause a Timer",
+    "description": "Start a timer at zero. Add one on each one-second tick, support pause and resume, and stop the timer when the component unmounts.",
+    "difficulty": "medium",
+    "category": "effects",
+    "solution": "import {useEffect, useState} from 'react';\n\nexport default function Timer() {\n  const [ticks, setTicks] = useState(0);\n  const [running, setRunning] = useState(false);\n\n  useEffect(() => {\n    if (!running) return;\n    const id = setInterval(() => setTicks(n => n + 1), 1000);\n    return () => clearInterval(id);\n  }, [running]);\n\n  return (\n    <>\n      <p>Ticks: {ticks}</p>\n      <button onClick={() => setRunning(r => !r)}>\n        {running ? 'Pause' : 'Start'}\n      </button>\n    </>\n  );\n}",
+    "explanation": "Only a change to running needs to create or stop the interval. Cleanup runs before the next effect and at unmount, so resuming never starts a second simultaneous interval."
+  },
+  {
+    "id": 8,
+    "title": "Update a Shopping Cart",
+    "description": "Use a reducer to change quantities for two products. Keep quantities at or above zero and calculate the total in cents.",
+    "difficulty": "hard",
+    "category": "reducers",
+    "solution": "import {useReducer} from 'react';\n\nconst products = [\n  {id: 'book', price: 500},\n  {id: 'pen', price: 80},\n];\n\nfunction update(cart, {id, delta}) {\n  const quantity = Math.max(0, (cart[id] ?? 0) + delta);\n  return {...cart, [id]: quantity};\n}\n\nexport default function Cart() {\n  const [cart, dispatch] = useReducer(update, {});\n  const total = products.reduce((sum, item) =>\n    sum + item.price * (cart[item.id] ?? 0), 0);\n\n  return (\n    <>\n      {products.map(({id}) => (\n        <div key={id}>\n          {id}: {cart[id] ?? 0}\n          <button onClick={() => dispatch({id, delta: 1})}>\n            Add {id}\n          </button>\n          <button onClick={() => dispatch({id, delta: -1})}>\n            Remove {id}\n          </button>\n        </div>\n      ))}\n      <p>Total: {total} cents</p>\n    </>\n  );\n}",
+    "explanation": "The reducer copies the cart and changes one key. Math.max enforces the minimum. Deriving the total from quantities and fixed prices avoids keeping a second value in sync."
+  },
+  {
+    "id": 9,
+    "title": "Undo and Redo a Score",
+    "description": "Build a score button with undo and redo. Adding a point after an undo must discard the old redo history.",
+    "difficulty": "hard",
+    "category": "state history",
+    "solution": "import {useState} from 'react';\n\nexport default function Score() {\n  const [history, setHistory] = useState([0]);\n  const [index, setIndex] = useState(0);\n\n  function addPoint() {\n    const past = history.slice(0, index + 1);\n    setHistory([...past, history[index] + 1]);\n    setIndex(index + 1);\n  }\n\n  return (\n    <>\n      <p>Score: {history[index]}</p>\n      <button onClick={addPoint}>Point</button>\n      <button disabled={index === 0}\n        onClick={() => setIndex(index - 1)}>\n        Undo\n      </button>\n      <button disabled={index === history.length - 1}\n        onClick={() => setIndex(index + 1)}>\n        Redo\n      </button>\n    </>\n  );\n}",
+    "explanation": "The index selects the visible snapshot. Undo and redo move that index without copying the history. A new point slices away every snapshot after the selection and appends a fresh score."
   }
 ]

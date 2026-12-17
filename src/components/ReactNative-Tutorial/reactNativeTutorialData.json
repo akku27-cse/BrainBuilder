@@ -1,43 +1,173 @@
 {
   "Introduction": {
+    "section": "Basics",
     "icon": "information",
-    "description": "React Native is a popular framework for building native mobile apps using JavaScript and React.",
-    "notes": "React Native enables code sharing between iOS and Android."
+    "description": "React Native lets you build Android and iOS screens with React and JavaScript. Native views display the content described by JSX.",
+    "example": "import React from 'react';\nimport {View, Text} from 'react-native';\n\nexport default function App() {\n  return (\n    <View>\n      <Text>BrainBuilder</Text>\n      <Text>Choose a lesson</Text>\n    </View>\n  );\n}",
+    "output": "BrainBuilder\nChoose a lesson",
+    "explanation": "View groups elements and Text displays a string. The two labels stack vertically because the default flex direction is column.",
+    "notes": "Use native elements such as View and Text in place of web elements such as div and p."
   },
   "Environment Setup": {
+    "section": "Basics",
     "icon": "tools",
-    "description": "To start with React Native, set up Node.js, npm, and install the React Native CLI or use Expo.",
-    "syntax": "npx react-native init MyApp",
-    "notes": "Expo is a great way to get started quickly."
+    "description": "For an existing React Native CLI project, start in the directory containing package.json. BrainBuilder uses React Native 0.76.6, Node.js 18 or newer, and npm.",
+    "syntax": "# Terminal 1\nnpm ci\nnpm start\n\n# Terminal 2\nnpm run android",
+    "output": "Metro starts in one terminal. The native app opens on your target device after a successful build.",
+    "explanation": "Install the locked dependencies and start Metro. Then open a second terminal in the same folder and run the Android command with an emulator running or a device connected. Android needs a JDK and the Android SDK.",
+    "notes": "For iOS, use macOS with Xcode. Run bundle install from the project root, then bundle exec pod install inside ios before running npm run ios from the root."
   },
   "Hello World": {
+    "section": "Basics",
     "icon": "console",
-    "description": "A simple Hello World app in React Native.",
-    "example": "import React from 'react';\nimport { Text } from 'react-native';\n\nexport default function App() {\n  return <Text>Hello, World!</Text>;\n}",
-    "output": "Hello, World!"
+    "description": "The root component is the first part of a React Native screen. It can be as small as one Text element.",
+    "example": "import React from 'react';\nimport {Text} from 'react-native';\n\nexport default function App() {\n  return <Text>Hello, World!</Text>;\n}",
+    "output": "Hello, World!",
+    "explanation": "App returns an element that displays the greeting. The project entry file registers the exported component.",
+    "notes": "Plain strings must appear inside Text. Change the greeting and save to see Fast Refresh update it."
   },
   "Components": {
+    "section": "Basics",
     "icon": "cube-outline",
-    "description": "Components are the building blocks of a React Native app.",
-    "example": "import React from 'react';\nimport { View, Text } from 'react-native';\n\nconst MyComponent = () => (\n  <View><Text>My Component</Text></View>\n);",
-    "notes": "Components can be functional or class-based."
+    "description": "Split a screen into components that each have a small purpose. You can reuse a component anywhere in the tree.",
+    "example": "import React from 'react';\nimport {View, Text} from 'react-native';\n\nfunction SessionHeader() {\n  return <Text>Study session</Text>;\n}\n\nexport default function App() {\n  return (\n    <View>\n      <SessionHeader />\n      <Text>Read one lesson.</Text>\n    </View>\n  );\n}",
+    "output": "Study session\nRead one lesson.",
+    "explanation": "SessionHeader is a function defined outside App. Its capitalized name tells JSX that it refers to a component.",
+    "notes": "Use ScrollView for a small amount of content that may exceed the screen. FlatList is useful for a long collection of similar items."
   },
   "Props": {
+    "section": "Basics",
     "icon": "package-variant",
-    "description": "Props are used to pass data from parent to child components.",
-    "example": "<MyComponent name=\"John\" />",
-    "notes": "Props are read-only."
+    "description": "A parent passes values to a child through props. The same child can display different information for each use.",
+    "example": "import React from 'react';\nimport {View, Text} from 'react-native';\n\nfunction Course({title, count}) {\n  return <Text>{title} · {count} lessons</Text>;\n}\n\nexport default function App() {\n  return (\n    <View>\n      <Course title=\"Basics\" count={8} />\n      <Course title=\"Navigation\" count={3} />\n    </View>\n  );\n}",
+    "output": "Basics · 8 lessons\nNavigation · 3 lessons",
+    "explanation": "The child reads title and count with destructuring. Braces pass count as a number so the child could also use it for calculations.",
+    "notes": "Props are read-only. To let a child trigger a change, give it a callback prop."
   },
   "State": {
+    "section": "Basics",
     "icon": "database",
-    "description": "State is used to manage data that changes over time in a component.",
-    "example": "const [count, setCount] = useState(0);",
-    "notes": "State is local to the component."
+    "description": "useState remembers values across renders. A button can request an update by calling the state setter in its onPress handler.",
+    "example": "import React, {useState} from 'react';\nimport {Button, Text, View} from 'react-native';\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n  return (\n    <View>\n      <Text>Reviewed: {count}</Text>\n      <Button title=\"Review one\"\n        onPress={() => setCount(n => n + 1)} />\n    </View>\n  );\n}",
+    "output": "Initially: Reviewed: 0\nAfter one press: Reviewed: 1",
+    "explanation": "React queues the update, calls the component again and updates the displayed count. The updater receives the pending value.",
+    "notes": "Local state belongs to one mounted component. Use persistent storage for information that should survive an app restart."
   },
   "Styling": {
+    "section": "Basics",
     "icon": "palette",
-    "description": "Styling in React Native is done using JavaScript objects, similar to CSS.",
-    "example": "const styles = StyleSheet.create({ container: { flex: 1 } });",
-    "notes": "Use StyleSheet for better performance."
+    "description": "Write styles as JavaScript objects and apply them through the style prop. Flexbox positions children inside their parent.",
+    "example": "import React from 'react';\nimport {View, Text, StyleSheet} from 'react-native';\n\nexport default function App() {\n  return (\n    <View style={styles.row}>\n      <Text>Lessons</Text>\n      <Text style={styles.count}>8</Text>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  row: {\n    flexDirection: 'row',\n    justifyContent: 'space-between',\n    alignItems: 'center',\n    padding: 16,\n  },\n  count: {color: '#2457AA', fontWeight: '700'},\n});",
+    "output": "Lessons on the left, with a blue 8 on the right.",
+    "explanation": "The row direction places both children on a horizontal axis. justifyContent distributes extra space along that axis. alignItems centers them vertically.",
+    "notes": "Use an array such as [styles.count, active && styles.active] to combine styles. Later entries override earlier values."
+  },
+  "Input and Press Events": {
+    "section": "Basics",
+    "icon": "gesture-tap",
+    "description": "TextInput sends the typed string to onChangeText. Pressable can submit that value when the user taps an action.",
+    "example": "import React, {useState} from 'react';\nimport {View, Text, TextInput, Pressable} from 'react-native';\n\nexport default function App() {\n  const [name, setName] = useState('');\n  const [saved, setSaved] = useState('');\n  return (\n    <View>\n      <TextInput value={name} onChangeText={setName}\n        accessibilityLabel=\"Name\" placeholder=\"Name\" />\n      <Pressable accessibilityRole=\"button\"\n        disabled={!name.trim()}\n        onPress={() => setSaved(name.trim())}>\n        <Text>Save</Text>\n      </Pressable>\n      <Text>{saved}</Text>\n    </View>\n  );\n}",
+    "output": "Typing Alex and tapping Save displays Alex.",
+    "explanation": "The draft and saved name have separate state values. Editing the draft again leaves the previous saved name visible until the next press.",
+    "notes": "Give custom touch targets an accessibility role and enough space to tap comfortably."
+  },
+  "React Navigation": {
+    "section": "Navigation",
+    "icon": "navigation",
+    "description": "React Navigation organizes routes into stacks, tabs and drawers. A NavigationContainer owns the navigation state at the root of the app.",
+    "example": "import React from 'react';\nimport {Text} from 'react-native';\nimport {NavigationContainer} from '@react-navigation/native';\nimport {createNativeStackNavigator} from '@react-navigation/native-stack';\n\nconst Stack = createNativeStackNavigator();\n\nfunction Home() {\n  return <Text>Course library</Text>;\n}\n\nexport default function App() {\n  return (\n    <NavigationContainer>\n      <Stack.Navigator>\n        <Stack.Screen name=\"Home\" component={Home} />\n      </Stack.Navigator>\n    </NavigationContainer>\n  );\n}",
+    "output": "A Home screen displaying Course library.",
+    "explanation": "The navigator registers the Home function under a route name. The first registered screen opens by default. Nested navigators share the root container.",
+    "notes": "This example uses the navigation packages already declared in BrainBuilder. A new project also needs react-native-screens and react-native-safe-area-context."
+  },
+  "Stack Navigator": {
+    "section": "Navigation",
+    "icon": "layers",
+    "description": "A stack lets a learner open a detail screen and return to the previous screen. Pass a small identifier in the route params.",
+    "example": "import React from 'react';\nimport {Button, Text, View} from 'react-native';\nimport {createNativeStackNavigator} from '@react-navigation/native-stack';\n\nconst Stack = createNativeStackNavigator();\n\nfunction Home({navigation}) {\n  return <Button title=\"Open lesson\"\n    onPress={() => navigation.navigate('Lesson', {id: 3})} />;\n}\n\nfunction Lesson({route, navigation}) {\n  return (\n    <View>\n      <Text>Lesson {route.params.id}</Text>\n      <Button title=\"Back\" onPress={() => navigation.goBack()} />\n    </View>\n  );\n}\n\nexport default function CourseStack() {\n  return (\n    <Stack.Navigator>\n      <Stack.Screen name=\"Home\" component={Home} />\n      <Stack.Screen name=\"Lesson\" component={Lesson} />\n    </Stack.Navigator>\n  );\n}",
+    "output": "Open lesson → Lesson 3 → Back → Home",
+    "explanation": "Render CourseStack inside NavigationContainer. Tapping Open lesson sends the id to the Lesson route, which reads it through route.params. goBack removes the detail screen.",
+    "notes": "Use serializable params. Keep larger objects in a data source that the target screen can look up by ID."
+  },
+  "Tab Navigator": {
+    "section": "Navigation",
+    "icon": "tab",
+    "description": "A bottom tab navigator gives users quick access to top-level areas, such as a course library and a profile.",
+    "example": "import React from 'react';\nimport {Text} from 'react-native';\nimport {createBottomTabNavigator} from '@react-navigation/bottom-tabs';\n\nconst Tab = createBottomTabNavigator();\n\nfunction Courses() {\n  return <Text>Browse courses</Text>;\n}\n\nfunction Profile() {\n  return <Text>My profile</Text>;\n}\n\nexport default function Tabs() {\n  return (\n    <Tab.Navigator>\n      <Tab.Screen name=\"Courses\" component={Courses} />\n      <Tab.Screen name=\"Profile\" component={Profile} />\n    </Tab.Navigator>\n  );\n}",
+    "output": "Courses shows Browse courses. Profile shows My profile.",
+    "explanation": "Render Tabs inside the existing NavigationContainer. Each tab registers its own component and route name, so switching tabs can preserve local screen state.",
+    "notes": "Use screenOptions to give the tabs a consistent appearance. A tab can contain a stack for deeper navigation."
+  },
+  "Fetching Data": {
+    "section": "APIs",
+    "icon": "cloud-download",
+    "description": "fetch requests data asynchronously. A screen should display loading, success and failure states and ignore replies that arrive after it leaves.",
+    "example": "import React, {useEffect, useState} from 'react';\nimport {Text} from 'react-native';\n\nexport default function Title({url}) {\n  const [text, setText] = useState('Loading');\n  useEffect(() => {\n    let active = true;\n    setText('Loading');\n    async function load() {\n      try {\n        const res = await fetch(url);\n        if (!res.ok) throw new Error('Request failed');\n        const data = await res.json();\n        if (typeof data.title !== 'string') {\n          throw new Error('Missing title');\n        }\n        if (active) setText(data.title);\n      } catch {\n        if (active) setText('Could not load title');\n      }\n    }\n    load();\n    return () => { active = false; };\n  }, [url]);\n\n  return <Text>{text}</Text>;\n}",
+    "output": "For a response of {\"title\":\"State\"} the label changes from Loading to State.",
+    "explanation": "Pass a reachable HTTPS URL as the url prop. The cleanup marks the old request inactive when the URL changes or the component unmounts. This stops a slow earlier response from overwriting the new title.",
+    "notes": "An HTTP error response can still resolve the fetch promise. Check res.ok before parsing the response."
+  },
+  "AsyncStorage": {
+    "section": "APIs",
+    "icon": "database",
+    "description": "AsyncStorage saves string values on the device. It suits small preferences such as a saved lesson ID or an appearance setting.",
+    "example": "import AsyncStorage from '@react-native-async-storage/async-storage';\n\nasync function rememberLesson(id) {\n  try {\n    await AsyncStorage.setItem('lesson', JSON.stringify({id}));\n    const raw = await AsyncStorage.getItem('lesson');\n    return raw === null ? null : JSON.parse(raw).id;\n  } catch {\n    return null;\n  }\n}\n\nrememberLesson(7).then(id => console.log(id));",
+    "output": "7 on a successful save and read.",
+    "explanation": "JSON.stringify converts the object into text. getItem returns null for a missing key, so the function handles that before parsing the saved value.",
+    "notes": "AsyncStorage is unencrypted. Keep sensitive credentials in an appropriate secure store."
+  },
+  "Networking": {
+    "section": "APIs",
+    "icon": "access-point-network",
+    "description": "A JSON API may accept updates over HTTPS. Use fetch with an explicit method, matching headers and a serialized body.",
+    "example": "async function saveProgress(url, lessonId) {\n  try {\n    const response = await fetch(url, {\n      method: 'POST',\n      headers: {'Content-Type': 'application/json'},\n      body: JSON.stringify({lessonId, done: true}),\n    });\n    return response.ok ? 'Saved' : 'Server rejected the update';\n  } catch {\n    return 'Check your connection';\n  }\n}",
+    "output": "A successful HTTP response returns Saved. A failed connection returns Check your connection.",
+    "explanation": "Call saveProgress from a press handler using your own HTTPS endpoint. The method describes the operation, and the header tells the server how to interpret the body.",
+    "notes": "Use a WebSocket for ongoing two-way communication when appropriate. Close it when the subscriber leaves."
+  },
+  "Hooks": {
+    "section": "Advanced",
+    "icon": "hook",
+    "description": "Custom Hooks can combine state and cleanup into reusable behavior. This Hook reports whether the app is currently active.",
+    "example": "import React, {useEffect, useState} from 'react';\nimport {AppState, Text} from 'react-native';\n\nfunction useActive() {\n  const [state, setState] = useState(AppState.currentState);\n  useEffect(() => {\n    const subscription = AppState.addEventListener(\n      'change', setState\n    );\n    return () => subscription.remove();\n  }, []);\n  return state === 'active';\n}\n\nexport default function App() {\n  const active = useActive();\n  return <Text>{active ? 'Active' : 'Paused'}</Text>;\n}",
+    "output": "The label reads Active while the app is in the foreground and active.",
+    "explanation": "The effect subscribes to changes once per mount. React runs the cleanup on unmount so repeated visits do not leave extra listeners behind.",
+    "notes": "App focus and screen focus are different. Use useFocusEffect from React Navigation for work tied to the visible route."
+  },
+  "Context API": {
+    "section": "Advanced",
+    "icon": "account-group",
+    "description": "Use context to pass a shared preference through intermediate components without adding it to every prop list.",
+    "example": "import React, {createContext, useContext} from 'react';\nimport {View, Text} from 'react-native';\n\nconst TextScale = createContext(1);\n\nfunction Caption() {\n  const scale = useContext(TextScale);\n  return <Text style={{fontSize: 16 * scale}}>Lesson title</Text>;\n}\n\nexport default function App() {\n  return (\n    <TextScale.Provider value={1.25}>\n      <View><Caption /></View>\n    </TextScale.Provider>\n  );\n}",
+    "output": "Lesson title renders with a fontSize of 20.",
+    "explanation": "Caption reads the closest provider value and multiplies 16 by 1.25. Without a provider, the default scale of 1 produces a font size of 16.",
+    "notes": "A change in a provider value updates consumers. Split unrelated values into separate contexts when they change at different rates."
+  },
+  "Performance": {
+    "section": "Advanced",
+    "icon": "speedometer",
+    "description": "FlatList renders a window of rows from a longer collection. Supply stable keys and keep the work for each row small.",
+    "example": "import React, {memo} from 'react';\nimport {FlatList, Text} from 'react-native';\n\nconst items = Array.from({length: 500}, (_, i) => ({\n  id: String(i + 1),\n  title: 'Lesson ' + (i + 1),\n}));\n\nconst Row = memo(function Row({title}) {\n  return <Text style={{padding: 12}}>{title}</Text>;\n});\n\nfunction renderItem({item}) {\n  return <Row title={item.title} />;\n}\n\nexport default function App() {\n  return <FlatList data={items}\n    keyExtractor={item => item.id}\n    renderItem={renderItem} />;\n}",
+    "output": "A scrollable sequence from Lesson 1 to Lesson 500.",
+    "explanation": "FlatList passes each record to renderItem. Its key follows the record, while memo can skip rendering a row whose title is unchanged.",
+    "notes": "Measure scrolling on a real device. Avoid nesting a long FlatList inside a ScrollView that scrolls in the same direction."
+  },
+  "API Reference": {
+    "section": "References",
+    "icon": "book-open",
+    "description": "View and Text build the layout, Pressable handles interaction, and Alert displays a native dialog. Platform.select chooses a platform-specific value.",
+    "example": "import React from 'react';\nimport {Alert, Button, Platform} from 'react-native';\n\nexport default function App() {\n  const device = Platform.select({\n    android: 'Android',\n    ios: 'iOS',\n    default: 'another platform',\n  });\n  return <Button title=\"About\"\n    onPress={() => Alert.alert('Running on', device)} />;\n}",
+    "output": "On Android, tapping About opens a dialog containing Android.",
+    "explanation": "Platform.select returns the value for the current operating system. The press handler passes this value to the system alert.",
+    "notes": "Use Linking to open supported URLs, Image for pictures and FlatList for longer lists."
+  },
+  "Useful Libraries": {
+    "section": "References",
+    "icon": "library",
+    "description": "Safe Area Context helps content avoid display cutouts. React Navigation handles screens, Gesture Handler recognizes gestures, and Reanimated supports animations.",
+    "example": "import React from 'react';\nimport {Text} from 'react-native';\nimport {SafeAreaProvider, SafeAreaView}\n  from 'react-native-safe-area-context';\n\nexport default function App() {\n  return (\n    <SafeAreaProvider>\n      <SafeAreaView style={{flex: 1}}>\n        <Text>Ready to study</Text>\n      </SafeAreaView>\n    </SafeAreaProvider>\n  );\n}",
+    "output": "Ready to study appears inside the safe area.",
+    "explanation": "The provider measures the window insets and SafeAreaView applies padding to the affected edges. In an app with an existing root provider, reuse it.",
+    "notes": "Native modules such as AsyncStorage often require a native rebuild after installation. Check compatibility with the React Native version used by your project."
   }
 }

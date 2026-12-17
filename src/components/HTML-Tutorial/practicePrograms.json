@@ -6,15 +6,87 @@
     "difficulty": "easy",
     "category": "basic",
     "solution": "<h1>Welcome</h1>",
-    "explanation": "The <h1> tag defines the largest heading."
+    "explanation": "The h1 element identifies the highest heading level on the page."
   },
   {
     "id": 2,
     "title": "Add an Image",
-    "description": "Write HTML code to add an image with the source 'logo.png'.",
+    "description": "Add logo.png to identify a club called City Readers. Include an accessible text alternative.",
     "difficulty": "easy",
     "category": "basic",
-    "solution": "<img src=\"logo.png\" alt=\"Logo\">",
-    "explanation": "The <img> tag is used to embed images in HTML."
+    "solution": "<img src=\"logo.png\" alt=\"City Readers\">",
+    "explanation": "The source names the file. The alternative conveys the name shown in the logo."
+  },
+  {
+    "id": 3,
+    "title": "Jump to a Chapter",
+    "description": "Create a link labeled “Read chapter 2” that jumps to a heading on the same page.",
+    "difficulty": "easy",
+    "category": "links",
+    "solution": "<a href=\"#chapter-2\">Read chapter 2</a>\n<h2 id=\"chapter-2\">Chapter 2</h2>",
+    "explanation": "The part after # matches the heading id, letting the browser navigate without a script."
+  },
+  {
+    "id": 4,
+    "title": "Plan a Reading Session",
+    "description": "Create a numbered list with two steps. Under the first step, list a book and a pencil as supplies.",
+    "difficulty": "easy",
+    "category": "lists",
+    "solution": "<ol>\n  <li>Gather supplies\n    <ul>\n      <li>Book</li>\n      <li>Pencil</li>\n    </ul>\n  </li>\n  <li>Read for ten minutes.</li>\n</ol>",
+    "explanation": "The outer list preserves step order. Keeping the supplies inside the first li associates them with that step."
+  },
+  {
+    "id": 5,
+    "title": "Publish a Meeting Notice",
+    "description": "Write a standalone announcement with a heading, the machine-readable date 2027-04-09 and a link to venue.html.",
+    "difficulty": "medium",
+    "category": "semantics",
+    "solution": "<article>\n  <h2>April meeting</h2>\n  <p>Join us on <time datetime=\"2027-04-09\">9 April 2027</time>.</p>\n  <a href=\"venue.html\">View the venue</a>\n</article>",
+    "explanation": "An article can stand on its own. The time element displays a natural date while datetime stores a standard representation."
+  },
+  {
+    "id": 6,
+    "title": "Build a Timetable",
+    "description": "Make a table named Opening hours. Include Day and Hours column headers, a Monday row with 9–5 hours, and a Tuesday row marked Closed.",
+    "difficulty": "medium",
+    "category": "tables",
+    "solution": "<table>\n  <caption>Opening hours</caption>\n  <thead>\n    <tr><th scope=\"col\">Day</th><th scope=\"col\">Hours</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">Monday</th><td>9–5</td></tr>\n    <tr><th scope=\"row\">Tuesday</th><td>Closed</td></tr>\n  </tbody>\n</table>",
+    "explanation": "The caption names the data set. The scope attributes associate each value with its day and column."
+  },
+  {
+    "id": 7,
+    "title": "Search by Author",
+    "description": "Build a GET form that sends a required author name to /search under the key author. Give the field a visible label.",
+    "difficulty": "medium",
+    "category": "forms",
+    "solution": "<form action=\"/search\" method=\"get\">\n  <label for=\"writer\">Author (required)</label>\n  <input id=\"writer\" name=\"author\" required>\n  <button type=\"submit\">Find books</button>\n</form>",
+    "explanation": "The id connects the label to the control. The name determines the URL parameter. Entering Austen gives /search?author=Austen."
+  },
+  {
+    "id": 8,
+    "title": "Offer a Responsive Cover",
+    "description": "Use cover-small.jpg at narrow widths and cover-wide.jpg from 50rem. Provide a shared alternative that identifies the book.",
+    "difficulty": "medium",
+    "category": "images",
+    "solution": "<picture>\n  <source media=\"(min-width: 50rem)\"\n          srcset=\"cover-wide.jpg\">\n  <img src=\"cover-small.jpg\" alt=\"Book cover for The Secret Garden\">\n</picture>",
+    "explanation": "Both sources represent the same book. The media condition selects the wide source, and the img supplies the alternative for both."
+  },
+  {
+    "id": 9,
+    "title": "Group Delivery Choices",
+    "description": "Build a POST form for /reserve with a required email field and a required choice between pickup and post. Group and label the two options.",
+    "difficulty": "hard",
+    "category": "forms",
+    "solution": "<form method=\"post\" action=\"/reserve\">\n  <label for=\"mail\">Email (required)</label>\n  <input id=\"mail\" name=\"email\" type=\"email\" required>\n  <fieldset>\n    <legend>Delivery (required)</legend>\n    <label><input type=\"radio\" name=\"delivery\" value=\"pickup\" required> Pickup</label>\n    <label><input type=\"radio\" name=\"delivery\" value=\"post\" required> Post</label>\n  </fieldset>\n  <button type=\"submit\">Reserve</button>\n</form>",
+    "explanation": "The shared radio name makes the options mutually exclusive. The legend identifies the group, and each label gives its control an accessible name."
+  },
+  {
+    "id": 10,
+    "title": "Create an Accessible FAQ",
+    "description": "Make a complete English page titled Club FAQ. Include a skip link before site navigation, a main heading and two questions that readers can expand independently without JavaScript.",
+    "difficulty": "hard",
+    "category": "page structure",
+    "solution": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Club FAQ</title>\n  </head>\n  <body>\n    <a href=\"#content\">Skip to content</a>\n    <nav><a href=\"/\">Home</a></nav>\n    <main id=\"content\" tabindex=\"-1\">\n      <h1>Club FAQ</h1>\n      <details>\n        <summary>Who can join?</summary>\n        <p>Everyone is welcome.</p>\n      </details>\n      <details>\n        <summary>Where do we meet?</summary>\n        <p>At the library.</p>\n      </details>\n    </main>\n  </body>\n</html>",
+    "explanation": "The skip link targets the main area, which can receive focus without becoming another tab stop. Separate details elements give each question its own open state."
   }
 ]

@@ -14,7 +14,79 @@
     "description": "Write a function to add two numbers and return the result.",
     "difficulty": "easy",
     "category": "basic",
-    "solution": "function add(a, b) { return a + b; }",
-    "explanation": "This function takes two arguments and returns their sum."
+    "solution": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(7, 5));",
+    "explanation": "The function returns the sum to its caller. The console displays 12 for these two numeric arguments."
+  },
+  {
+    "id": 3,
+    "title": "Check a ticket price",
+    "description": "A ticket costs 5 credits for a child under 12 and 9 credits for everyone else. Print the price for age 12.",
+    "difficulty": "easy",
+    "category": "conditions",
+    "solution": "const age = 12;\nconst price = age < 12 ? 5 : 9;\nconsole.log(price);",
+    "explanation": "The condition is false at the boundary of 12, so the expression chooses 9."
+  },
+  {
+    "id": 4,
+    "title": "Count vowels",
+    "description": "Count the letters a, e, i, o and u in \"BrainBuilder\", ignoring case.",
+    "difficulty": "easy",
+    "category": "strings",
+    "solution": "let count = 0;\nfor (const letter of 'BrainBuilder'.toLowerCase()) {\n  if ('aeiou'.includes(letter)) count++;\n}\nconsole.log(count);",
+    "explanation": "Lowercasing lets one lookup handle either case. The five vowels are a, i, u, i and e."
+  },
+  {
+    "id": 5,
+    "title": "List available titles",
+    "description": "From Dune with 2 copies, Emma with 0 and Dracula with 1, list the titles that have copies available.",
+    "difficulty": "medium",
+    "category": "arrays",
+    "solution": "const books = [\n  { title: 'Dune', copies: 2 },\n  { title: 'Emma', copies: 0 },\n  { title: 'Dracula', copies: 1 }\n];\nconst titles = books\n  .filter(book => book.copies > 0)\n  .map(book => book.title);\nconsole.log(titles.join(', '));",
+    "explanation": "filter removes the entry with no copies. map extracts just the title from each remaining object. The output is Dune, Dracula."
+  },
+  {
+    "id": 6,
+    "title": "Calculate a basket total",
+    "description": "A basket contains three pens at 2 credits each and two books at 7 credits each. Calculate the total using reduce.",
+    "difficulty": "medium",
+    "category": "objects",
+    "solution": "const items = [\n  { units: 3, price: 2 },\n  { units: 2, price: 7 }\n];\nconst total = items.reduce((sum, item) => {\n  return sum + item.units * item.price;\n}, 0);\nconsole.log(total);",
+    "explanation": "Each iteration adds the line total to the running sum. The result is 20. Starting from zero also handles an empty basket."
+  },
+  {
+    "id": 7,
+    "title": "Count repeated words",
+    "description": "Count the words in \"Red blue red BLUE green\", ignoring case. Print each word once in order of first appearance.",
+    "difficulty": "medium",
+    "category": "maps",
+    "solution": "const words = 'Red blue red BLUE green';\nconst counts = new Map();\nfor (const word of words.toLowerCase().split(/\\s+/)) {\n  counts.set(word, (counts.get(word) ?? 0) + 1);\n}\nfor (const [word, n] of counts) {\n  console.log(word, n);\n}",
+    "explanation": "Each new word starts at zero before its count increases. Map iteration preserves insertion order, printing red 2, blue 2 and green 1."
+  },
+  {
+    "id": 8,
+    "title": "Build a click toggle",
+    "description": "Create a button in an open browser page. Switch its text between Show and Hide on each click.",
+    "difficulty": "medium",
+    "category": "browser events",
+    "solution": "const toggle = document.createElement('button');\ntoggle.textContent = 'Show';\ntoggle.addEventListener('click', () => {\n  const showing = toggle.textContent === 'Show';\n  toggle.textContent = showing ? 'Hide' : 'Show';\n});\ndocument.body.appendChild(toggle);",
+    "explanation": "The listener reads the current button label and chooses the other one. The first click displays Hide and the next click restores Show."
+  },
+  {
+    "id": 9,
+    "title": "Create a limited counter",
+    "description": "Return a function that counts up to a positive limit and stays there. Two counters must keep independent state.",
+    "difficulty": "hard",
+    "category": "closures",
+    "solution": "function limitedCounter(limit) {\n  let count = 0;\n  return function () {\n    count = Math.min(count + 1, limit);\n    return count;\n  };\n}\nconst a = limitedCounter(2);\nconst b = limitedCounter(5);\nconsole.log(a(), a(), a(), b());",
+    "explanation": "Each invocation of limitedCounter creates a new count. Math.min caps the increment at the captured limit. The output is 1 2 2 1."
+  },
+  {
+    "id": 10,
+    "title": "Combine asynchronous prices",
+    "description": "Given two promised prices of 8 and 12 credits, await both and print the total. Report an error if either promise rejects.",
+    "difficulty": "hard",
+    "category": "promises",
+    "solution": "async function printTotal(prices) {\n  try {\n    const values = await Promise.all(prices);\n    const sum = values.reduce((a, b) => a + b, 0);\n    console.log(sum);\n  } catch (error) {\n    console.log('Could not total prices:', error);\n  }\n}\nprintTotal([Promise.resolve(8), Promise.resolve(12)]);",
+    "explanation": "Promise.all fulfills when all prices arrive, preserving the input order. The sum prints 20. A rejection transfers control to the catch block and skips the calculation."
   }
 ]

@@ -5,8 +5,8 @@
     "description": "Create a simple React Native app that displays 'Hello, World!' on the screen.",
     "difficulty": "easy",
     "category": "basic",
-    "solution": "import React from 'react';\nimport { Text } from 'react-native';\n\nexport default function App() {\n  return <Text>Hello, World!</Text>;\n}",
-    "explanation": "This is the simplest React Native app that renders a Text component with a greeting."
+    "solution": "import React from 'react';\nimport {Text} from 'react-native';\n\nexport default function App() {\n  return <Text>Hello, World!</Text>;\n}",
+    "explanation": "React Native displays a string inside a Text element. The default export makes the component available to the registered app entry point."
   },
   {
     "id": 2,
@@ -14,7 +14,70 @@
     "description": "Build a simple counter app with increment and decrement buttons.",
     "difficulty": "easy",
     "category": "basic",
-    "solution": "import React, { useState } from 'react';\nimport { View, Text, Button } from 'react-native';\n\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <View>\n      <Text>Count: {count}</Text>\n      <Button title=\"+\" onPress={() => setCount(count + 1)} />\n      <Button title=\"-\" onPress={() => setCount(count - 1)} />\n    </View>\n  );\n}",
-    "explanation": "This app uses useState to manage the count and updates it with button presses."
+    "solution": "import React, {useState} from 'react';\nimport {View, Text, Button} from 'react-native';\n\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <View>\n      <Text>Count: {count}</Text>\n      <Button title=\"+\" onPress={() => setCount(n => n + 1)} />\n      <Button title=\"-\" onPress={() => setCount(n => n - 1)} />\n    </View>\n  );\n}",
+    "explanation": "The two press handlers update the same count. Passing an updater to setCount makes each change relative to the previous value."
+  },
+  {
+    "id": 3,
+    "title": "Reusable Profile Card",
+    "description": "Create a profile card that displays a name and an optional location. Omit the location row if the parent leaves it out.",
+    "difficulty": "easy",
+    "category": "components",
+    "solution": "import React from 'react';\nimport {Text, View} from 'react-native';\n\nfunction Profile({name, city}) {\n  return (\n    <View style={{padding: 16}}>\n      <Text style={{fontWeight: 'bold'}}>{name}</Text>\n      {city ? <Text>{city}</Text> : null}\n    </View>\n  );\n}\n\nexport default function App() {\n  return (\n    <View>\n      <Profile name=\"Riya\" city=\"Pune\" />\n      <Profile name=\"Dev\" />\n    </View>\n  );\n}",
+    "explanation": "Both cards use the same layout. The conditional returns null for the missing city, so the second card has only a name."
+  },
+  {
+    "id": 4,
+    "title": "Personal Greeting",
+    "description": "Show a greeting that changes as the user types. When the field is empty or contains only spaces, greet a guest.",
+    "difficulty": "easy",
+    "category": "forms",
+    "solution": "import React, {useState} from 'react';\nimport {Text, TextInput, View} from 'react-native';\n\nexport default function Greeting() {\n  const [name, setName] = useState('');\n  return (\n    <View>\n      <TextInput accessibilityLabel=\"Your name\"\n        placeholder=\"Your name\"\n        value={name} onChangeText={setName} />\n      <Text>Hello, {name.trim() || 'guest'}!</Text>\n    </View>\n  );\n}",
+    "explanation": "onChangeText supplies the latest string directly. Trimming it for display catches whitespace-only names while preserving the text being edited."
+  },
+  {
+    "id": 5,
+    "title": "Search Contacts",
+    "description": "Create a searchable FlatList of contact names. Ignore case, restore all names for an empty query and show an empty state for unmatched text.",
+    "difficulty": "medium",
+    "category": "lists",
+    "solution": "import React, {useState} from 'react';\nimport {FlatList, Text, TextInput, View} from 'react-native';\n\nconst contacts = [\n  {id: 'a', name: 'Mira'},\n  {id: 'b', name: 'Amit'},\n  {id: 'c', name: 'Tara'},\n];\n\nexport default function Contacts() {\n  const [query, setQuery] = useState('');\n  const term = query.trim().toLowerCase();\n  const filtered = contacts.filter(person =>\n    person.name.toLowerCase().includes(term)\n  );\n  return (\n    <View style={{flex: 1}}>\n      <TextInput value={query} onChangeText={setQuery}\n        accessibilityLabel=\"Search contacts\"\n        placeholder=\"Search contacts\" />\n      <FlatList data={filtered}\n        keyExtractor={person => person.id}\n        renderItem={({item}) => <Text>{item.name}</Text>}\n        ListEmptyComponent={<Text>No contacts found</Text>} />\n    </View>\n  );\n}",
+    "explanation": "Each render filters the original array. An empty string matches every name. The list uses persistent contact IDs and displays ListEmptyComponent only when the filtered collection is empty."
+  },
+  {
+    "id": 6,
+    "title": "Study Checklist",
+    "description": "Let a learner mark three tasks complete, tap again to undo and see the number completed. Make the status available to screen readers.",
+    "difficulty": "medium",
+    "category": "state",
+    "solution": "import React, {useState} from 'react';\nimport {Pressable, Text, View} from 'react-native';\n\nconst tasks = ['Read', 'Practice', 'Review'];\n\nexport default function Checklist() {\n  const [done, setDone] = useState([]);\n\n  function toggle(task) {\n    setDone(previous => previous.includes(task)\n      ? previous.filter(t => t !== task)\n      : [...previous, task]);\n  }\n\n  return (\n    <View>\n      <Text>{done.length} of {tasks.length} complete</Text>\n      {tasks.map(task => (\n        <Pressable key={task} accessibilityRole=\"checkbox\"\n          accessibilityState={{checked: done.includes(task)}}\n          style={{padding: 14}} onPress={() => toggle(task)}>\n          <Text>{done.includes(task) ? '✓ ' : '○ '}{task}</Text>\n        </Pressable>\n      ))}\n    </View>\n  );\n}",
+    "explanation": "The state array stores each completed task once. Filtering removes a completed task and spreading adds a new one. The label and the accessibility state both read from the same array."
+  },
+  {
+    "id": 7,
+    "title": "Adaptive Course Grid",
+    "description": "Build a scrollable grid with two columns on compact screens and three columns when the window is at least 600 units wide. Adapt to rotation.",
+    "difficulty": "medium",
+    "category": "layout",
+    "solution": "import React from 'react';\nimport {FlatList, Text, useWindowDimensions} from 'react-native';\n\nconst courses = ['C', 'Java', 'SQL', 'React', 'CSS', 'Python'];\n\nexport default function Grid() {\n  const {width} = useWindowDimensions();\n  const columns = width >= 600 ? 3 : 2;\n  return (\n    <FlatList key={columns} numColumns={columns}\n      data={courses} keyExtractor={item => item}\n      renderItem={({item}) => (\n        <Text style={{\n          flex: 1, padding: 16, margin: 4,\n          backgroundColor: '#E0E7FF', color: '#222244',\n        }}>\n          {item}\n        </Text>\n      )}\n    />\n  );\n}",
+    "explanation": "useWindowDimensions supplies a fresh width after rotation. Changing the list key remounts FlatList when the column count changes, so it builds new rows for the updated layout."
+  },
+  {
+    "id": 8,
+    "title": "Save a Reading Preference",
+    "description": "Use AsyncStorage to remember a large-text preference. Wait for the stored value before enabling changes, and show feedback if saving fails.",
+    "difficulty": "hard",
+    "category": "storage",
+    "solution": "import React, {useEffect, useState} from 'react';\nimport {Switch, Text, View} from 'react-native';\nimport AsyncStorage from '@react-native-async-storage/async-storage';\n\nconst key = 'reading.largeText';\n\nexport default function Preference() {\n  const [large, setLarge] = useState(false);\n  const [busy, setBusy] = useState(true);\n  const [message, setMessage] = useState('Loading');\n\n  useEffect(() => {\n    let active = true;\n    AsyncStorage.getItem(key)\n      .then(value => {\n        if (!active) return;\n        setLarge(value === 'true');\n        setMessage('');\n      })\n      .catch(() => {\n        if (active) setMessage('Could not read preference');\n      })\n      .finally(() => {\n        if (active) setBusy(false);\n      });\n    return () => { active = false; };\n  }, []);\n\n  async function change(value) {\n    setBusy(true);\n    try {\n      await AsyncStorage.setItem(key, String(value));\n      setLarge(value);\n      setMessage('Saved');\n    } catch {\n      setMessage('Could not save preference');\n    } finally {\n      setBusy(false);\n    }\n  }\n\n  return (\n    <View>\n      <Text style={{fontSize: large ? 24 : 16}}>Study guide</Text>\n      <Switch value={large} disabled={busy}\n        accessibilityLabel=\"Large text\" onValueChange={change} />\n      <Text>{message}</Text>\n    </View>\n  );\n}",
+    "explanation": "The switch remains disabled while a read or write is pending. Only a successful write changes the displayed choice, so a failed save leaves the previously selected size visible."
+  },
+  {
+    "id": 9,
+    "title": "Pause a Background Timer",
+    "description": "Count one-second ticks only while the app is active. Pause on backgrounding, resume on return and release every listener and interval on unmount.",
+    "difficulty": "hard",
+    "category": "lifecycle",
+    "solution": "import React, {useEffect, useState} from 'react';\nimport {AppState, Text} from 'react-native';\n\nexport default function FocusTimer() {\n  const [ticks, setTicks] = useState(0);\n  const [status, setStatus] = useState(AppState.currentState);\n\n  useEffect(() => {\n    const sub = AppState.addEventListener('change', setStatus);\n    return () => sub.remove();\n  }, []);\n\n  useEffect(() => {\n    if (status !== 'active') return;\n    const id = setInterval(() => setTicks(n => n + 1), 1000);\n    return () => clearInterval(id);\n  }, [status]);\n\n  return <Text>Active ticks: {ticks}</Text>;\n}",
+    "explanation": "One effect tracks app state. Another owns the interval while the status is active. Cleanup removes the old interval before a status change takes effect. This counts timer callbacks, so delays and partial seconds can affect the total."
   }
 ]

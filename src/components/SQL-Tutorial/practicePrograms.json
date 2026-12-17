@@ -2,11 +2,11 @@
   {
     "id": 1,
     "title": "Select All Users",
-    "description": "Write an SQL query to select all users from a table named users.",
+    "description": "Write an SQL query to select all users from a table named users. Use the sample tables from Database Concepts and SQL Syntax for these exercises.",
     "difficulty": "easy",
     "category": "basic",
     "solution": "SELECT * FROM users;",
-    "explanation": "This query selects all columns and rows from the users table."
+    "explanation": "The star returns every column. Without a WHERE clause, all four users in the sample are included."
   },
   {
     "id": 2,
@@ -15,6 +15,78 @@
     "difficulty": "easy",
     "category": "basic",
     "solution": "SELECT COUNT(*) FROM orders;",
-    "explanation": "COUNT(*) returns the total number of rows in the orders table."
+    "explanation": "COUNT(*) counts every row. There are five orders in the sample, even though only three people placed orders."
+  },
+  {
+    "id": 3,
+    "title": "Find Adult Readers",
+    "description": "From users(id, name, age), list the names of people aged at least 18 in alphabetical order.",
+    "difficulty": "easy",
+    "category": "filtering",
+    "solution": "SELECT name\nFROM users\nWHERE age >= 18\nORDER BY name;",
+    "explanation": "Aya and Cy qualify. A missing age does not satisfy the comparison."
+  },
+  {
+    "id": 4,
+    "title": "Find the Two Largest Orders",
+    "description": "Show id and amount for the two highest-value rows of orders. If amounts tie, prefer the lower id.",
+    "difficulty": "easy",
+    "category": "sorting",
+    "solution": "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC\nLIMIT 2;",
+    "explanation": "The two sort keys create a consistent order before LIMIT keeps orders 104 and 102."
+  },
+  {
+    "id": 5,
+    "title": "Report Missing Ages",
+    "description": "List each country in users with its count of missing ages. Include countries where the count is zero. Sort by country.",
+    "difficulty": "medium",
+    "category": "null values",
+    "solution": "SELECT country,\n       COUNT(*) - COUNT(age) AS missing\nFROM users\nGROUP BY country\nORDER BY country;",
+    "explanation": "Subtracting known ages from the total leaves the missing count. GB has one missing value and IN has zero."
+  },
+  {
+    "id": 6,
+    "title": "List Every Buyer and Nonbuyer",
+    "description": "Show every user id, name and order count. Match orders.user_id to users.id and include users who placed no orders.",
+    "difficulty": "medium",
+    "category": "joins",
+    "solution": "SELECT u.id, u.name, COUNT(o.id) AS order_count\nFROM users AS u\nLEFT JOIN orders AS o ON o.user_id = u.id\nGROUP BY u.id, u.name\nORDER BY u.id;",
+    "explanation": "A left join retains Di. Counting the non-null order id gives Di zero, while COUNT(*) would include the unmatched row. Grouping by id keeps people with identical names separate."
+  },
+  {
+    "id": 7,
+    "title": "Find Repeat Buyers",
+    "description": "List buyers who placed at least two orders. Show their user_id and total amount, highest total first. Break ties by user_id.",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "solution": "SELECT user_id, SUM(amount) AS total\nFROM orders\nGROUP BY user_id\nHAVING COUNT(*) >= 2\nORDER BY total DESC, user_id;",
+    "explanation": "HAVING examines each order group. Buyer 3 spent 90 units and buyer 1 spent 60. Buyer 2 placed only one order."
+  },
+  {
+    "id": 8,
+    "title": "Find Users Without Orders",
+    "description": "Use a correlated subquery to return the id and name of each user who has never placed an order.",
+    "difficulty": "medium",
+    "category": "subqueries",
+    "solution": "SELECT u.id, u.name\nFROM users AS u\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM orders AS o\n  WHERE o.user_id = u.id\n)\nORDER BY u.id;",
+    "explanation": "The inner query looks for an order matching the current user. NOT EXISTS keeps users with no match. The sample returns Di."
+  },
+  {
+    "id": 9,
+    "title": "Compare Buyer Totals",
+    "description": "Find buyers whose total spending exceeds the average total among people with at least one order. Return name and spending, highest first.",
+    "difficulty": "hard",
+    "category": "common table expressions",
+    "solution": "WITH totals AS (\n  SELECT user_id, SUM(amount) AS spent\n  FROM orders\n  GROUP BY user_id\n)\nSELECT u.name, t.spent\nFROM totals AS t\nJOIN users AS u ON u.id = t.user_id\nWHERE t.spent > (SELECT AVG(spent) FROM totals)\nORDER BY t.spent DESC, u.id;",
+    "explanation": "The grouped totals are 60, 80 and 90. Comparing with their average of about 76.67 returns Cy and Bo. Averaging individual orders would answer a different question."
+  },
+  {
+    "id": 10,
+    "title": "Rank Orders Within Each Account",
+    "description": "Return one largest order per user with orders. Include user_id, id and amount. If several orders tie for largest, keep the smallest id.",
+    "difficulty": "hard",
+    "category": "window functions",
+    "solution": "WITH ranked AS (\n  SELECT user_id, id, amount,\n         ROW_NUMBER() OVER (\n           PARTITION BY user_id\n           ORDER BY amount DESC, id ASC\n         ) AS position\n  FROM orders\n)\nSELECT user_id, id, amount\nFROM ranked\nWHERE position = 1\nORDER BY user_id;",
+    "explanation": "ROW_NUMBER starts at one for each user. Sorting by amount then id picks a single winner, including when the maximum is tied. In user order the winning order ids are 101, 104 and 102."
   }
 ]

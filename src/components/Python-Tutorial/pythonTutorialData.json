@@ -1,13 +1,147 @@
 {
-  "Python HOME": { "notes": "Explore the different sections to learn about Python concepts, syntax, and best practices." },
-  "Python Intro": { "notes": "Python is a high-level, interpreted programming language known for its readability." },
-  "Python Syntax": { "notes": "Python uses indentation to define code blocks instead of curly braces." },
-  "Python Variables": { "notes": "Variables are created when you assign a value to them." },
-  "Python Data Types": { "notes": "Python supports various data types including int, float, str, list, tuple, dict, and set." },
-  "Python Functions": { "notes": "Functions are defined using the def keyword." },
-  "Python Classes": { "notes": "Classes provide a means of bundling data and functionality together." },
-  "Python Loops": { "notes": "Python supports for and while loops." },
-  "Python Conditionals": { "notes": "if, elif, and else are used for conditional statements." },
-  "Python Modules": { "notes": "Modules are files containing Python code that can be imported." },
-  "Python Exceptions": { "notes": "Exceptions are errors detected during execution." }
+  "Python HOME": {
+    "section": "Basics",
+    "icon": "home",
+    "description": "Start with a short script, then learn to organize data, make decisions and reuse functions. Later lessons cover generators and resource management.",
+    "syntax": "python3 learn.py",
+    "example": "print('Ready to learn')",
+    "output": "Ready to learn",
+    "explanation": "Save the example as learn.py, open a terminal in the same directory and run the command above. The Python interpreter evaluates the script from top to bottom.",
+    "notes": "Use Python 3. On Windows, the launcher command may be py learn.py."
+  },
+  "Python Intro": {
+    "section": "Basics",
+    "icon": "information",
+    "description": "Python expressions produce values. You can pass a value directly to a function or keep it under a name for later use.",
+    "example": "minutes = 3 * 15\nprint('Minutes studied:', minutes)",
+    "output": "Minutes studied: 45",
+    "explanation": "The multiplication runs before the assignment. print displays the message and the calculated value with a space between them.",
+    "notes": "Try changing the number of sessions. Predict the result before running the script again."
+  },
+  "Python Syntax": {
+    "section": "Basics",
+    "icon": "code-braces",
+    "description": "Indentation tells Python which statements form a block. A colon introduces the block for a condition or loop.",
+    "example": "books = 2\nif books > 0:\n    print('Open a book')\n    print('Read a page')\nprint('Done')",
+    "output": "Open a book\nRead a page\nDone",
+    "explanation": "The two indented lines run only when books is positive. The last line returns to the left margin and runs regardless of the condition.",
+    "notes": "Use four spaces per indentation level. Avoid mixing tabs and spaces."
+  },
+  "Python Variables": {
+    "section": "Basics",
+    "icon": "variable",
+    "description": "Assignment binds a name to an object. Assigning a new value to a name leaves other names bound to their existing objects.",
+    "example": "score = 7\nprevious = score\nscore += 2\nprint(previous, score)",
+    "output": "7 9",
+    "explanation": "Both names begin with the integer 7. Integers are immutable, so the addition binds score to 9 while previous remains 7.",
+    "notes": "Mutable objects such as lists behave differently. Two names can refer to one list and observe the same changes."
+  },
+  "Python Data Types": {
+    "section": "Basics",
+    "icon": "database",
+    "description": "Values have types such as int, float, str and bool. The type determines which operations are available and what they mean.",
+    "example": "items = '12'\nprint(items + '3')\nprint(int(items) + 3)\nprint(float(items) / 2)\nprint(int(items) > 10)",
+    "output": "123\n15\n6.0\nTrue",
+    "explanation": "Adding two strings joins their text. Converting the text to a number enables arithmetic and numeric comparisons.",
+    "notes": "The built-in input function returns a string. Handle invalid input when converting it to a number."
+  },
+  "Python Lists and Tuples": {
+    "section": "Collections",
+    "icon": "format-list-bulleted",
+    "description": "Lists and tuples both keep items in order. Use a list when the sequence will change and a tuple for a fixed grouping.",
+    "example": "days = ['Mon', 'Tue']\ndays.append('Wed')\nstart, end = (9, 11)\nprint(days[-1], end - start)",
+    "output": "Wed 2",
+    "explanation": "append adds an item to the existing list. Index -1 retrieves its last item. Tuple unpacking assigns each hour to its own name.",
+    "notes": "A slice such as days[:2] includes the first two items. Its stop position is exclusive."
+  },
+  "Python Dictionaries and Sets": {
+    "section": "Collections",
+    "icon": "code-json",
+    "description": "Use a dictionary for key-based lookups and a set for the distinct values in a collection.",
+    "example": "prices = {'tea': 2, 'coffee': 3}\norders = ['tea', 'tea', 'coffee']\nprint(prices.get('water', 0))\nprint(len(set(orders)))",
+    "output": "0\n2",
+    "explanation": "The get method supplies 0 when a key is absent. Converting orders to a set removes the second tea, leaving two distinct drinks.",
+    "notes": "Use a list if repeated values or their original positions matter."
+  },
+  "Python Conditionals": {
+    "section": "Control flow and functions",
+    "icon": "call-split",
+    "description": "Use if, elif and else to choose one path based on the first true condition.",
+    "example": "stock = 2\nif stock == 0:\n    print('Sold out')\nelif stock < 5:\n    print('Low stock')\nelse:\n    print('Available')",
+    "output": "Low stock",
+    "explanation": "The equality check fails. Python takes the second branch because 2 is less than 5, then skips the rest of the chain.",
+    "notes": "Compare values with ==. Use = to assign a value to a name."
+  },
+  "Python Loops": {
+    "section": "Control flow and functions",
+    "icon": "repeat",
+    "description": "A for loop visits the items of an iterable. A while loop repeats as long as its condition stays true.",
+    "example": "total = 0\nfor minutes in [5, 10, 15]:\n    total += minutes\nprint(total)\nwhile total > 0:\n    total -= 10\nprint(total)",
+    "output": "30\n0",
+    "explanation": "The first loop adds the durations. The second subtracts ten at a time until total reaches zero.",
+    "notes": "Each while loop needs a way to stop. A break statement exits a loop immediately."
+  },
+  "Python Functions": {
+    "section": "Control flow and functions",
+    "icon": "function",
+    "description": "Define a reusable operation with def. Parameters receive the arguments, and return sends a result back to the caller.",
+    "example": "def cost(quantity, price=3):\n    return quantity * price\n\nprint(cost(4))\nprint(cost(4, price=5))",
+    "output": "12\n20",
+    "explanation": "The first call uses the default price of 3. The second supplies a keyword argument that changes the price for that call.",
+    "notes": "A function that reaches its end without returning a value returns None."
+  },
+  "Python Classes": {
+    "section": "Classes and modules",
+    "icon": "cube-outline",
+    "description": "An instance combines data with methods that operate on that data. A class describes how its instances work.",
+    "example": "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def next_value(self):\n        self.count += 1\n        return self.count\n\ncounter = Counter()\nprint(counter.next_value())\nprint(counter.next_value())",
+    "output": "1\n2",
+    "explanation": "The initializer sets the count for a new instance. Each method call uses self to read and update that same instance.",
+    "notes": "Creating a second Counter gives it an independent count starting at zero."
+  },
+  "Python Modules": {
+    "section": "Classes and modules",
+    "icon": "package-variant",
+    "description": "A module groups reusable definitions. The standard library includes modules for mathematics, dates, files and many other tasks.",
+    "example": "import math\n\nstudents = 23\ncapacity = 5\nprint(math.ceil(students / capacity))",
+    "output": "5",
+    "explanation": "The quotient is 4.6. math.ceil rounds upward, so five groups are needed to fit every student.",
+    "notes": "Avoid naming your own file math.py because Python may import it in place of the standard library module."
+  },
+  "Python Exceptions": {
+    "section": "Classes and modules",
+    "icon": "alert-circle-outline",
+    "description": "An operation can raise an exception when it cannot produce a result. Catch specific failures that the program can handle.",
+    "example": "value = 'ten'\ntry:\n    count = int(value)\nexcept ValueError:\n    print('Use whole numbers')\nelse:\n    print(count * 2)",
+    "output": "Use whole numbers",
+    "explanation": "int raises ValueError for the text ten. Python executes the matching handler. The else block would run if conversion succeeded.",
+    "notes": "Keep the try block focused on the operation expected to fail."
+  },
+  "Python Comprehensions": {
+    "section": "Advanced topics",
+    "icon": "filter",
+    "description": "A comprehension builds a collection from an iterable. It can also filter the source before transforming each value.",
+    "example": "scores = [42, 80, 65, 30]\npassed = [s for s in scores if s >= 60]\nprint(passed)\nprint({s: s + 5 for s in passed})",
+    "output": "[80, 65]\n{80: 85, 65: 70}",
+    "explanation": "The first comprehension keeps passing scores. The second pairs each surviving score with the result of adding five points.",
+    "notes": "Use a regular loop when a transformation needs several steps or side effects."
+  },
+  "Python Generators": {
+    "section": "Advanced topics",
+    "icon": "play-circle-outline",
+    "description": "A function containing yield creates a generator. It produces one value at a time and remembers where it paused.",
+    "example": "def countdown(start):\n    while start > 0:\n        yield start\n        start -= 1\n\nsteps = countdown(3)\nprint(next(steps))\nprint(list(steps))",
+    "output": "3\n[2, 1]",
+    "explanation": "The first next call pauses at yield with the value 3. Converting the generator to a list resumes it and collects only the remaining values.",
+    "notes": "An exhausted generator stays exhausted. Call the generator function again to start a new sequence."
+  },
+  "Python Context Managers": {
+    "section": "Advanced topics",
+    "icon": "file-document-outline",
+    "description": "A with statement asks a context manager to set up a resource and clean it up when control leaves the block.",
+    "example": "from io import StringIO\n\nwith StringIO('red\\nblue\\n') as stream:\n    print(stream.readline().strip())\nprint(stream.closed)",
+    "output": "red\nTrue",
+    "explanation": "StringIO acts like a text file in memory. The with block reads a line and closes the stream on exit, even if the block raises an exception.",
+    "notes": "For a real file, use with open(\"notes.txt\", encoding=\"utf-8\") as stream and read inside the block."
+  }
 }

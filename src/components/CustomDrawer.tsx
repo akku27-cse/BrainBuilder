@@ -1,93 +1,107 @@
-// components/CustomDrawer.js
 import React from 'react';
-import { View, Text, Image, StyleSheet, Linking } from 'react-native';
-import { DrawerContentScrollView, DrawerItemList } from '@react-navigation/drawer';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Alert,
+  Share,
+  TouchableOpacity,
+} from 'react-native';
+import {
+  DrawerContentScrollView,
+  DrawerItemList,
+  DrawerContentComponentProps,
+} from '@react-navigation/drawer';
 import DeviceInfo from 'react-native-device-info';
-import Icon from 'react-native-vector-icons/FontAwesome';
-import Share from 'react-native-share';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {useLibrary} from './common/Library';
+import {ui} from './common/ui';
 
-const CustomDrawer = (props:any) => {
-  const shareApp = async () => {
-    try {
-      await Share.open({
-        title: 'Check out this app',
-        message: 'I found this awesome app, you should try it!',
-      });
-    } catch (error) {
-      console.log('Error sharing:', error);
-    }
-  };
+async function shareApp() {
+  try {
+    await Share.share({
+      title: 'BrainBuilder',
+      message:
+        'Learn programming offline with BrainBuilder. https://github.com/akku27-cse/BrainBuilder',
+    });
+  } catch {
+    Alert.alert('Unable to share', 'Please try again later.');
+  }
+}
 
+export default function CustomDrawer(props: DrawerContentComponentProps) {
+  const {colors, setAppearance, appearance} = useLibrary();
   return (
-    <View style={styles.container}>
-      <DrawerContentScrollView {...props}>
-        {/* App Logo */}
-        <View style={styles.logoContainer}>
-          <Image 
-            source={require('../assets/ProfilePic.png')}
-            style={styles.logo}
-          />
+    <DrawerContentScrollView {...props}>
+      <View style={[styles.brand, ui.row]}>
+        <Icon name="brain" color={colors.primary} size={36} />
+        <Text style={[ui.title, {color: colors.text}]}>BrainBuilder</Text>
+      </View>
+      <DrawerItemList {...props} />
+      <TouchableOpacity
+        style={[styles.share, ui.row]}
+        accessibilityRole="button"
+        onPress={shareApp}>
+        <Icon name="share-variant-outline" color={colors.text} size={22} />
+        <Text style={[ui.small, styles.shareText, {color: colors.text}]}>
+          Share App
+        </Text>
+      </TouchableOpacity>
+      <View style={[styles.settings, {borderColor: colors.border}]}>
+        <Text style={[ui.eyebrow, {color: colors.muted}]}>Appearance</Text>
+        <View style={[styles.choices, {backgroundColor: colors.background}]}>
+          {(['system', 'light', 'dark'] as const).map(option => {
+            const selected = option === appearance;
+            return (
+              <TouchableOpacity
+                accessibilityRole="radio"
+                accessibilityState={{checked: selected}}
+                key={option}
+                style={[
+                  styles.choice,
+                  selected && {backgroundColor: colors.tint},
+                ]}
+                onPress={() => setAppearance(option)}>
+                <Text
+                  style={[
+                    styles.choiceLabel,
+                    {color: selected ? colors.primary : colors.muted},
+                  ]}>
+                  {option}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
         </View>
-        
-        {/* Default drawer items    */}
-        <DrawerItemList {...props} />
-        
-     
-        
-        {/* Share App */}
-        <View style={styles.drawerItem} onTouchEnd={shareApp}>
-          <Icon name="share" size={20} color="#333" style={styles.icon} />
-          <Text style={styles.label}>Share App</Text>
-        </View>
-      </DrawerContentScrollView>
-      
-      {/* App Version */}
-      <View style={styles.footer}>
-        <Text style={styles.versionText}>
+        <Text style={[ui.small, {color: colors.muted}]}>
           Version {DeviceInfo.getVersion()}
         </Text>
       </View>
-    </View>
+    </DrawerContentScrollView>
   );
-};
+}
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  brand: {paddingHorizontal: 12, paddingVertical: 24},
+  share: {paddingHorizontal: 16, minHeight: 54},
+  shareText: {fontWeight: '600'},
+  settings: {borderTopWidth: 1, paddingTop: 20, margin: 12, gap: 16},
+  choices: {
+    borderRadius: 12,
+    padding: 3,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
   },
-  logoContainer: {
-    padding: 20,
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-  },
-  logo: {
-    height: 100,
-    width: 100,
+  choice: {
+    minHeight: 44,
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 6,
     borderRadius: 10,
   },
-  drawerItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 15,
-    marginLeft: 10,
-  },
-  icon: {
-    marginRight: 15,
-  },
-  label: {
-    fontSize: 16,
-  },
-  footer: {
-    padding: 20,
-    borderTopWidth: 1,
-    borderTopColor: '#eee',
-  },
-  versionText: {
-    fontSize: 14,
-    color: '#666',
+  choiceLabel: {
     textAlign: 'center',
+    fontWeight: '600',
+    textTransform: 'capitalize',
   },
 });
-
-export default CustomDrawer;

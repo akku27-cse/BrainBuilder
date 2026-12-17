@@ -1,66 +1,155 @@
 {
   "Introduction": {
+    "section": "Basics",
     "icon": "information",
-    "description": "SQL is a standard language for storing, manipulating, and retrieving data in databases.",
-    "notes": "SQL stands for Structured Query Language."
+    "description": "SQL stands for Structured Query Language. It lets you describe which data to store, retrieve or change in a relational database.",
+    "example": "SELECT 12 * 3 AS total;",
+    "output": "total\n36",
+    "explanation": "SELECT can evaluate an expression even when there is no table. AS gives the result column a readable heading.",
+    "notes": "These examples use SQLite syntax. To follow along, start with a fresh practice database and run Database Concepts, then SQL Syntax."
   },
   "Database Concepts": {
+    "section": "Basics",
     "icon": "database",
-    "description": "Databases store data in tables, which consist of rows and columns.",
-    "notes": "Each table should have a primary key."
+    "description": "A table stores rows with named columns. A primary key identifies a row even when several people have the same name.",
+    "example": "CREATE TABLE users (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  age INTEGER CHECK (age >= 0),\n  country TEXT NOT NULL\n);\n\nINSERT INTO users (id, name, age, country)\nVALUES\n  (1, 'Aya', 24, 'IN'),\n  (2, 'Bo', 17, 'IN'),\n  (3, 'Cy', 32, 'GB'),\n  (4, 'Di', NULL, 'GB');\n\nSELECT id, name FROM users ORDER BY id;",
+    "output": "id  name\n1   Aya\n2   Bo\n3   Cy\n4   Di",
+    "explanation": "CREATE TABLE defines the structure. INSERT adds four rows. A missing age is allowed because only name and country are explicitly marked NOT NULL and the age check permits NULL.",
+    "notes": "Run this setup once. Keep the same database open for the remaining lessons."
   },
   "SQL Syntax": {
+    "section": "Basics",
     "icon": "code-braces",
-    "description": "SQL syntax is the set of rules for writing SQL statements.",
-    "example": "SELECT column1, column2 FROM table_name;",
-    "notes": "SQL keywords are not case sensitive."
+    "description": "SQL statements combine keywords, identifiers and values. Add a second table to track each order and its owner.",
+    "example": "PRAGMA foreign_keys = ON;\n\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  user_id INTEGER NOT NULL REFERENCES users(id),\n  amount INTEGER NOT NULL CHECK (amount > 0)\n);\n\nINSERT INTO orders (id, user_id, amount)\nVALUES\n  (101, 1, 40),\n  (102, 3, 60),\n  (103, 1, 20),\n  (104, 2, 80),\n  (105, 3, 30);\n\nSELECT COUNT(*) AS orders_placed FROM orders;",
+    "output": "orders_placed\n5",
+    "explanation": "The foreign key links user_id to users.id. More than one order can belong to the same user. Amounts here use whole units. Semicolons separate complete statements.",
+    "notes": "Run this step once after Database Concepts. In SQLite, enable foreign keys for each connection before starting a transaction."
   },
   "SELECT Statement": {
+    "section": "Querying rows",
     "icon": "magnify",
-    "description": "The SELECT statement is used to select data from a database.",
-    "example": "SELECT * FROM users;",
-    "output": "All rows from the users table."
+    "description": "List the columns to return after SELECT and name the source table after FROM.",
+    "example": "SELECT name, country AS region\nFROM users\nORDER BY id;",
+    "output": "name  region\nAya   IN\nBo    IN\nCy    GB\nDi    GB",
+    "explanation": "The result has two columns. Renaming country in the result leaves its stored name unchanged.",
+    "notes": "SELECT * retrieves every column. An explicit column list makes the result shape easier to maintain."
   },
   "WHERE Clause": {
+    "section": "Querying rows",
     "icon": "filter",
-    "description": "The WHERE clause is used to filter records.",
-    "example": "SELECT * FROM users WHERE age > 18;",
-    "notes": "WHERE is used with SELECT, UPDATE, DELETE."
+    "description": "WHERE keeps rows for which the condition is true. Combine conditions with AND, OR and parentheses.",
+    "example": "SELECT name, age\nFROM users\nWHERE age > 18 AND country = 'IN'\nORDER BY id;",
+    "output": "name  age\nAya   24",
+    "explanation": "Aya meets both conditions. Bo is younger than 19, and Cy and Di live in a different country.",
+    "notes": "Use single quotes around text literals. Supply user-entered values through parameter binding in your database client."
   },
   "ORDER BY": {
+    "section": "Querying rows",
     "icon": "sort",
-    "description": "ORDER BY is used to sort the result set.",
-    "example": "SELECT * FROM users ORDER BY name ASC;",
-    "notes": "Default is ascending order."
+    "description": "ORDER BY sorts a result. ASC sorts in ascending order and DESC reverses it. LIMIT returns a small portion of the sorted rows.",
+    "example": "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC\nLIMIT 3;",
+    "output": "id   amount\n104  80\n102  60\n101  40",
+    "explanation": "Sorting puts the largest orders first. If two amounts match, the lower id comes first. LIMIT then keeps the first three rows.",
+    "notes": "Without ORDER BY, row order is unspecified. For stable pagination, include a unique tie breaker."
+  },
+  "NULL Values": {
+    "section": "Querying rows",
+    "icon": "help-circle-outline",
+    "description": "NULL represents missing or unknown information. Use IS NULL or IS NOT NULL to check for it.",
+    "example": "SELECT name, COALESCE(age, 'Unknown') AS age\nFROM users\nWHERE age IS NULL;",
+    "output": "name  age\nDi    Unknown",
+    "explanation": "Di has no recorded age. COALESCE returns the first non-null argument, so the query displays a label without changing the row.",
+    "notes": "A comparison such as age = NULL evaluates to unknown and cannot satisfy a WHERE filter."
   },
   "Joins": {
+    "section": "Combining data",
     "icon": "link",
-    "description": "Joins are used to combine rows from two or more tables.",
-    "example": "SELECT users.name, orders.amount FROM users JOIN orders ON users.id = orders.user_id;",
-    "notes": "Types: INNER, LEFT, RIGHT, FULL."
+    "description": "A join combines rows according to a condition. A LEFT JOIN also returns each left-side row with no match.",
+    "example": "SELECT u.name, o.amount\nFROM users AS u\nLEFT JOIN orders AS o ON o.user_id = u.id\nORDER BY u.id, o.id;",
+    "output": "name  amount\nAya   40\nAya   20\nBo    80\nCy    60\nCy    30\nDi    NULL",
+    "explanation": "Each order produces a matching row. Di has no order, so the columns from orders are NULL on that row. An inner join would omit Di.",
+    "notes": "Put filters on the right-hand table in ON when unmatched left rows should still appear."
   },
   "Group By": {
+    "section": "Combining data",
     "icon": "format-list-group",
-    "description": "GROUP BY groups rows that have the same values.",
-    "example": "SELECT COUNT(*), country FROM users GROUP BY country;",
-    "notes": "Often used with aggregate functions."
+    "description": "GROUP BY collects rows with the same grouping key into one result row per group.",
+    "example": "SELECT country, COUNT(*) AS people\nFROM users\nGROUP BY country\nORDER BY country;",
+    "output": "country  people\nGB       2\nIN       2",
+    "explanation": "Cy and Di form one group. Aya and Bo form the other. COUNT(*) counts all rows, including the row with no recorded age.",
+    "notes": "For portable queries, include each selected non-aggregate expression in the grouping keys."
+  },
+  "HAVING": {
+    "section": "Combining data",
+    "icon": "filter-outline",
+    "description": "WHERE filters input rows before grouping. HAVING filters groups after aggregate values have been computed.",
+    "example": "SELECT user_id, SUM(amount) AS total\nFROM orders\nWHERE amount >= 30\nGROUP BY user_id\nHAVING SUM(amount) >= 70\nORDER BY user_id;",
+    "output": "user_id  total\n2        80\n3        90",
+    "explanation": "The 20-unit order is removed before grouping. User 1 then has only 40 units, so the HAVING clause excludes that group.",
+    "notes": "Use WHERE for conditions on individual orders so fewer rows need to be grouped."
   },
   "Subqueries": {
+    "section": "Combining data",
     "icon": "subdirectory-arrow-right",
-    "description": "A subquery is a query within another query.",
-    "example": "SELECT name FROM users WHERE id IN (SELECT user_id FROM orders);",
-    "notes": "Subqueries can be used in SELECT, INSERT, UPDATE, DELETE."
+    "description": "A subquery is a query nested inside another statement. A scalar subquery provides one value for a comparison.",
+    "example": "SELECT id, amount\nFROM orders\nWHERE amount > (SELECT AVG(amount) FROM orders)\nORDER BY id;",
+    "output": "id   amount\n102  60\n104  80",
+    "explanation": "The five orders total 230 units, so the average is 46. The outer query keeps the two amounts above that average.",
+    "notes": "For a membership check, IN can compare a value with a single column returned by a subquery."
   },
   "SQL Functions": {
+    "section": "Working with data",
     "icon": "function",
-    "description": "SQL functions perform operations on data.",
-    "example": "SELECT COUNT(*) FROM users;",
-    "notes": "Common functions: COUNT, SUM, AVG, MIN, MAX."
+    "description": "Aggregate functions summarize multiple rows. Scalar functions such as UPPER or LENGTH operate on individual values.",
+    "example": "SELECT COUNT(*) AS people,\n       COUNT(age) AS known_ages,\n       MIN(age) AS youngest,\n       MAX(age) AS oldest\nFROM users;",
+    "output": "people  known_ages  youngest  oldest\n4       3           17        32",
+    "explanation": "COUNT(age) counts only rows with an age. MIN and MAX also skip NULL, so Di does not affect the age range.",
+    "notes": "SUM and AVG generally return NULL if there are no non-null input values. Use COALESCE if a zero is appropriate."
   },
   "SQL Data Types": {
+    "section": "Working with data",
     "icon": "format-list-bulleted",
-    "description": "SQL data types define the type of value a column can hold.",
-    "example": "INT, VARCHAR(255), DATE, FLOAT, etc.",
-    "notes": "Choose the right data type for each column."
+    "description": "SQLite stores values as NULL, INTEGER, REAL, TEXT or BLOB. Column declarations influence how values are converted when stored.",
+    "example": "SELECT typeof(id) AS key_type,\n       typeof(name) AS name_type,\n       typeof(age) AS age_type\nFROM users\nWHERE id = 4;",
+    "output": "key_type  name_type  age_type\ninteger   text       null",
+    "explanation": "The typeof function reports the storage class of each value. The missing age has the null storage class even though age is declared INTEGER.",
+    "notes": "Other database engines can enforce stricter column types. Prefer integer minor units for exact currency amounts in SQLite."
+  },
+  "Transactions": {
+    "section": "Working with data",
+    "icon": "undo",
+    "description": "A transaction groups changes into a single unit. COMMIT keeps the changes and ROLLBACK discards them.",
+    "example": "BEGIN;\nUPDATE orders\nSET amount = amount + 5\nWHERE id = 101;\n\nSELECT amount FROM orders WHERE id = 101;\nROLLBACK;\nSELECT amount FROM orders WHERE id = 101;",
+    "output": "Before ROLLBACK: 45\nAfter ROLLBACK: 40",
+    "explanation": "The first SELECT sees the pending update on this connection. ROLLBACK restores the original amount for the remaining lessons.",
+    "notes": "Use a WHERE clause to restrict an UPDATE or DELETE to its intended rows. Review the matching rows before making permanent changes."
+  },
+  "Common Table Expressions": {
+    "section": "Advanced topics",
+    "icon": "table",
+    "description": "WITH gives a temporary name to a query result for use within one SQL statement.",
+    "example": "WITH totals AS (\n  SELECT user_id, SUM(amount) AS spent\n  FROM orders\n  GROUP BY user_id\n)\nSELECT u.name, t.spent\nFROM totals AS t\nJOIN users AS u ON u.id = t.user_id\nORDER BY t.spent DESC, u.id;",
+    "output": "name  spent\nCy    90\nBo    80\nAya   60",
+    "explanation": "The common table expression first calculates one total per buyer. The outer query joins each total to the corresponding name. Di has no total.",
+    "notes": "This approach separates aggregation from formatting and sorting without creating a permanent table."
+  },
+  "Window Functions": {
+    "section": "Advanced topics",
+    "icon": "view-list-outline",
+    "description": "A window function computes a value across related rows while keeping one result row per input row.",
+    "example": "SELECT user_id, id, amount,\n       SUM(amount) OVER (\n         PARTITION BY user_id\n         ORDER BY id\n         ROWS BETWEEN UNBOUNDED PRECEDING\n                  AND CURRENT ROW\n       ) AS running\nFROM orders\nORDER BY user_id, id;",
+    "output": "user_id  id   amount  running\n1        101  40      40\n1        103  20      60\n2        104  80      80\n3        102  60      60\n3        105  30      90",
+    "explanation": "PARTITION BY starts a new total for each buyer. The frame includes all earlier rows in the partition and the current row.",
+    "notes": "The ordering inside OVER controls the calculation. The final ORDER BY controls the display order."
+  },
+  "Indexes": {
+    "section": "Advanced topics",
+    "icon": "database-search",
+    "description": "An index stores search keys in a structure the database can use to find rows efficiently.",
+    "example": "CREATE INDEX IF NOT EXISTS orders_by_user_amount\nON orders(user_id, amount);\n\nSELECT id, amount\nFROM orders\nWHERE user_id = 1 AND amount >= 30\nORDER BY amount;",
+    "output": "id   amount\n101  40",
+    "explanation": "The index groups entries by user and orders them by amount within each user. This matches the equality condition followed by the range condition.",
+    "notes": "An index takes storage and adds write work. Prefix the SELECT with EXPLAIN QUERY PLAN to see whether SQLite chooses it. Small tables may be faster to scan."
   }
 }

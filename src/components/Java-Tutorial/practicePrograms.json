@@ -6,7 +6,7 @@
     "difficulty": "easy",
     "category": "basic",
     "solution": "public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n    }\n}",
-    "explanation": "This program defines a class with a main method that prints a message."
+    "explanation": "Save this as HelloWorld.java. The Java launcher calls main, which prints Hello, World! followed by a line break."
   },
   {
     "id": 2,
@@ -14,7 +14,79 @@
     "description": "Write a Java method to add two numbers and return the result.",
     "difficulty": "easy",
     "category": "basic",
-    "solution": "public int add(int a, int b) {\n    return a + b;\n}",
-    "explanation": "This method takes two integers and returns their sum."
+    "solution": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(7, 5));\n    }\n}",
+    "explanation": "The method returns the sum to the caller. Passing 7 and 5 prints 12. Save the program as Main.java."
+  },
+  {
+    "id": 3,
+    "title": "Choose a shipping fee",
+    "description": "Shipping is free for orders of at least 50 credits and costs 5 credits otherwise. Print the fee for an order worth 45.",
+    "difficulty": "easy",
+    "category": "conditions",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int subtotal = 45;\n        int fee = subtotal >= 50 ? 0 : 5;\n        System.out.println(fee);\n    }\n}",
+    "explanation": "The conditional expression chooses 5 because the subtotal is below the threshold. Exactly 50 would qualify for free shipping."
+  },
+  {
+    "id": 4,
+    "title": "Count longer sessions",
+    "description": "Count how many study sessions lasted at least 20 minutes in the sequence 10, 20, 25, 12 and 30.",
+    "difficulty": "easy",
+    "category": "arrays",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int[] times = {10, 20, 25, 12, 30};\n        int count = 0;\n        for (int time : times) {\n            if (time >= 20) {\n                count++;\n            }\n        }\n        System.out.println(count);\n    }\n}",
+    "explanation": "The loop increments count only for a qualifying duration. The 20, 25 and 30 minute sessions give a count of 3."
+  },
+  {
+    "id": 5,
+    "title": "Reverse the words",
+    "description": "Reverse the word order in \"read more books\". Ignore extra whitespace between words.",
+    "difficulty": "medium",
+    "category": "strings",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        String text = \"read  more books\";\n        String[] words = text.trim().split(\"\\\\s+\");\n        for (int i = words.length - 1; i >= 0; i--) {\n            System.out.print(words[i]);\n            if (i > 0) System.out.print(\" \");\n        }\n        System.out.println();\n    }\n}",
+    "explanation": "Splitting on one or more whitespace characters gives three words. Reading indices from the end to zero prints books more read."
+  },
+  {
+    "id": 6,
+    "title": "Reserve a seat",
+    "description": "Model a room with one seat. A reserve method must return true the first time and false once the room is full.",
+    "difficulty": "medium",
+    "category": "classes",
+    "solution": "public class Main {\n    static class Room {\n        private int seats = 1;\n        boolean reserve() {\n            if (seats == 0) return false;\n            seats--;\n            return true;\n        }\n    }\n\n    public static void main(String[] args) {\n        Room room = new Room();\n        System.out.println(room.reserve());\n        System.out.println(room.reserve());\n    }\n}",
+    "explanation": "The room stores its remaining seat count in a private field. The first call uses the seat. The second call returns before decrementing again."
+  },
+  {
+    "id": 7,
+    "title": "Sum valid entries",
+    "description": "Given \"10\", \"?\", \"5\" and \"3\", skip invalid integer strings and print the sum of the remaining values.",
+    "difficulty": "medium",
+    "category": "exceptions",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (String entry : new String[]{\"10\", \"?\", \"5\", \"3\"}) {\n            try {\n                sum += Integer.parseInt(entry);\n            } catch (NumberFormatException e) {\n                continue;\n            }\n        }\n        System.out.println(sum);\n    }\n}",
+    "explanation": "The try block sits inside the loop. One invalid value skips just one iteration, and the remaining numbers add up to 18."
+  },
+  {
+    "id": 8,
+    "title": "Count votes in order",
+    "description": "Count votes for red, blue, red and green. Print each color once in the order it first appeared.",
+    "difficulty": "medium",
+    "category": "maps",
+    "solution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> votes = new LinkedHashMap<>();\n        for (String vote : List.of(\"red\", \"blue\", \"red\", \"green\")) {\n            votes.merge(vote, 1, Integer::sum);\n        }\n        votes.forEach((color, n) ->\n            System.out.println(color + \" \" + n));\n    }\n}",
+    "explanation": "merge inserts 1 for a new key and adds 1 for a repeat vote. LinkedHashMap preserves the output order of red 2, blue 1 and green 1."
+  },
+  {
+    "id": 9,
+    "title": "Find a target pair",
+    "description": "Find two different indices whose values add up to 10 in [4, 7, 2, 6]. Use one pass and print a message if no pair exists.",
+    "difficulty": "hard",
+    "category": "algorithms",
+    "solution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] values = {4, 7, 2, 6};\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < values.length; i++) {\n            int need = 10 - values[i];\n            if (seen.containsKey(need)) {\n                System.out.println(seen.get(need) + \", \" + i);\n                return;\n            }\n            seen.put(values[i], i);\n        }\n        System.out.println(\"No pair\");\n    }\n}",
+    "explanation": "At index 3 the needed value is 4, stored at index 0. Checking before inserting prevents reuse of the current index. Hash lookups give expected linear time with linear extra space."
+  },
+  {
+    "id": 10,
+    "title": "Rank distinct scores",
+    "description": "From 72, 93, 81, 93, 40 and 85, print the top three distinct passing scores in descending order. A pass requires 60.",
+    "difficulty": "hard",
+    "category": "streams",
+    "solution": "import java.util.Comparator;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List.of(72, 93, 81, 93, 40, 85).stream()\n            .filter(n -> n >= 60)\n            .distinct()\n            .sorted(Comparator.reverseOrder())\n            .limit(3)\n            .forEachOrdered(System.out::println);\n    }\n}",
+    "explanation": "The pipeline removes 40 and the duplicate 93 before sorting. Taking the first three prints 93, 85 and 81 on separate lines."
   }
 ]

@@ -1,13 +1,147 @@
 {
-  "Java HOME": { "notes": "Explore the different sections to learn about Java concepts, syntax, and best practices." },
-  "Java Intro": { "notes": "Java is a high-level, class-based, object-oriented programming language." },
-  "Java Syntax": { "notes": "Java syntax is similar to C/C++ and uses curly braces to define code blocks." },
-  "Java Variables": { "notes": "Variables must be declared with a type before use." },
-  "Java Data Types": { "notes": "Java supports primitive types like int, float, char, boolean, and reference types." },
-  "Java Methods": { "notes": "Methods are blocks of code that perform a specific task." },
-  "Java Classes": { "notes": "Classes are blueprints for creating objects." },
-  "Java Inheritance": { "notes": "Inheritance allows one class to inherit fields and methods from another." },
-  "Java Interfaces": { "notes": "Interfaces specify what a class must do, but not how." },
-  "Java Exceptions": { "notes": "Exceptions are events that disrupt the normal flow of a program's instructions." },
-  "Java Packages": { "notes": "Packages are used to group related classes." }
+  "Java HOME": {
+    "section": "Basics",
+    "icon": "home",
+    "description": "Write a Java program, predict its output and run it. The course builds from variables to collections and streams.",
+    "syntax": "javac Main.java\njava Main",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Ready to learn\");\n    }\n}",
+    "output": "Ready to learn",
+    "explanation": "Save this program as Main.java. From the same directory, run the two commands above. The compiler produces Main.class and the Java launcher starts the program.",
+    "notes": "Use a Java Development Kit (JDK) version 11 or later for these lessons. Match the filename to the public class name."
+  },
+  "Java Intro": {
+    "section": "Basics",
+    "icon": "information",
+    "description": "Java compiles source files to bytecode that a Java Virtual Machine (JVM) can run.",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        System.out.print(\"Hello, \");\n        System.out.println(\"Java!\");\n    }\n}",
+    "output": "Hello, Java!",
+    "explanation": "The launcher calls main. The static modifier lets it run without creating a Main object. print leaves the cursor on the same line, and println adds a line break.",
+    "notes": "The JVM for each operating system runs the same compatible bytecode."
+  },
+  "Java Syntax": {
+    "section": "Basics",
+    "icon": "code-braces",
+    "description": "Curly braces group statements. A semicolon ends a declaration or a method call.",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        // Three boxes, four books per box\n        System.out.println(3 * 4);\n    }\n}",
+    "output": "12",
+    "explanation": "Java evaluates the multiplication before calling println. A double slash starts a comment that lasts to the end of the line.",
+    "notes": "Java distinguishes uppercase and lowercase letters. System and system are different names."
+  },
+  "Java Variables": {
+    "section": "Basics",
+    "icon": "variable",
+    "description": "A variable names a value of a declared type. Use final when the variable should be assigned just once.",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        final int target = 10;\n        int read = 3;\n        read += 2;\n        System.out.println(target - read);\n    }\n}",
+    "output": "5",
+    "explanation": "The compound assignment adds two to read and stores the result. The subtraction calculates the number of books left.",
+    "notes": "Assign local variables before reading them. Choose names that explain the units of a value."
+  },
+  "Java Data Types": {
+    "section": "Basics",
+    "icon": "database",
+    "description": "Primitive values include int, double, boolean and char. A variable such as String stores a reference to an object.",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        int pages = 7;\n        int days = 2;\n        double pace = (double) pages / days;\n        System.out.println(pages / days);\n        System.out.println(pace);\n    }\n}",
+    "output": "3\n3.5",
+    "explanation": "Two int operands give integer division, which discards the fractional part. Casting one operand to double before dividing preserves it here.",
+    "notes": "Use equals to compare the contents of two strings. The == operator compares their references."
+  },
+  "Java Conditionals": {
+    "section": "Control flow",
+    "icon": "call-split",
+    "description": "Use an if chain to select one result from several possible outcomes.",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        int score = 82;\n        if (score >= 90) {\n            System.out.println(\"Excellent\");\n        } else if (score >= 60) {\n            System.out.println(\"Pass\");\n        } else {\n            System.out.println(\"Try again\");\n        }\n    }\n}",
+    "output": "Pass",
+    "explanation": "The first comparison is false. The second succeeds, so Java runs that block and skips the final else.",
+    "notes": "Check the highest threshold first when several ranges overlap."
+  },
+  "Java Arrays and Loops": {
+    "section": "Control flow",
+    "icon": "code-array",
+    "description": "An array holds a fixed number of elements. An enhanced for loop visits each element in order.",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        int[] minutes = {15, 20, 10};\n        int total = 0;\n        for (int time : minutes) {\n            total += time;\n        }\n        System.out.println(total);\n    }\n}",
+    "output": "45",
+    "explanation": "The loop assigns each duration to time. total lives outside the loop so it keeps the accumulated sum.",
+    "notes": "Use minutes[0] for the first entry and minutes.length for the number of entries."
+  },
+  "Java Methods": {
+    "section": "Methods and objects",
+    "icon": "function",
+    "description": "A method groups an operation behind a name. Parameters supply inputs and return passes a result back to the caller.",
+    "example": "public class Main {\n    static int total(int count, int price) {\n        return count * price;\n    }\n\n    public static void main(String[] args) {\n        int cost = total(3, 12);\n        System.out.println(cost);\n    }\n}",
+    "output": "36",
+    "explanation": "The first argument becomes count and the second becomes price. Both are copied into the method as int values.",
+    "notes": "Declare a method void when it performs an action without returning a value."
+  },
+  "Java Classes": {
+    "section": "Methods and objects",
+    "icon": "cube-outline",
+    "description": "A class defines fields and methods for a kind of object. A constructor prepares the state of a new instance.",
+    "example": "public class Main {\n    static class Book {\n        final String title;\n        Book(String title) {\n            this.title = title;\n        }\n    }\n\n    public static void main(String[] args) {\n        Book book = new Book(\"Dune\");\n        System.out.println(book.title);\n    }\n}",
+    "output": "Dune",
+    "explanation": "The constructor assigns its title argument to the title field of this object. Each Book can have a different title.",
+    "notes": "These examples nest small classes inside Main so you can run the entire example from a single file."
+  },
+  "Java Inheritance": {
+    "section": "Methods and objects",
+    "icon": "source-branch",
+    "description": "A subclass can extend another class and override a method to change its behavior.",
+    "example": "public class Main {\n    static class Animal {\n        String sound() { return \"unknown\"; }\n    }\n    static class Cat extends Animal {\n        @Override\n        String sound() { return \"meow\"; }\n    }\n\n    public static void main(String[] args) {\n        Animal pet = new Cat();\n        System.out.println(pet.sound());\n    }\n}",
+    "output": "meow",
+    "explanation": "Although pet has the declared type Animal, the actual object is a Cat. Java dispatches the method call to the Cat implementation.",
+    "notes": "Use @Override to catch mistakes such as misspelling the method name."
+  },
+  "Java Interfaces": {
+    "section": "Methods and objects",
+    "icon": "connection",
+    "description": "An interface expresses a contract. Classes that implement it can be used through a common type.",
+    "example": "public class Main {\n    interface Label {\n        String text();\n    }\n    static class Ticket implements Label {\n        public String text() {\n            return \"Admit one\";\n        }\n    }\n\n    public static void main(String[] args) {\n        Label item = new Ticket();\n        System.out.println(item.text());\n    }\n}",
+    "output": "Admit one",
+    "explanation": "The caller needs only the text method in the contract. Another implementation could build a label from a seat number.",
+    "notes": "A class may implement more than one interface. An implementing method must retain the public access of the interface method."
+  },
+  "Java Exceptions": {
+    "section": "Organizing programs",
+    "icon": "alert-circle-outline",
+    "description": "A failing operation can throw an exception. Use catch to handle a specific failure you can recover from.",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        String input = \"four\";\n        try {\n            int n = Integer.parseInt(input);\n            System.out.println(n * 2);\n        } catch (NumberFormatException e) {\n            System.out.println(\"Enter digits\");\n        }\n    }\n}",
+    "output": "Enter digits",
+    "explanation": "Parsing fails before n receives a value. Execution jumps to the matching catch block and skips the multiplication.",
+    "notes": "Keep the try block small so the source of a failure stays clear."
+  },
+  "Java Packages": {
+    "section": "Organizing programs",
+    "icon": "package-variant",
+    "description": "Packages group related classes and distinguish classes with the same short name. Import a class to use its short name.",
+    "example": "import java.time.LocalDate;\n\npublic class Main {\n    public static void main(String[] args) {\n        LocalDate date = LocalDate.of(2024, 2, 28);\n        System.out.println(date.plusDays(1));\n    }\n}",
+    "output": "2024-02-29",
+    "explanation": "LocalDate belongs to java.time. Its plusDays method produces a new date and accounts for the leap year.",
+    "notes": "A package declaration for your own class belongs above its imports. For example, package school.books would usually live under school/books."
+  },
+  "Java Collections and Generics": {
+    "section": "Collections and streams",
+    "icon": "format-list-bulleted",
+    "description": "A List stores elements in order. A type parameter such as String lets the compiler check what you put in the collection.",
+    "example": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> books = new ArrayList<>();\n        books.add(\"Dune\");\n        books.add(\"Emma\");\n        System.out.println(books.get(1));\n        System.out.println(books.size());\n    }\n}",
+    "output": "Emma\n2",
+    "explanation": "The list grows as items are added. Index 1 refers to the second title. The diamond <> takes its type from the declaration.",
+    "notes": "Use wrapper types such as Integer instead of primitive types such as int in generic collections."
+  },
+  "Java Maps": {
+    "section": "Collections and streams",
+    "icon": "code-json",
+    "description": "A map looks up values by unique keys. Updating a key replaces its previous value.",
+    "example": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> stock = new HashMap<>();\n        stock.put(\"pens\", 3);\n        int sold = 1;\n        stock.put(\"pens\", stock.get(\"pens\") - sold);\n        System.out.println(stock.get(\"pens\"));\n        System.out.println(stock.getOrDefault(\"ink\", 0));\n    }\n}",
+    "output": "2\n0",
+    "explanation": "The second put updates the quantity for pens. getOrDefault supplies a fallback for the missing ink key without inserting it.",
+    "notes": "Use LinkedHashMap when your output must preserve insertion order."
+  },
+  "Java Streams and Lambdas": {
+    "section": "Collections and streams",
+    "icon": "filter",
+    "description": "A stream chains operations over elements. A lambda supplies the behavior of one step, such as deciding which values to keep.",
+    "example": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> marks = List.of(40, 70, 88);\n        long passes = marks.stream()\n            .filter(mark -> mark >= 60)\n            .count();\n        System.out.println(passes);\n    }\n}",
+    "output": "2",
+    "explanation": "filter describes which grades qualify. The terminal operation count triggers the traversal and counts the two matching grades.",
+    "notes": "Create a new stream for another traversal. The original list still contains all three marks."
+  }
 }

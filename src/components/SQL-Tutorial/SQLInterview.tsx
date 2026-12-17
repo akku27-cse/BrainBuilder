@@ -1,104 +1,81 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import * as Animatable from 'react-native-animatable';
+import React from 'react';
+import InterviewView from '../common/InterviewView';
+import type {InterviewQuestion} from '../common/types';
 
-interface Question {
-  id: number;
-  question: string;
-  answer: string;
-  difficulty: 'easy' | 'medium' | 'hard';
+const questions: InterviewQuestion[] = [
+  {
+    id: 1,
+    question: 'What is SQL?',
+    answer:
+      'SQL (Structured Query Language) is a standard language for managing and manipulating databases.',
+    difficulty: 'easy',
+  },
+  {
+    id: 2,
+    question: 'What is a primary key?',
+    answer:
+      'A primary key is a column or set of columns that uniquely identifies a row and is required to be non-null in standard SQL. For example, an orders table can use order_id as its key.',
+    difficulty: 'easy',
+  },
+  {
+    id: 3,
+    question: 'What is a JOIN in SQL?',
+    answer:
+      'A join pairs rows using a condition such as orders.user_id = users.id. An inner join returns matching pairs. A left join also includes left-side rows without a match, filling right-side columns with NULL.',
+    difficulty: 'medium',
+  },
+  {
+    id: 4,
+    question: 'What is normalization?',
+    answer:
+      'Normalization organizes tables around dependencies to reduce duplication and update errors. For example, store a buyer address once in a customer table and link orders to that customer when they should share the current address.',
+    difficulty: 'medium',
+  },
+  {
+    id: 5,
+    question: 'What is a foreign key?',
+    answer:
+      'A foreign key constrains one or more columns to refer to a key in a referenced table. Many orders can share one user_id. The referenced user id is unique, but the values in orders.user_id can repeat.',
+    difficulty: 'easy',
+  },
+  {
+    id: 6,
+    question: 'How should you find rows where age is missing?',
+    answer:
+      'Use WHERE age IS NULL. The expression age = NULL evaluates to unknown, and WHERE keeps only rows whose condition is true.',
+    difficulty: 'easy',
+  },
+  {
+    id: 7,
+    question: 'How do WHERE and HAVING work together?',
+    answer:
+      'WHERE filters the input before grouping. HAVING filters the groups after aggregation. To find users with at least two orders over 50 units, use WHERE amount > 50 GROUP BY user_id HAVING COUNT(*) >= 2.',
+    difficulty: 'medium',
+  },
+  {
+    id: 8,
+    question: 'What is the difference between COUNT(*) and COUNT(column)?',
+    answer:
+      'COUNT(*) counts every result row. COUNT(column) skips NULL values in that column. After a left join of users to orders, COUNT(orders.id) returns zero for a user with no matching orders when order ids are non-null.',
+    difficulty: 'medium',
+  },
+  {
+    id: 9,
+    question:
+      'How can you return each order alongside a running total per buyer?',
+    answer:
+      'Use SUM(amount) OVER (PARTITION BY user_id ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). The partition restarts the sum per buyer. The frame includes all earlier orders by id and the current order, preserving each original row.',
+    difficulty: 'hard',
+  },
+  {
+    id: 10,
+    question: 'When can a composite index on (user_id, amount) help a query?',
+    answer:
+      'An equality filter on user_id can locate one group, and a range filter on amount can scan an ordered part of that group. Filtering on amount alone may use the index less efficiently because the leading key varies. Check the execution plan and account for maintenance on writes.',
+    difficulty: 'hard',
+  },
+];
+
+export default function SQLInterview() {
+  return <InterviewView courseId="SQL" questions={questions} />;
 }
-
-const SQLInterview = ({ navigation }: any) => {
-  const [expandedQuestion, setExpandedQuestion] = useState<number | null>(null);
-
-  const questions: Question[] = [
-    {
-      id: 1,
-      question: 'What is SQL?',
-      answer: 'SQL (Structured Query Language) is a standard language for managing and manipulating databases.',
-      difficulty: 'easy'
-    },
-    {
-      id: 2,
-      question: 'What is a primary key?',
-      answer: 'A primary key is a unique identifier for a record in a table.',
-      difficulty: 'easy'
-    },
-    {
-      id: 3,
-      question: 'What is a JOIN in SQL?',
-      answer: 'A JOIN is used to combine rows from two or more tables based on a related column.',
-      difficulty: 'medium'
-    },
-    {
-      id: 4,
-      question: 'What is normalization?',
-      answer: 'Normalization is the process of organizing data to reduce redundancy and improve data integrity.',
-      difficulty: 'medium'
-    },
-    {
-      id: 5,
-      question: 'What is a foreign key?',
-      answer: 'A foreign key is a field in one table that uniquely identifies a row of another table.',
-      difficulty: 'easy'
-    }
-  ];
-
-  const handleExpand = (id: number) => {
-    setExpandedQuestion(expandedQuestion === id ? null : id);
-  };
-
-  const handleHomePress = () => {
-    navigation.navigate('NotificationSplash');
-  };
-
-  return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>SQL Interview Q&A</Text>
-        <TouchableOpacity onPress={handleHomePress} style={styles.homeButton}>
-          <MaterialCommunityIcons name="home" size={28} color="#4479A1" />
-        </TouchableOpacity>
-      </View>
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        {questions.map((q) => (
-          <Animatable.View
-            key={q.id}
-            animation="fadeInUp"
-            duration={500}
-            style={styles.questionCard}
-          >
-            <TouchableOpacity onPress={() => handleExpand(q.id)}>
-              <View style={styles.questionHeader}>
-                <Text style={styles.questionText}>{q.question}</Text>
-                <MaterialCommunityIcons name={expandedQuestion === q.id ? 'chevron-up' : 'chevron-down'} size={24} color="#4479A1" />
-              </View>
-            </TouchableOpacity>
-            {expandedQuestion === q.id && (
-              <View style={styles.answerContainer}>
-                <Text style={styles.answerText}>{q.answer}</Text>
-              </View>
-            )}
-          </Animatable.View>
-        ))}
-      </ScrollView>
-    </View>
-  );
-};
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16 },
-  headerTitle: { fontSize: 22, fontWeight: 'bold', color: '#4479A1' },
-  homeButton: { padding: 5 },
-  scrollContent: { padding: 16 },
-  questionCard: { backgroundColor: '#f4f4f4', borderRadius: 10, marginBottom: 14, padding: 14, elevation: 2 },
-  questionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  questionText: { fontSize: 16, fontWeight: 'bold', color: '#333', flex: 1 },
-  answerContainer: { marginTop: 8 },
-  answerText: { color: '#333', fontSize: 15 },
-});
-
-export default SQLInterview;

@@ -16,15 +16,15 @@
             "id": 1.2,
             "title": "Structure of a C++ Program",
             "description": "Basic components of a C++ program",
-            "code": "// Preprocessor Directives\n#include <iostream>\n\n// Namespace Declaration\nusing namespace std;\n\n// Main Function\nint main() {\n    // Statements\n    cout << \"Hello World!\";\n    \n    // Return Statement\n    return 0;\n}",
-            "explanation": "A C++ program consists of preprocessor directives, namespace declaration, main function, statements, and return statement."
+            "code": "// Preprocessor Directives\n#include <iostream>\n\n// Using directive\nusing namespace std;\n\n// Main Function\nint main() {\n    // Statements\n    cout << \"Hello World!\";\n    \n    // Return Statement\n    return 0;\n}",
+            "explanation": "The iostream header declares std::cout. A using directive lets this example shorten its name to cout. Execution begins in main, and returning zero indicates success."
           },
           {
             "id": 1.3,
             "title": "Input/Output (cin, cout)",
             "description": "Basic input and output operations",
-            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    cout << \"Enter your age: \";\n    cin >> age;\n    cout << \"You are \" << age << \" years old\";\n    return 0;\n}",
-            "explanation": "cin is used for input and cout for output. The extraction operator (>>) is used with cin and insertion operator (<<) with cout."
+            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    cout << \"Enter your age: \";\n    if (!(cin >> age) || age < 0) {\n        cerr << \"Invalid age\";\n        return 1;\n    }\n    cout << \"You are \" << age << \" years old\";\n    return 0;\n}",
+            "explanation": "The extraction operator >> reads an integer from cin. If the input fails or the age is negative, the program reports an error and exits. The insertion operator << sends text and values to an output stream."
           },
           {
             "id": 1.4,
@@ -44,7 +44,7 @@
             "id": 1.6,
             "title": "Conditional Statements (if, else, switch)",
             "description": "Decision making in C++",
-            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int num = 10;\n    \n    // if-else\n    if(num > 0) {\n        cout << \"Positive number\";\n    } else {\n        cout << \"Non-positive number\";\n    }\n    \n    // switch-case\n    char grade = 'B';\n    switch(grade) {\n        case 'A': cout << \"Excellent!\"; break;\n        case 'B': cout << \"Good!\"; break;\n        default: cout << \"Invalid grade\";\n    }\n    \n    return 0;\n}",
+            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int num = 10;\n    \n    // if-else\n    if(num > 0) {\n        cout << \"Positive number\";\n    } else {\n        cout << \"Non-positive number\";\n    }\n    \n    cout << endl;\n    // switch-case\n    char grade = 'B';\n    switch(grade) {\n        case 'A': cout << \"Excellent!\"; break;\n        case 'B': cout << \"Good!\"; break;\n        default: cout << \"Invalid grade\";\n    }\n    \n    return 0;\n}",
             "explanation": "Conditional statements allow different code blocks to be executed based on different conditions."
           },
           {
@@ -52,7 +52,7 @@
             "title": "Loops (for, while, do-while)",
             "description": "Looping constructs in C++",
             "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // for loop\n    cout << \"For loop: \";\n    for(int i = 1; i <= 5; i++) {\n        cout << i << \" \";\n    }\n    \n    // while loop\n    cout << \"\\nWhile loop: \";\n    int j = 1;\n    while(j <= 5) {\n        cout << j << \" \";\n        j++;\n    }\n    \n    // do-while loop\n    cout << \"\\nDo-while loop: \";\n    int k = 1;\n    do {\n        cout << k << \" \";\n        k++;\n    } while(k <= 5);\n    \n    return 0;\n}",
-            "explanation": "Loops are used to execute a block of code repeatedly until a condition is met."
+            "explanation": "All three loops print the numbers 1 through 5. The for and while loops check their condition first. A do-while loop always executes its body at least once."
           },
           {
             "id": 1.8,
@@ -73,34 +73,34 @@
             "title": "Function Definition & Declaration",
             "description": "Creating and using functions",
             "code": "#include <iostream>\nusing namespace std;\n\n// Function declaration\nint addNumbers(int a, int b);\n\nint main() {\n    int result = addNumbers(5, 7);\n    cout << \"Sum: \" << result;\n    return 0;\n}\n\n// Function definition\nint addNumbers(int a, int b) {\n    return a + b;\n}",
-            "explanation": "Functions are declared before main() and defined either before or after main(). They help in code reusability."
+            "explanation": "The declaration gives the compiler the function signature before its first call. The definition below main supplies the body. Calling addNumbers(5, 7) returns 12."
           },
           {
             "id": 2.2,
             "title": "Pass by Value vs Reference",
             "description": "Different parameter passing methods",
             "code": "#include <iostream>\nusing namespace std;\n\n// Pass by value\nvoid squareByValue(int num) {\n    num = num * num;\n}\n\n// Pass by reference\nvoid squareByReference(int &num) {\n    num = num * num;\n}\n\nint main() {\n    int x = 5, y = 5;\n    \n    squareByValue(x);\n    cout << \"After pass by value: \" << x << endl;\n    \n    squareByReference(y);\n    cout << \"After pass by reference: \" << y << endl;\n    \n    return 0;\n}",
-            "explanation": "Pass by value creates a copy of the argument, while pass by reference works with the original variable."
+            "explanation": "squareByValue receives a copy, so x remains 5. squareByReference writes through an alias to y, changing y to 25."
           },
           {
             "id": 2.3,
             "title": "Recursion",
             "description": "Functions calling themselves",
             "code": "#include <iostream>\nusing namespace std;\n\nint factorial(int n) {\n    if(n <= 1) return 1;\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int num = 5;\n    cout << \"Factorial of \" << num << \" is \" << factorial(num);\n    return 0;\n}",
-            "explanation": "Recursion is when a function calls itself. It must have a base case to terminate the recursion."
+            "explanation": "For 5, the calls multiply 5, 4, 3, 2 and 1 to produce 120. The base case stops the recursion. This example assumes small nonnegative inputs whose factorial fits in an int."
           },
           {
             "id": 2.4,
             "title": "Inline Functions",
-            "description": "Functions expanded at compile time",
-            "code": "#include <iostream>\nusing namespace std;\n\ninline int max(int a, int b) {\n    return (a > b) ? a : b;\n}\n\nint main() {\n    cout << \"Max (10, 20): \" << max(10, 20);\n    return 0;\n}",
-            "explanation": "Inline functions are expanded at compile time to reduce function call overhead. Best for small functions."
+            "description": "Declaring an inline function and understanding its effect on definitions",
+            "code": "#include <iostream>\nusing namespace std;\n\ninline int larger(int a, int b) {\n    return (a > b) ? a : b;\n}\n\nint main() {\n    cout << \"Max (10, 20): \" << larger(10, 20);\n    return 0;\n}",
+            "explanation": "The larger function returns 20. An inline function with external linkage may have identical definitions in multiple translation units, which makes it suitable for a header. The compiler decides whether to replace a call with the function body."
           },
           {
             "id": 2.5,
             "title": "Function Overloading",
             "description": "Multiple functions with same name",
-            "code": "#include <iostream>\nusing namespace std;\n\n// Overloaded functions\nvoid print(int i) {\n    cout << \"Integer: \" << i << endl;\n}\n\nvoid print(double f) {\n    cout << \"Float: \" << f << endl;\n}\n\nvoid print(string s) {\n    cout << \"String: \" << s << endl;\n}\n\nint main() {\n    print(5);\n    print(3.14);\n    print(\"Hello\");\n    return 0;\n}",
+            "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Overloaded functions\nvoid print(int i) {\n    cout << \"Integer: \" << i << endl;\n}\n\nvoid print(double f) {\n    cout << \"Double: \" << f << endl;\n}\n\nvoid print(string s) {\n    cout << \"String: \" << s << endl;\n}\n\nint main() {\n    print(5);\n    print(3.14);\n    print(\"Hello\");\n    return 0;\n}",
             "explanation": "Function overloading allows multiple functions with same name but different parameters."
           },
           {
@@ -128,14 +128,14 @@
             "id": 3.2,
             "title": "Constructors and Destructors",
             "description": "Special member functions",
-            "code": "#include <iostream>\nusing namespace std;\n\nclass Book {\n    public:\n        string title;\n        string author;\n        \n        // Constructor\n        Book(string t, string a) {\n            title = t;\n            author = a;\n            cout << \"Book created: \" << title << endl;\n        }\n        \n        // Destructor\n        ~Book() {\n            cout << \"Book destroyed: \" << title << endl;\n        }\n};\n\nint main() {\n    Book book1(\"C++ Programming\", \"Bjarne Stroustrup\");\n    return 0;\n}",
-            "explanation": "Constructors initialize objects when created. Destructors clean up when objects are destroyed."
+            "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Book {\n    public:\n        string title;\n        string author;\n        \n        // Constructor\n        Book(const string& t, const string& a)\n            : title(t), author(a) {\n            cout << \"Book created: \" << title << endl;\n        }\n        \n        // Destructor\n        ~Book() {\n            cout << \"Book destroyed: \" << title << endl;\n        }\n};\n\nint main() {\n    Book book1(\"The C++ Programming Language\", \"Bjarne Stroustrup\");\n    return 0;\n}",
+            "explanation": "The constructor initializes title and author before the body runs. The local Book lives until execution leaves main, at which point the destructor prints its message."
           },
           {
             "id": 3.3,
             "title": "Access Specifiers",
             "description": "Controlling access to class members",
-            "code": "#include <iostream>\nusing namespace std;\n\nclass Student {\n    private:\n        string name;\n        int age;\n    \n    public:\n        void setName(string n) { name = n; }\n        void setAge(int a) { age = a; }\n        \n        void display() {\n            cout << \"Name: \" << name << \", Age: \" << age << endl;\n        }\n};\n\nint main() {\n    Student s;\n    s.setName(\"Alice\");\n    s.setAge(20);\n    s.display();\n    \n    // s.name = \"Bob\"; // Error: private member\n    return 0;\n}",
+            "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Student {\n    private:\n        string name;\n        int age = 0;\n    \n    public:\n        void setName(string n) { name = n; }\n        void setAge(int a) { age = a; }\n        \n        void display() {\n            cout << \"Name: \" << name << \", Age: \" << age << endl;\n        }\n};\n\nint main() {\n    Student s;\n    s.setName(\"Alice\");\n    s.setAge(20);\n    s.display();\n    \n    // s.name = \"Bob\"; // Error: private member\n    return 0;\n}",
             "explanation": "Access specifiers (public, private, protected) control the accessibility of class members."
           },
           {
@@ -149,28 +149,28 @@
             "id": 3.5,
             "title": "Polymorphism (Compile-Time and Run-Time)",
             "description": "Multiple forms of functions",
-            "code": "#include <iostream>\nusing namespace std;\n\n// Compile-time (Function Overloading)\nvoid print(int i) {\n    cout << \"Integer: \" << i << endl;\n}\n\nvoid print(double f) {\n    cout << \"Float: \" << f << endl;\n}\n\n// Run-time (Virtual Functions)\nclass Base {\n    public:\n        virtual void show() {\n            cout << \"Base class show\" << endl;\n        }\n};\n\nclass Derived : public Base {\n    public:\n        void show() override {\n            cout << \"Derived class show\" << endl;\n        }\n};\n\nint main() {\n    // Compile-time polymorphism\n    print(5);\n    print(3.14);\n    \n    // Run-time polymorphism\n    Base* b = new Derived();\n    b->show(); // Calls Derived::show()\n    \n    return 0;\n}",
-            "explanation": "Polymorphism allows functions to take multiple forms. Compile-time (overloading) and run-time (virtual functions)."
+            "code": "#include <iostream>\nusing namespace std;\n\n// Compile-time (Function Overloading)\nvoid print(int i) {\n    cout << \"Integer: \" << i << endl;\n}\n\nvoid print(double f) {\n    cout << \"Double: \" << f << endl;\n}\n\n// Run-time (Virtual Functions)\nclass Base {\n    public:\n        virtual ~Base() = default;\n        virtual void show() {\n            cout << \"Base class show\" << endl;\n        }\n};\n\nclass Derived : public Base {\n    public:\n        void show() override {\n            cout << \"Derived class show\" << endl;\n        }\n};\n\nint main() {\n    // Compile-time polymorphism\n    print(5);\n    print(3.14);\n    \n    // Run-time polymorphism\n    Derived object;\n    Base* b = &object;\n    b->show(); // Calls Derived::show()\n    \n    return 0;\n}",
+            "explanation": "The compiler chooses the print overload from each argument type. At runtime, the base pointer refers to a Derived object, so the virtual call selects Derived::show. The local object is destroyed automatically."
           },
           {
             "id": 3.6,
             "title": "Encapsulation",
             "description": "Bundling data and functions",
-            "code": "#include <iostream>\nusing namespace std;\n\nclass BankAccount {\n    private:\n        double balance;\n    \n    public:\n        void deposit(double amount) {\n            if(amount > 0) balance += amount;\n        }\n        \n        void withdraw(double amount) {\n            if(amount > 0 && amount <= balance) balance -= amount;\n        }\n        \n        double getBalance() {\n            return balance;\n        }\n};\n\nint main() {\n    BankAccount account;\n    account.deposit(1000);\n    account.withdraw(500);\n    cout << \"Balance: \" << account.getBalance();\n    return 0;\n}",
-            "explanation": "Encapsulation binds data and functions together, hiding internal details from outside world."
+            "code": "#include <iostream>\nusing namespace std;\n\nclass BankAccount {\n    private:\n        double balance = 0.0;\n    \n    public:\n        void deposit(double amount) {\n            if(amount > 0) balance += amount;\n        }\n        \n        void withdraw(double amount) {\n            if(amount > 0 && amount <= balance) balance -= amount;\n        }\n        \n        double getBalance() const {\n            return balance;\n        }\n};\n\nint main() {\n    BankAccount account;\n    account.deposit(1000);\n    account.withdraw(500);\n    cout << \"Balance: \" << account.getBalance();\n    return 0;\n}",
+            "explanation": "The balance starts at zero. The public methods check each amount before changing the private balance. Depositing 1000 and withdrawing 500 leaves 500."
           },
           {
             "id": 3.7,
             "title": "Abstraction",
             "description": "Hiding implementation details",
-            "code": "#include <iostream>\nusing namespace std;\n\nclass AbstractCalculator {\n    public:\n        // Pure virtual function (abstract)\n        virtual int calculate(int a, int b) = 0;\n};\n\nclass Adder : public AbstractCalculator {\n    public:\n        int calculate(int a, int b) override {\n            return a + b;\n        }\n};\n\nclass Multiplier : public AbstractCalculator {\n    public:\n        int calculate(int a, int b) override {\n            return a * b;\n        }\n};\n\nint main() {\n    AbstractCalculator* calc = new Adder();\n    cout << \"Addition: \" << calc->calculate(5, 3) << endl;\n    \n    calc = new Multiplier();\n    cout << \"Multiplication: \" << calc->calculate(5, 3) << endl;\n    \n    return 0;\n}",
-            "explanation": "Abstraction shows only essential features while hiding implementation details."
+            "code": "#include <iostream>\nusing namespace std;\n\nclass AbstractCalculator {\n    public:\n        virtual ~AbstractCalculator() = default;\n        // Pure virtual function (abstract)\n        virtual int calculate(int a, int b) = 0;\n};\n\nclass Adder : public AbstractCalculator {\n    public:\n        int calculate(int a, int b) override {\n            return a + b;\n        }\n};\n\nclass Multiplier : public AbstractCalculator {\n    public:\n        int calculate(int a, int b) override {\n            return a * b;\n        }\n};\n\nint main() {\n    Adder add;\n    Multiplier multiply;\n    AbstractCalculator* calc = &add;\n    cout << \"Addition: \" << calc->calculate(5, 3) << endl;\n    \n    calc = &multiply;\n    cout << \"Multiplication: \" << calc->calculate(5, 3) << endl;\n    \n    return 0;\n}",
+            "explanation": "The pure virtual method defines the operation every concrete calculator must implement. Using a base pointer, the same call returns 8 for the adder and 15 for the multiplier. Both objects have automatic storage duration."
           },
           {
             "id": 3.8,
             "title": "Virtual Functions",
             "description": "Dynamic method dispatch",
-            "code": "#include <iostream>\nusing namespace std;\n\nclass Shape {\n    public:\n        virtual void draw() {\n            cout << \"Drawing a shape\" << endl;\n        }\n};\n\nclass Circle : public Shape {\n    public:\n        void draw() override {\n            cout << \"Drawing a circle\" << endl;\n        }\n};\n\nclass Square : public Shape {\n    public:\n        void draw() override {\n            cout << \"Drawing a square\" << endl;\n        }\n};\n\nint main() {\n    Shape* shape;\n    \n    Circle circle;\n    Square square;\n    \n    shape = &circle;\n    shape->draw(); // Calls Circle::draw()\n    \n    shape = &square;\n    shape->draw(); // Calls Square::draw()\n    \n    return 0;\n}",
+            "code": "#include <iostream>\nusing namespace std;\n\nclass Shape {\n    public:\n        virtual ~Shape() = default;\n        virtual void draw() {\n            cout << \"Drawing a shape\" << endl;\n        }\n};\n\nclass Circle : public Shape {\n    public:\n        void draw() override {\n            cout << \"Drawing a circle\" << endl;\n        }\n};\n\nclass Square : public Shape {\n    public:\n        void draw() override {\n            cout << \"Drawing a square\" << endl;\n        }\n};\n\nint main() {\n    Shape* shape;\n    \n    Circle circle;\n    Square square;\n    \n    shape = &circle;\n    shape->draw(); // Calls Circle::draw()\n    \n    shape = &square;\n    shape->draw(); // Calls Square::draw()\n    \n    return 0;\n}",
             "explanation": "Virtual functions allow dynamic method dispatch - calling the appropriate function at runtime."
           }
         ]
@@ -192,7 +192,7 @@
             "title": "Dynamic Memory Allocation",
             "description": "Memory management with new/delete",
             "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Allocate memory for single int\n    int* p = new int;\n    *p = 100;\n    cout << \"Value: \" << *p << endl;\n    delete p;\n    \n    // Allocate memory for array\n    int size = 5;\n    int* arr = new int[size];\n    \n    for(int i = 0; i < size; i++) {\n        arr[i] = i * 10;\n    }\n    \n    cout << \"Array elements: \";\n    for(int i = 0; i < size; i++) {\n        cout << arr[i] << \" \";\n    }\n    \n    delete[] arr;\n    return 0;\n}",
-            "explanation": "new allocates memory at runtime, delete frees it. For arrays, use new[] and delete[]."
+            "explanation": "A single object allocated by new is released by delete. For arrays, pair new[] with delete[]. In application code, prefer std::vector or std::unique_ptr so cleanup happens automatically even when a function exits early."
           },
           {
             "id": 4.3,
@@ -212,36 +212,36 @@
             "id": 4.5,
             "title": "Operator Overloading",
             "description": "Defining operators for classes",
-            "code": "#include <iostream>\nusing namespace std;\n\nclass Complex {\n    private:\n        float real;\n        float imag;\n    \n    public:\n        Complex(float r = 0, float i = 0) : real(r), imag(i) {}\n        \n        // Overload + operator\n        Complex operator+(const Complex& obj) {\n            Complex temp;\n            temp.real = real + obj.real;\n            temp.imag = imag + obj.imag;\n            return temp;\n        }\n        \n        void display() {\n            cout << real << \" + i\" << imag << endl;\n        }\n};\n\nint main() {\n    Complex c1(3, 4), c2(5, 6);\n    Complex c3 = c1 + c2; // Uses overloaded +\n    \n    c3.display();\n    return 0;\n}",
-            "explanation": "Operator overloading allows defining how operators work with user-defined types."
+            "code": "#include <iostream>\nusing namespace std;\n\nclass Complex {\n    private:\n        float real;\n        float imag;\n    \n    public:\n        Complex(float r = 0, float i = 0) : real(r), imag(i) {}\n        \n        // Overload + operator\n        Complex operator+(const Complex& obj) const {\n            Complex temp;\n            temp.real = real + obj.real;\n            temp.imag = imag + obj.imag;\n            return temp;\n        }\n        \n        void display() const {\n            cout << real << \" + \" << imag << \"i\" << endl;\n        }\n};\n\nint main() {\n    Complex c1(3, 4), c2(5, 6);\n    Complex c3 = c1 + c2; // Uses overloaded +\n    \n    c3.display();\n    return 0;\n}",
+            "explanation": "The addition operator takes a second complex number by const reference and returns a new value. It adds corresponding parts, giving 8 + 10i and leaving both operands unchanged."
           },
           {
             "id": 4.6,
             "title": "File Handling",
             "description": "Reading and writing files",
-            "code": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint main() {\n    // Writing to file\n    ofstream outFile(\"example.txt\");\n    if(outFile.is_open()) {\n        outFile << \"Hello, File Handling in C++!\" << endl;\n        outFile << \"This is a second line.\" << endl;\n        outFile.close();\n    }\n    \n    // Reading from file\n    ifstream inFile(\"example.txt\");\n    string line;\n    \n    if(inFile.is_open()) {\n        while(getline(inFile, line)) {\n            cout << line << endl;\n        }\n        inFile.close();\n    }\n    \n    return 0;\n}",
-            "explanation": "File handling uses ifstream for input, ofstream for output, and fstream for both."
+            "code": "#include <fstream>\n#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ofstream out(\"example.txt\");\n    out << \"First line\" << endl << \"Second line\" << endl;\n    out.close();\n    if (!out) {\n        cerr << \"Could not write example.txt\";\n        return 1;\n    }\n\n    ifstream in(\"example.txt\");\n    if (!in) {\n        cerr << \"Could not open example.txt\";\n        return 1;\n    }\n    string line;\n    while (getline(in, line)) {\n        cout << line << endl;\n    }\n    return in.bad() ? 1 : 0;\n}",
+            "explanation": "Opening an ofstream in its default mode replaces the existing contents of example.txt. Closing it finishes the write before the ifstream opens. getline reads one line at a time until the input ends or fails."
           },
           {
             "id": 4.7,
             "title": "Templates (Function and Class)",
             "description": "Generic programming",
-            "code": "#include <iostream>\nusing namespace std;\n\n// Function template\ntemplate <typename T>\nT max(T a, T b) {\n    return (a > b) ? a : b;\n}\n\n// Class template\ntemplate <class T>\nclass Stack {\n    private:\n        T elements[100];\n        int top;\n    \n    public:\n        Stack() : top(-1) {}\n        \n        void push(T const& elem) {\n            elements[++top] = elem;\n        }\n        \n        T pop() {\n            return elements[top--];\n        }\n};\n\nint main() {\n    // Using function template\n    cout << \"Max (5, 10): \" << max(5, 10) << endl;\n    cout << \"Max (3.14, 2.71): \" << max(3.14, 2.71) << endl;\n    \n    // Using class template\n    Stack<int> intStack;\n    intStack.push(10);\n    intStack.push(20);\n    cout << \"Popped: \" << intStack.pop() << endl;\n    \n    return 0;\n}",
-            "explanation": "Templates allow writing generic functions and classes that work with different data types."
+            "code": "#include <iostream>\n#include <stdexcept>\n#include <vector>\n\ntemplate <typename T>\nT larger(T a, T b) {\n    return a > b ? a : b;\n}\n\ntemplate <typename T>\nclass Stack {\n    std::vector<T> elements;\npublic:\n    void push(const T& value) {\n        elements.push_back(value);\n    }\n\n    T pop() {\n        if (elements.empty()) {\n            throw std::out_of_range(\"Empty stack\");\n        }\n        T value = elements.back();\n        elements.pop_back();\n        return value;\n    }\n};\n\nint main() {\n    std::cout << larger(5, 10) << std::endl;\n    std::cout << larger(3.14, 2.71) << std::endl;\n\n    Stack<int> numbers;\n    numbers.push(10);\n    numbers.push(20);\n    std::cout << numbers.pop() << std::endl;\n}",
+            "explanation": "The compiler deduces T as int for the first call and double for the second. Stack<int> explicitly selects the element type. A vector grows as needed, and pop checks for an empty stack before reading the last element. The three lines show 10, 3.14 and 20."
           },
           {
             "id": 4.8,
             "title": "Exception Handling",
             "description": "Dealing with runtime errors",
-            "code": "#include <iostream>\nusing namespace std;\n\nint divide(int a, int b) {\n    if(b == 0) {\n        throw \"Division by zero!\";\n    }\n    return a / b;\n}\n\nint main() {\n    try {\n        int result = divide(10, 0);\n        cout << \"Result: \" << result << endl;\n    }\n    catch(const char* msg) {\n        cerr << \"Error: \" << msg << endl;\n    }\n    \n    return 0;\n}",
-            "explanation": "Exception handling uses try, catch, and throw to handle runtime errors gracefully."
+            "code": "#include <iostream>\n#include <stdexcept>\nusing namespace std;\n\nint divide(int a, int b) {\n    if(b == 0) {\n        throw invalid_argument(\"Division by zero!\");\n    }\n    return a / b;\n}\n\nint main() {\n    try {\n        int result = divide(10, 0);\n        cout << \"Result: \" << result << endl;\n    }\n    catch(const invalid_argument& error) {\n        cerr << \"Error: \" << error.what() << endl;\n    }\n    \n    return 0;\n}",
+            "explanation": "The zero divisor causes divide to throw std::invalid_argument before it evaluates the division. The matching catch handler receives the exception by const reference and prints the message reported by what()."
           },
           {
             "id": 4.9,
             "title": "STL (Standard Template Library)",
             "description": "Containers, algorithms, iterators",
-            "code": "#include <iostream>\n#include <vector>\n#include <map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Vector example\n    vector<int> nums = {5, 2, 8, 1, 9};\n    \n    cout << \"Vector elements: \";\n    for(int num : nums) {\n        cout << num << \" \";\n    }\n    \n    // Sort vector\n    sort(nums.begin(), nums.end());\n    \n    cout << \"\\nSorted vector: \";\n    for(int num : nums) {\n        cout << num << \" \";\n    }\n    \n    // Map example\n    map<string, int> ages;\n    ages[\"Alice\"] = 25;\n    ages[\"Bob\"] = 30;\n    \n    cout << \"\\n\\nMap elements: \" << endl;\n    for(auto& pair : ages) {\n        cout << pair.first << \": \" << pair.second << endl;\n    }\n    \n    return 0;\n}",
-            "explanation": "STL provides containers (vector, map), algorithms (sort), and iterators for efficient programming."
+            "code": "#include <iostream>\n#include <string>\n#include <vector>\n#include <map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Vector example\n    vector<int> nums = {5, 2, 8, 1, 9};\n    \n    cout << \"Vector elements: \";\n    for(int num : nums) {\n        cout << num << \" \";\n    }\n    \n    // Sort vector\n    sort(nums.begin(), nums.end());\n    \n    cout << \"\\nSorted vector: \";\n    for(int num : nums) {\n        cout << num << \" \";\n    }\n    \n    // Map example\n    map<string, int> ages;\n    ages[\"Alice\"] = 25;\n    ages[\"Bob\"] = 30;\n    \n    cout << \"\\n\\nMap elements: \" << endl;\n    for(auto& pair : ages) {\n        cout << pair.first << \": \" << pair.second << endl;\n    }\n    \n    return 0;\n}",
+            "explanation": "The vector stores 5, 2, 8, 1 and 9. Passing the range from begin() to end() to sort puts the numbers in ascending order. Iterating over the map then visits Alice and Bob in key order."
           }
         ]
       }

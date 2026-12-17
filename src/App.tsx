@@ -1,7 +1,20 @@
+import 'react-native-gesture-handler';
 import React from 'react';
-import { StyleSheet } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator, NativeStackNavigationProp } from '@react-navigation/native-stack';
+import {StatusBar, StyleSheet} from 'react-native';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
+import {LibraryProvider, useLibrary} from './components/common/Library';
+import type {DrawerRoutes} from './components/navigation/useStudyNavigation';
+import {
+  NavigationContainer,
+  DarkTheme,
+  DefaultTheme,
+  type NavigatorScreenParams,
+} from '@react-navigation/native';
+import {
+  createNativeStackNavigator,
+  NativeStackNavigationProp,
+} from '@react-navigation/native-stack';
 import AppNavigator from './components/navigation/AppNavigator';
 import CTutorialScreen from './components/C-Tutorial/CTutorialScreen';
 import CTutorialContent from './components/C-Tutorial/CTutorialContent';
@@ -12,6 +25,10 @@ import CPracticeDetailScreen from './components/C-Tutorial/CPracticeDetailScreen
 import CppTutorialScreen from './components/cpp/CppTutorialScreen';
 import CppTutorialContent from './components/cpp/CppTutorialContent';
 import CppContentDetail from './components/cpp/CppContentDetail';
+import CppPracticeListScreen from './components/cpp/CppPracticeListScreen';
+import CppPracticeDetailScreen from './components/cpp/CppPracticeDetailScreen';
+import CppInterview from './components/cpp/CppInterview';
+import CppStlOopScreen from './components/cpp/CppStlOopScreen';
 // Java Tutorial
 import JavaTutorialScreen from './components/Java-Tutorial/JavaTutorialScreen';
 import JavaTutorialContent from './components/Java-Tutorial/JavaTutorialContent';
@@ -71,176 +88,287 @@ import ReactNativePracticeDetailScreen from './components/ReactNative-Tutorial/R
 
 // Define the type for your navigation stack parameters
 export type RootStackParamList = {
-  NotificationSplash: undefined;
+  NotificationSplash: NavigatorScreenParams<DrawerRoutes> | undefined;
   CTutorial: undefined;
   CTutorialContent: undefined;
-  CTopicDetail: { topic: string };
+  CTopicDetail: {topic: string};
   CInterview: undefined;
   CPractice: undefined;
-  CPracticeDetail: { problemId: number };
+  CPracticeDetail: {problemId: number};
   CppTutorial: undefined;
-  CppTutorialContent: { section: any };
-  CppContentDetail: { contentItem: any };
+  CppTutorialContent: undefined;
+  CppContentDetail: {topic: string; stlOrOop?: boolean};
+  CppPractice: undefined;
+  CppPracticeDetail: {problemId: number};
+  CppInterview: undefined;
+  CppStlOop: undefined;
   // Java
   JavaTutorial: undefined;
   JavaTutorialContent: undefined;
-  JavaTopicDetail: { topic: string };
+  JavaTopicDetail: {topic: string};
   JavaInterview: undefined;
   JavaPractice: undefined;
-  JavaPracticeDetail: { problemId: number };
+  JavaPracticeDetail: {problemId: number};
   // Python
   PythonTutorial: undefined;
   PythonTutorialContent: undefined;
-  PythonTopicDetail: { topic: string };
+  PythonTopicDetail: {topic: string};
   PythonInterview: undefined;
   PythonPractice: undefined;
-  PythonPracticeDetail: { problemId: number };
+  PythonPracticeDetail: {problemId: number};
   // JavaScript
   JavaScriptTutorial: undefined;
   JavaScriptTutorialContent: undefined;
-  JavaScriptTopicDetail: { topic: string };
+  JavaScriptTopicDetail: {topic: string};
   JavaScriptInterview: undefined;
   JavaScriptPractice: undefined;
-  JavaScriptPracticeDetail: { problemId: number };
+  JavaScriptPracticeDetail: {problemId: number};
   // HTML
   HTMLTutorial: undefined;
   HTMLTutorialContent: undefined;
-  HTMLTopicDetail: { topic: string };
+  HTMLTopicDetail: {topic: string};
   HTMLInterview: undefined;
   HTMLPractice: undefined;
-  HTMLPracticeDetail: { problemId: number };
+  HTMLPracticeDetail: {problemId: number};
   // CSS
   CSSTutorial: undefined;
   CSSTutorialContent: undefined;
-  CSSTopicDetail: { topic: string };
+  CSSTopicDetail: {topic: string};
   CSSInterview: undefined;
   CSSPractice: undefined;
-  CSSPracticeDetail: { problemId: number };
+  CSSPracticeDetail: {problemId: number};
   // SQL
   SQLTutorial: undefined;
   SQLTutorialContent: undefined;
-  SQLTopicDetail: { topic: string };
+  SQLTopicDetail: {topic: string};
   SQLInterview: undefined;
   SQLPractice: undefined;
-  SQLPracticeDetail: { problemId: number };
+  SQLPracticeDetail: {problemId: number};
   // React JS
   ReactJSTutorial: undefined;
   ReactJSTutorialContent: undefined;
-  ReactJSTopicDetail: { topic: string };
+  ReactJSTopicDetail: {topic: string};
   ReactJSInterview: undefined;
   ReactJSPractice: undefined;
-  ReactJSPracticeDetail: { problemId: number };
+  ReactJSPracticeDetail: {problemId: number};
   // React Native
   ReactNativeTutorial: undefined;
   ReactNativeTutorialContent: undefined;
-  ReactNativeTopicDetail: { topic: string };
+  ReactNativeTopicDetail: {topic: string};
   ReactNativeInterview: undefined;
   ReactNativePractice: undefined;
-  ReactNativePracticeDetail: { problemId: number };
+  ReactNativePracticeDetail: {problemId: number};
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
-const App = () => {
+function RootNavigator() {
+  const {dark, colors} = useLibrary();
+  const base = dark ? DarkTheme : DefaultTheme;
+  const theme = {
+    ...base,
+    colors: {
+      ...base.colors,
+      background: colors.background,
+      primary: colors.primary,
+      card: colors.surface,
+      text: colors.text,
+      border: colors.border,
+    },
+  };
   return (
-    <NavigationContainer>
-      <Stack.Navigator 
+    <NavigationContainer theme={theme}>
+      <StatusBar
+        barStyle={dark ? 'light-content' : 'dark-content'}
+        backgroundColor={colors.background}
+      />
+      <Stack.Navigator
         initialRouteName="NotificationSplash"
-        screenOptions={{
-          headerStyle: {
-            backgroundColor: '#6495ED',
-          },
-          headerTintColor: '#fff',
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-        }}
-      >
-        <Stack.Screen 
-          name="NotificationSplash" 
-          component={AppNavigator} 
-          options={{ headerShown: false }} 
-        />
+        screenOptions={{headerShown: false}}>
+        <Stack.Screen name="NotificationSplash" component={AppNavigator} />
         {/* C Tutorial */}
-        <Stack.Screen name="CTutorial" component={CTutorialScreen} options={{ headerShown: false, title: 'C Programming', headerBackVisible: false }} />
-        <Stack.Screen name="CTutorialContent" component={CTutorialContent} options={{ headerShown: false, title: 'C Tutorial Topics' }} />
-        <Stack.Screen name="CTopicDetail" component={CTopicDetail} options={{ headerShown: false, headerBackTitle: 'Back' }} />
-        <Stack.Screen name="CInterview" component={CInterview} options={{ headerShown: false, headerStyle: { backgroundColor: '#1a1a2e' }, headerTintColor: '#fff' }} />
-        <Stack.Screen name="CPractice" component={CPracticeListScreen} options={{ headerShown: false, headerStyle: { backgroundColor: '#3498db' }, headerTintColor: '#fff' }} />
-        <Stack.Screen name="CPracticeDetail" component={CPracticeDetailScreen} options={{ headerShown: false, headerStyle: { backgroundColor: '#3498db' }, headerTintColor: '#fff' }} />
+        <Stack.Screen name="CTutorial" component={CTutorialScreen} />
+        <Stack.Screen name="CTutorialContent" component={CTutorialContent} />
+        <Stack.Screen name="CTopicDetail" component={CTopicDetail} />
+        <Stack.Screen name="CInterview" component={CInterview} />
+        <Stack.Screen name="CPractice" component={CPracticeListScreen} />
+        <Stack.Screen
+          name="CPracticeDetail"
+          component={CPracticeDetailScreen}
+        />
         {/* C++ Tutorial */}
-        <Stack.Screen name="CppTutorial" component={CppTutorialScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="CppTutorialContent" component={CppTutorialContent} options={{ headerShown: false }} />
-        <Stack.Screen name="CppContentDetail" component={CppContentDetail} options={{ headerShown: false }} />
+        <Stack.Screen name="CppTutorial" component={CppTutorialScreen} />
+        <Stack.Screen
+          name="CppTutorialContent"
+          component={CppTutorialContent}
+        />
+        <Stack.Screen name="CppContentDetail" component={CppContentDetail} />
+        <Stack.Screen name="CppPractice" component={CppPracticeListScreen} />
+        <Stack.Screen
+          name="CppPracticeDetail"
+          component={CppPracticeDetailScreen}
+        />
+        <Stack.Screen name="CppInterview" component={CppInterview} />
+        <Stack.Screen name="CppStlOop" component={CppStlOopScreen} />
         {/* Java Tutorial */}
-        <Stack.Screen name="JavaTutorial" component={JavaTutorialScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="JavaTutorialContent" component={JavaTutorialContent} options={{ headerShown: false }} />
-        <Stack.Screen name="JavaTopicDetail" component={JavaTopicDetail} options={{ headerShown: false }} />
-        <Stack.Screen name="JavaInterview" component={JavaInterview} options={{ headerShown: false }} />
-        <Stack.Screen name="JavaPractice" component={JavaPracticeListScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="JavaPracticeDetail" component={JavaPracticeDetailScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="JavaTutorial" component={JavaTutorialScreen} />
+        <Stack.Screen
+          name="JavaTutorialContent"
+          component={JavaTutorialContent}
+        />
+        <Stack.Screen name="JavaTopicDetail" component={JavaTopicDetail} />
+        <Stack.Screen name="JavaInterview" component={JavaInterview} />
+        <Stack.Screen name="JavaPractice" component={JavaPracticeListScreen} />
+        <Stack.Screen
+          name="JavaPracticeDetail"
+          component={JavaPracticeDetailScreen}
+        />
         {/* Python Tutorial */}
-        <Stack.Screen name="PythonTutorial" component={PythonTutorialScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="PythonTutorialContent" component={PythonTutorialContent} options={{ headerShown: false }} />
-        <Stack.Screen name="PythonTopicDetail" component={PythonTopicDetail} options={{ headerShown: false }} />
-        <Stack.Screen name="PythonInterview" component={PythonInterview} options={{ headerShown: false }} />
-        <Stack.Screen name="PythonPractice" component={PythonPracticeListScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="PythonPracticeDetail" component={PythonPracticeDetailScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="PythonTutorial" component={PythonTutorialScreen} />
+        <Stack.Screen
+          name="PythonTutorialContent"
+          component={PythonTutorialContent}
+        />
+        <Stack.Screen name="PythonTopicDetail" component={PythonTopicDetail} />
+        <Stack.Screen name="PythonInterview" component={PythonInterview} />
+        <Stack.Screen
+          name="PythonPractice"
+          component={PythonPracticeListScreen}
+        />
+        <Stack.Screen
+          name="PythonPracticeDetail"
+          component={PythonPracticeDetailScreen}
+        />
         {/* JavaScript Tutorial */}
-        <Stack.Screen name="JavaScriptTutorial" component={JavaScriptTutorialScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="JavaScriptTutorialContent" component={JavaScriptTutorialContent} options={{ headerShown: false }} />
-        <Stack.Screen name="JavaScriptTopicDetail" component={JavaScriptTopicDetail} options={{ headerShown: false }} />
-        <Stack.Screen name="JavaScriptInterview" component={JavaScriptInterview} options={{ headerShown: false }} />
-        <Stack.Screen name="JavaScriptPractice" component={JavaScriptPracticeListScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="JavaScriptPracticeDetail" component={JavaScriptPracticeDetailScreen} options={{ headerShown: false }} />
+        <Stack.Screen
+          name="JavaScriptTutorial"
+          component={JavaScriptTutorialScreen}
+        />
+        <Stack.Screen
+          name="JavaScriptTutorialContent"
+          component={JavaScriptTutorialContent}
+        />
+        <Stack.Screen
+          name="JavaScriptTopicDetail"
+          component={JavaScriptTopicDetail}
+        />
+        <Stack.Screen
+          name="JavaScriptInterview"
+          component={JavaScriptInterview}
+        />
+        <Stack.Screen
+          name="JavaScriptPractice"
+          component={JavaScriptPracticeListScreen}
+        />
+        <Stack.Screen
+          name="JavaScriptPracticeDetail"
+          component={JavaScriptPracticeDetailScreen}
+        />
         {/* HTML Tutorial */}
-        <Stack.Screen name="HTMLTutorial" component={HTMLTutorialScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="HTMLTutorialContent" component={HTMLTutorialContent} options={{ headerShown: false }} />
-        <Stack.Screen name="HTMLTopicDetail" component={HTMLTopicDetail} options={{ headerShown: false }} />
-        <Stack.Screen name="HTMLInterview" component={HTMLInterview} options={{ headerShown: false }} />
-        <Stack.Screen name="HTMLPractice" component={HTMLPracticeListScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="HTMLPracticeDetail" component={HTMLPracticeDetailScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="HTMLTutorial" component={HTMLTutorialScreen} />
+        <Stack.Screen
+          name="HTMLTutorialContent"
+          component={HTMLTutorialContent}
+        />
+        <Stack.Screen name="HTMLTopicDetail" component={HTMLTopicDetail} />
+        <Stack.Screen name="HTMLInterview" component={HTMLInterview} />
+        <Stack.Screen name="HTMLPractice" component={HTMLPracticeListScreen} />
+        <Stack.Screen
+          name="HTMLPracticeDetail"
+          component={HTMLPracticeDetailScreen}
+        />
         {/* CSS Tutorial */}
-        <Stack.Screen name="CSSTutorial" component={CSSTutorialScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="CSSTutorialContent" component={CSSTutorialContent} options={{ headerShown: false }} />
-        <Stack.Screen name="CSSTopicDetail" component={CSSTopicDetail} options={{ headerShown: false }} />
-        <Stack.Screen name="CSSInterview" component={CSSInterview} options={{ headerShown: false }} />
-        <Stack.Screen name="CSSPractice" component={CSSPracticeListScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="CSSPracticeDetail" component={CSSPracticeDetailScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="CSSTutorial" component={CSSTutorialScreen} />
+        <Stack.Screen
+          name="CSSTutorialContent"
+          component={CSSTutorialContent}
+        />
+        <Stack.Screen name="CSSTopicDetail" component={CSSTopicDetail} />
+        <Stack.Screen name="CSSInterview" component={CSSInterview} />
+        <Stack.Screen name="CSSPractice" component={CSSPracticeListScreen} />
+        <Stack.Screen
+          name="CSSPracticeDetail"
+          component={CSSPracticeDetailScreen}
+        />
         {/* SQL Tutorial */}
-        <Stack.Screen name="SQLTutorial" component={SQLTutorialScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="SQLTutorialContent" component={SQLTutorialContent} options={{ headerShown: false }} />
-        <Stack.Screen name="SQLTopicDetail" component={SQLTopicDetail} options={{ headerShown: false }} />
-        <Stack.Screen name="SQLInterview" component={SQLInterview} options={{ headerShown: false }} />
-        <Stack.Screen name="SQLPractice" component={SQLPracticeListScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="SQLPracticeDetail" component={SQLPracticeDetailScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="SQLTutorial" component={SQLTutorialScreen} />
+        <Stack.Screen
+          name="SQLTutorialContent"
+          component={SQLTutorialContent}
+        />
+        <Stack.Screen name="SQLTopicDetail" component={SQLTopicDetail} />
+        <Stack.Screen name="SQLInterview" component={SQLInterview} />
+        <Stack.Screen name="SQLPractice" component={SQLPracticeListScreen} />
+        <Stack.Screen
+          name="SQLPracticeDetail"
+          component={SQLPracticeDetailScreen}
+        />
         {/* React JS Tutorial */}
-        <Stack.Screen name="ReactJSTutorial" component={ReactJSTutorialScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="ReactJSTutorialContent" component={ReactJSTutorialContent} options={{ headerShown: false }} />
-        <Stack.Screen name="ReactJSTopicDetail" component={ReactJSTopicDetail} options={{ headerShown: false }} />
-        <Stack.Screen name="ReactJSInterview" component={ReactJSInterview} options={{ headerShown: false }} />
-        <Stack.Screen name="ReactJSPractice" component={ReactJSPracticeListScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="ReactJSPracticeDetail" component={ReactJSPracticeDetailScreen} options={{ headerShown: false }} />
+        <Stack.Screen
+          name="ReactJSTutorial"
+          component={ReactJSTutorialScreen}
+        />
+        <Stack.Screen
+          name="ReactJSTutorialContent"
+          component={ReactJSTutorialContent}
+        />
+        <Stack.Screen
+          name="ReactJSTopicDetail"
+          component={ReactJSTopicDetail}
+        />
+        <Stack.Screen name="ReactJSInterview" component={ReactJSInterview} />
+        <Stack.Screen
+          name="ReactJSPractice"
+          component={ReactJSPracticeListScreen}
+        />
+        <Stack.Screen
+          name="ReactJSPracticeDetail"
+          component={ReactJSPracticeDetailScreen}
+        />
         {/* React Native Tutorial */}
-        <Stack.Screen name="ReactNativeTutorial" component={ReactNativeTutorialScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="ReactNativeTutorialContent" component={ReactNativeTutorialContent} options={{ headerShown: false }} />
-        <Stack.Screen name="ReactNativeTopicDetail" component={ReactNativeTopicDetail} options={{ headerShown: false }} />
-        <Stack.Screen name="ReactNativeInterview" component={ReactNativeInterview} options={{ headerShown: false }} />
-        <Stack.Screen name="ReactNativePractice" component={ReactNativePracticeListScreen} options={{ headerShown: false }} />
-        <Stack.Screen name="ReactNativePracticeDetail" component={ReactNativePracticeDetailScreen} options={{ headerShown: false }} />
+        <Stack.Screen
+          name="ReactNativeTutorial"
+          component={ReactNativeTutorialScreen}
+        />
+        <Stack.Screen
+          name="ReactNativeTutorialContent"
+          component={ReactNativeTutorialContent}
+        />
+        <Stack.Screen
+          name="ReactNativeTopicDetail"
+          component={ReactNativeTopicDetail}
+        />
+        <Stack.Screen
+          name="ReactNativeInterview"
+          component={ReactNativeInterview}
+        />
+        <Stack.Screen
+          name="ReactNativePractice"
+          component={ReactNativePracticeListScreen}
+        />
+        <Stack.Screen
+          name="ReactNativePracticeDetail"
+          component={ReactNativePracticeDetailScreen}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
-};
+}
 
-export default App;
+export default function App() {
+  return (
+    <GestureHandlerRootView style={styles.root}>
+      <SafeAreaProvider>
+        <LibraryProvider>
+          <RootNavigator />
+        </LibraryProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
 
-// If you need to use navigation props in your components
 export type CTutorialNavigationProp = NativeStackNavigationProp<
   RootStackParamList,
   'CTutorial'
 >;
-
-const styles = StyleSheet.create({
-  // Add any global styles if needed
-});
+const styles = StyleSheet.create({root: {flex: 1}});

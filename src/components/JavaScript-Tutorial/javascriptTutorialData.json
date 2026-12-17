@@ -1,13 +1,146 @@
 {
-  "JavaScript HOME": { "notes": "Explore the different sections to learn about JavaScript concepts, syntax, and best practices." },
-  "JavaScript Intro": { "notes": "JavaScript is a versatile scripting language used to create dynamic web content." },
-  "JavaScript Syntax": { "notes": "JavaScript statements are composed of values, operators, expressions, keywords, and comments." },
-  "JavaScript Variables": { "notes": "Variables are containers for storing data values." },
-  "JavaScript Data Types": { "notes": "JavaScript supports various data types including string, number, boolean, object, and more." },
-  "JavaScript Functions": { "notes": "Functions are blocks of code designed to perform a particular task." },
-  "JavaScript Objects": { "notes": "Objects are collections of key-value pairs." },
-  "JavaScript Arrays": { "notes": "Arrays are used to store multiple values in a single variable." },
-  "JavaScript Loops": { "notes": "Loops are used to perform repeated tasks based on a condition." },
-  "JavaScript Events": { "notes": "Events are actions that can be detected by JavaScript." },
-  "JavaScript DOM": { "notes": "The Document Object Model (DOM) represents the structure of web pages." }
+  "JavaScript HOME": {
+    "section": "Basics",
+    "icon": "home",
+    "description": "Start with values and functions, then explore how a web page responds to input. Finish with closures and asynchronous operations.",
+    "example": "console.log('Ready to learn');",
+    "output": "Ready to learn",
+    "explanation": "Open a browser developer console and run the example there. The console displays the string passed to console.log.",
+    "notes": "Most examples also work with Node.js. The DOM and events lessons require a browser page."
+  },
+  "JavaScript Intro": {
+    "section": "Basics",
+    "icon": "information",
+    "description": "JavaScript can calculate a result, respond to a user action or update a page. A runtime supplies tools such as a console or a browser document.",
+    "example": "const minutes = 15 * 3;\nconsole.log('Minutes studied:', minutes);",
+    "output": "Minutes studied: 45",
+    "explanation": "JavaScript evaluates the multiplication, binds the value to minutes and passes the label and value to console.log.",
+    "notes": "The browser supplies document for working with web pages. Node.js can run scripts without a page."
+  },
+  "JavaScript Syntax": {
+    "section": "Basics",
+    "icon": "code-braces",
+    "description": "Expressions calculate values and statements describe actions. Parentheses can change the order in which an expression is evaluated.",
+    "example": "// Apply the discount to each ticket\nconst total = (12 - 2) * 3;\nconsole.log(total);",
+    "output": "30",
+    "explanation": "The parentheses make JavaScript evaluate the subtraction before multiplication. A double slash starts a comment that ends at the next line break.",
+    "notes": "Identifiers are case-sensitive. A semicolon can make the end of a statement explicit."
+  },
+  "JavaScript Variables": {
+    "section": "Basics",
+    "icon": "variable",
+    "description": "Use const for a binding you will keep and let for a binding you will reassign. Both are scoped to the surrounding block.",
+    "example": "const goal = 10;\nlet finished = 3;\nfinished += 2;\nconsole.log(goal - finished);",
+    "output": "5",
+    "explanation": "The compound assignment updates finished to 5. Subtracting from the goal gives the remaining amount.",
+    "notes": "A const binding can still refer to an object whose properties change."
+  },
+  "JavaScript Data Types": {
+    "section": "Basics",
+    "icon": "database",
+    "description": "Strings hold text, numbers support arithmetic and booleans represent true or false. Use typeof to inspect the type of a value.",
+    "example": "const input = '12';\nconsole.log(typeof input);\nconsole.log(input + 3);\nconsole.log(Number(input) + 3);\nconsole.log(input === 12);",
+    "output": "string\n123\n15\nfalse",
+    "explanation": "The first addition joins text and the second adds numbers. Strict equality checks types, so the string and the number compare unequal.",
+    "notes": "Number converts numeric text. For invalid numeric text it can produce NaN, which you can detect with Number.isNaN."
+  },
+  "JavaScript Conditionals": {
+    "section": "Core concepts",
+    "icon": "call-split",
+    "description": "Use if and else to choose one branch. Two conditions joined with && must both be true.",
+    "example": "const score = 70;\nconst submitted = true;\nif (submitted && score >= 60) {\n  console.log('Pass');\n} else {\n  console.log('Review');\n}",
+    "output": "Pass",
+    "explanation": "The assignment was submitted and the score reaches the threshold. JavaScript runs only the first block.",
+    "notes": "Use || when either condition is enough. These operators skip the second operand if the first determines the result."
+  },
+  "JavaScript Functions": {
+    "section": "Core concepts",
+    "icon": "function",
+    "description": "A function groups a calculation behind a name. Call it with arguments and use return to pass a value back.",
+    "example": "function cost(quantity, price = 3) {\n  return quantity * price;\n}\nconsole.log(cost(4));\nconsole.log(cost(4, 5));",
+    "output": "12\n20",
+    "explanation": "The first call uses the default price of 3. The second provides its own price. The caller decides how to use each result.",
+    "notes": "A function that reaches its end without returning a value produces undefined."
+  },
+  "JavaScript Objects": {
+    "section": "Core concepts",
+    "icon": "code-json",
+    "description": "An object stores related values as named properties. Use dots for known names and brackets when the name comes from a variable.",
+    "example": "const book = { title: 'Emma', pages: 400 };\nconst field = 'pages';\nbook[field] += 12;\nconsole.log(book.title, book.pages);",
+    "output": "Emma 412",
+    "explanation": "The bracket expression resolves to book.pages. Updating that property leaves the title unchanged.",
+    "notes": "Reading a missing property usually produces undefined. Use the optional chaining operator ?. when an intermediate value may be null or undefined."
+  },
+  "JavaScript Arrays": {
+    "section": "Core concepts",
+    "icon": "code-array",
+    "description": "Arrays store ordered values. Their first index is zero and their length tells you the number of positions.",
+    "example": "const books = ['Dune', 'Emma'];\nbooks.push('Dracula');\nconsole.log(books[0]);\nconsole.log(books.length);\nconsole.log(books.slice(1).join(', '));",
+    "output": "Dune\n3\nEmma, Dracula",
+    "explanation": "push appends to the original array. slice creates a new array from index 1, and join turns its items into a single string.",
+    "notes": "An index beyond the end usually gives undefined. Use length - 1 to locate the last item of a nonempty array."
+  },
+  "JavaScript Loops": {
+    "section": "Core concepts",
+    "icon": "repeat",
+    "description": "A for...of loop visits the values in an array. Use continue to skip a value or break to stop early.",
+    "example": "let total = 0;\nfor (const count of [2, -1, 4, 3]) {\n  if (count < 0) continue;\n  total += count;\n}\nconsole.log(total);",
+    "output": "9",
+    "explanation": "The loop skips the negative count and adds 2, 4 and 3 to total. The accumulator is declared outside the loop so its value survives each iteration.",
+    "notes": "Use a counted for loop or array.entries() when you also need the index."
+  },
+  "JavaScript Array Transformations": {
+    "section": "Core concepts",
+    "icon": "filter",
+    "description": "Use filter to select values, map to transform them and reduce to combine the results.",
+    "example": "const marks = [40, 70, 80];\nconst adjusted = marks\n  .filter(mark => mark >= 60)\n  .map(mark => mark + 5);\nconst sum = adjusted.reduce((a, b) => a + b, 0);\nconsole.log(adjusted.join(', '));\nconsole.log(sum);",
+    "output": "75, 85\n160",
+    "explanation": "The arrow functions keep two passing marks and add five to each. reduce starts at zero and adds the adjusted marks one at a time.",
+    "notes": "An initial accumulator of zero also gives a meaningful sum when the array is empty."
+  },
+  "JavaScript DOM": {
+    "section": "Browser and DOM",
+    "icon": "file-tree",
+    "description": "The Document Object Model represents a web page as a tree of nodes. In a browser console, create a paragraph and add it to an open page.",
+    "example": "const note = document.createElement('p');\nnote.textContent = 'Chapter complete';\ndocument.body.appendChild(note);\nconsole.log(note.textContent);",
+    "output": "Chapter complete",
+    "explanation": "createElement creates a detached node. Setting textContent fills it with text. Appending the node makes it visible at the end of the page.",
+    "notes": "Use textContent when inserting plain text. Reload the page to discard these changes."
+  },
+  "JavaScript Events": {
+    "section": "Browser and DOM",
+    "icon": "gesture-tap",
+    "description": "An event listener runs when something happens, such as a button click. Run this snippet in a browser console and click the new button twice.",
+    "example": "const button = document.createElement('button');\nlet clicks = 0;\nbutton.textContent = 'Count';\nbutton.addEventListener('click', () => {\n  clicks += 1;\n  button.textContent = 'Clicks: ' + clicks;\n});\ndocument.body.appendChild(button);",
+    "output": "After two clicks, the button reads Clicks: 2.",
+    "explanation": "addEventListener registers a callback. Each click invokes that callback, which updates both the count and the label.",
+    "notes": "Pass the callback itself. Calling it during registration would run the function immediately."
+  },
+  "JavaScript Closures": {
+    "section": "Advanced topics",
+    "icon": "lock-outline",
+    "description": "A closure lets a function continue to use variables from the scope in which it was created.",
+    "example": "function counter() {\n  let n = 0;\n  return () => ++n;\n}\nconst first = counter();\nconst second = counter();\nconsole.log(first(), first(), second());",
+    "output": "1 2 1",
+    "explanation": "The first returned function remembers its own n across calls. Calling counter again creates a separate binding for the second function.",
+    "notes": "A closure captures a binding. If the value assigned to that binding changes, later calls observe the new value."
+  },
+  "JavaScript Promises": {
+    "section": "Advanced topics",
+    "icon": "timer-outline",
+    "description": "A promise represents an operation that may fulfill with a value or reject with a reason. Use then to describe what happens after fulfillment.",
+    "example": "console.log('Start');\nPromise.resolve(4)\n  .then(n => n * 2)\n  .then(value => console.log(value))\n  .catch(error => console.log(error.message));\nconsole.log('End');",
+    "output": "Start\nEnd\n8",
+    "explanation": "The current script finishes first. Promise callbacks run later as microtasks. Returning the doubled value makes it available to the next callback.",
+    "notes": "Return a promise from a then callback when the next step should wait for that operation."
+  },
+  "JavaScript Async and Await": {
+    "section": "Advanced topics",
+    "icon": "clock-outline",
+    "description": "An async function returns a promise. Inside it, await pauses the function until a value is available or a promise rejects.",
+    "example": "async function showBooks() {\n  try {\n    const books = await Promise.resolve(['Emma', 'Dune']);\n    console.log(books.join(', '));\n  } catch (error) {\n    console.log(error.message);\n  }\n}\nshowBooks();",
+    "output": "Emma, Dune",
+    "explanation": "await unwraps the fulfilled value and lets the rest of the program continue while this function is paused. A rejection would enter the catch block.",
+    "notes": "Use Promise.all to await independent operations together when you need every result."
+  }
 }

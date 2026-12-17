@@ -1,13 +1,164 @@
 {
-  "CSS HOME": { "notes": "Explore the different sections to learn about CSS concepts, syntax, and best practices." },
-  "CSS Intro": { "notes": "CSS stands for Cascading Style Sheets and is used to style HTML documents." },
-  "CSS Syntax": { "notes": "A CSS rule consists of a selector and a declaration block." },
-  "CSS Selectors": { "notes": "Selectors are used to target the HTML elements you want to style." },
-  "CSS Colors": { "notes": "CSS supports color names, HEX, RGB, RGBA, HSL, and HSLA values." },
-  "CSS Backgrounds": { "notes": "Background properties allow you to set background color, image, position, and more." },
-  "CSS Borders": { "notes": "Borders can be styled with width, color, and style properties." },
-  "CSS Margins": { "notes": "Margins create space around elements, outside of any defined borders." },
-  "CSS Padding": { "notes": "Padding creates space around content, inside of any defined borders." },
-  "CSS Box Model": { "notes": "The box model describes the design and layout of elements." },
-  "CSS Display": { "notes": "The display property specifies if/how an element is displayed." }
+  "CSS HOME": {
+    "section": "Basics",
+    "icon": "home",
+    "description": "CSS controls the appearance and layout of HTML. Start by styling a page heading.",
+    "example": "h1 {\n  color: #263575;\n  text-align: center;\n}",
+    "output": "Every h1 is centered and dark blue.",
+    "explanation": "The selector matches the headings. The two declarations set the foreground color and horizontal alignment of the text.",
+    "notes": "Try the examples inside a style element in the head of an HTML page."
+  },
+  "CSS Intro": {
+    "section": "Basics",
+    "icon": "information",
+    "description": "CSS stands for Cascading Style Sheets. A single stylesheet can supply a consistent font and spacing to a whole site.",
+    "example": "body {\n  font-family: system-ui, sans-serif;\n  line-height: 1.5;\n}",
+    "output": "The page uses the system interface font where available. A 16px paragraph has a 24px line height.",
+    "explanation": "The font and unitless line height pass to descendants through inheritance unless they set their own values.",
+    "notes": "Save shared rules in styles.css and link it with <link rel=\"stylesheet\" href=\"styles.css\"> inside the document head."
+  },
+  "CSS Syntax": {
+    "section": "Basics",
+    "icon": "code-braces",
+    "description": "A rule pairs a selector with a block of declarations. Each declaration assigns a value to a property.",
+    "example": "/* Style the book title */\n.book-title {\n  font-size: 1.25rem;\n  font-weight: 700;\n}",
+    "output": "An element with class=\"book-title\" uses bold text at 1.25 times the root font size.",
+    "explanation": "The dot marks a class selector. Braces surround the declarations, and each semicolon ends a declaration.",
+    "notes": "Include the final semicolon so it is easy to append a new declaration."
+  },
+  "CSS Selectors": {
+    "section": "Basics",
+    "icon": "cursor-default-click",
+    "description": "Select elements by tag, class, id or relationship to other elements.",
+    "example": "p { color: #222; }\n.note { font-style: italic; }\n#intro { padding: 1rem; }\narticle > p { line-height: 1.6; }",
+    "output": "A paragraph directly inside an article gets dark text and a 1.6 line height. It also becomes italic if it has class=\"note\".",
+    "explanation": "The > combinator matches direct children. A space in article p would reach paragraphs at every depth inside the article.",
+    "notes": "Classes work well for repeated components. Keep ids unique in a document."
+  },
+  "CSS Cascade": {
+    "section": "Basics",
+    "icon": "layers-outline",
+    "description": "The cascade decides which declaration supplies a property when several rules apply.",
+    "example": ".notice { color: navy; }\np { color: black; }\n.notice { color: purple; }",
+    "output": "A <p class=\"notice\"> appears purple.",
+    "explanation": "In the same layer and origin, with equal importance, the class selector has higher specificity than p. The two class rules tie, so the later one wins.",
+    "notes": "Inspect a property in browser developer tools to see which competing declarations were overridden."
+  },
+  "CSS Colors": {
+    "section": "Styling",
+    "icon": "palette",
+    "description": "Use a color keyword, a hex value or a function such as rgb() or hsl() to describe a color.",
+    "example": ".badge {\n  color: #fff;\n  background-color: rgb(27 71 130);\n  box-shadow: 0 2px 5px rgb(0 0 0 / 20%);\n}",
+    "output": "White text on dark blue with a translucent shadow.",
+    "explanation": "The rgb channels control red, green and blue. The slash adds an alpha value that affects only the shadow color.",
+    "notes": "Pair color cues with meaningful labels or symbols, especially for warnings and status messages."
+  },
+  "CSS Backgrounds": {
+    "section": "Styling",
+    "icon": "format-color-fill",
+    "description": "Layer a decorative image or gradient over a fallback background color.",
+    "example": ".banner {\n  color: white;\n  background-color: #153360;\n  background-image: linear-gradient(\n    120deg, #153360, #145754\n  );\n}",
+    "output": "The banner fades from navy to dark teal behind white text.",
+    "explanation": "The browser paints the color beneath the gradient. If the gradient declaration is unavailable, the solid color remains.",
+    "notes": "Put images that carry important information in the HTML so they can have text alternatives."
+  },
+  "CSS Borders": {
+    "section": "Styling",
+    "icon": "border-all",
+    "description": "The border shorthand sets the width, style and color of a box edge.",
+    "example": ".note {\n  border: 1px solid #a2b6cf;\n  border-left: 5px solid #305798;\n  border-radius: 8px;\n}",
+    "output": "A thin outline surrounds the note, with a thicker left edge and rounded corners.",
+    "explanation": "The first declaration sets all four edges. The next overrides just the left edge. The radius rounds the corners.",
+    "notes": "Specify a border style such as solid, dashed or dotted so the border is visible."
+  },
+  "CSS Margins": {
+    "section": "Layout and box model",
+    "icon": "arrow-expand-all",
+    "description": "Margins create space outside a box. Auto margins can center a narrower block within a wider parent.",
+    "example": ".article {\n  max-width: 40rem;\n  margin: 2rem auto;\n}",
+    "output": "A block article grows to 40rem and then stays centered with 2rem above and below.",
+    "explanation": "The first value supplies the vertical margins. The left and right auto margins split the remaining horizontal space.",
+    "notes": "Vertical margins between neighboring blocks in normal flow can collapse. Use gap in flex and grid layouts for predictable spacing."
+  },
+  "CSS Padding": {
+    "section": "Layout and box model",
+    "icon": "arrow-collapse-all",
+    "description": "Padding separates the contents of a box from its border.",
+    "example": ".button {\n  padding: 0.75rem 1.5rem;\n  background-color: #e0ebfc;\n}",
+    "output": "The button gets more horizontal than vertical space around its label.",
+    "explanation": "The background extends under the padding. On an interactive element, padding can also increase the area a person can press.",
+    "notes": "Four shorthand values follow top, right, bottom and left order."
+  },
+  "CSS Box Model": {
+    "section": "Layout and box model",
+    "icon": "cube-outline",
+    "description": "A box has content, padding and a border. Margins sit outside these areas.",
+    "example": ".card {\n  box-sizing: border-box;\n  width: 240px;\n  padding: 16px;\n  border: 2px solid navy;\n}",
+    "output": "Border box: 240px\nContent width: 204px",
+    "explanation": "With border-box, the declared width includes both 16px padding edges and both 2px borders. Subtracting those four values leaves 204px.",
+    "notes": "With content-box, the same dimensions would produce a 276px border box."
+  },
+  "CSS Display": {
+    "section": "Layout and box model",
+    "icon": "view-grid-outline",
+    "description": "Display controls how an element takes part in layout and how it arranges its children.",
+    "example": ".tag {\n  display: inline-block;\n  width: 6rem;\n}\n.dismissed {\n  display: none;\n}",
+    "output": "Tags can sit beside text while keeping a fixed width. A dismissed element leaves no gap.",
+    "explanation": "Inline-block participates in a line while accepting a width. An element with display set to none generates no layout box.",
+    "notes": "Use visibility: hidden when the hidden box should still reserve its space."
+  },
+  "CSS Flexbox": {
+    "section": "Responsive layout",
+    "icon": "view-week-outline",
+    "description": "Flexbox distributes items along a primary axis and aligns them on the cross axis.",
+    "example": ".toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.75rem;\n  align-items: center;\n}\n.toolbar .help { margin-left: auto; }",
+    "output": "In a left-to-right row, the Help item moves toward the right edge. Items can wrap onto another line.",
+    "explanation": "Flex items are the direct children. The auto margin on Help absorbs unused horizontal space in its line.",
+    "notes": "Try flex-direction: column and watch how the main and cross axes change."
+  },
+  "CSS Grid": {
+    "section": "Responsive layout",
+    "icon": "view-grid-outline",
+    "description": "Grid arranges items in rows and columns. Fractional tracks share the space that remains after gaps and fixed tracks.",
+    "example": ".books {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n}",
+    "output": "In a 624px content area the three columns are each 200px wide.",
+    "explanation": "Two gaps take 24px. The three equal tracks split the remaining 600px. A zero minimum lets tracks shrink below the natural width of their contents.",
+    "notes": "Use overflow-wrap: anywhere on text that could otherwise spill out of a narrow track."
+  },
+  "CSS Positioning": {
+    "section": "Responsive layout",
+    "icon": "map-marker-outline",
+    "description": "Use relative positioning to establish a reference box for an absolutely positioned child.",
+    "example": ".cover { position: relative; }\n.cover .label {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}",
+    "output": "The label sits inside the upper-right corner of its cover.",
+    "explanation": "The cover keeps its place in normal flow. The label leaves normal flow and uses the nearest positioning container for its offsets.",
+    "notes": "Allow enough room for long labels or enlarged text so they do not cover essential content."
+  },
+  "CSS Media Queries": {
+    "section": "Responsive layout",
+    "icon": "cellphone",
+    "description": "Start with styles for a narrow screen and use a media query to add columns when there is room.",
+    "example": ".shelf {\n  display: grid;\n  gap: 1rem;\n  grid-template-columns: 1fr;\n}\n@media (min-width: 48rem) {\n  .shelf { grid-template-columns: 1fr 1fr; }\n}",
+    "output": "The shelf uses one column below 48rem and two columns at or above it.",
+    "explanation": "The media condition limits when the second rule applies. The gap stays the same because the later rule only changes the columns.",
+    "notes": "Choose the breakpoint where your content needs extra space."
+  },
+  "CSS Custom Properties": {
+    "section": "Advanced topics",
+    "icon": "tune",
+    "description": "Custom properties give reusable names to values and can change for one branch of a document.",
+    "example": ":root { --accent: #264699; }\n.events { --accent: #853440; }\na { color: var(--accent, navy); }",
+    "output": "Links inside .events use a deep red. Other links are blue.",
+    "explanation": "The custom property inherits from the nearest ancestor that supplies it. The var() function reads it where the link color is computed.",
+    "notes": "The fallback applies when the property is missing or has a guaranteed-invalid value. It does not fix every invalid color."
+  },
+  "CSS Focus and Motion": {
+    "section": "Advanced topics",
+    "icon": "eye-outline",
+    "description": "Make keyboard focus easy to see and offer optional animation only when motion is welcome.",
+    "example": "button:focus-visible {\n  outline: 3px solid #2146a0;\n  outline-offset: 4px;\n}\n@media (prefers-reduced-motion: no-preference) {\n  button { transition: transform 160ms ease; }\n  button:hover { transform: translateY(-2px); }\n}",
+    "output": "Focused buttons show an outline when the browser requests a visible indicator. The hover lift is skipped for reduced motion.",
+    "explanation": "An outline does not change the size of the box. The media query encloses both the transition and the movement.",
+    "notes": "Keep each action usable without hover or animation."
+  }
 }

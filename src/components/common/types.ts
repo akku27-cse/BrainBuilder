@@ -1,0 +1,29 @@
+export interface TopicData {
+  section?: string;
+  icon?: string;
+  description?: string;
+  syntax?: string;
+  example?: string;
+  output?: string;
+  explanation?: string;
+  notes?: string;
+}
+
+export interface PracticeProblem {
+  id: number;
+  title: string;
+  description: string;
+  difficulty: string;
+  category: string;
+  solution: string;
+  explanation: string;
+}
+
+export type Difficulty = 'easy' | 'medium' | 'hard';
+
+export interface InterviewQuestion {
+  id: number;
+  question: string;
+  answer: string;
+  difficulty: Difficulty;
+}
