@@ -88,5 +88,377 @@
     "category": "streams",
     "solution": "import java.util.Comparator;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List.of(72, 93, 81, 93, 40, 85).stream()\n            .filter(n -> n >= 60)\n            .distinct()\n            .sorted(Comparator.reverseOrder())\n            .limit(3)\n            .forEachOrdered(System.out::println);\n    }\n}",
     "explanation": "The pipeline removes 40 and the duplicate 93 before sorting. Taking the first three prints 93, 85 and 81 on separate lines."
+  },
+  {
+    "id": 11,
+    "title": "Keep the fractional average",
+    "description": "The average of seven and eight prints as 7.0. Correct the division so it displays 7.5.",
+    "difficulty": "easy",
+    "category": "arithmetic",
+    "kind": "Debug",
+    "starter": "public class Main {\n    public static void main(String[] args) {\n        int sum = 7 + 8;\n        double average = sum / 2;\n        System.out.println(average);\n    }\n}",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int sum = 7 + 8;\n        double average = sum / 2.0;\n        System.out.println(average);\n    }\n}",
+    "explanation": "With two int operands, division discards the fraction before assignment to double. Changing the divisor to 2.0 performs floating-point division."
+  },
+  {
+    "id": 12,
+    "title": "Compare ticket labels",
+    "description": "Two labels contain VIP but compare unequal. Compare their text and print true.",
+    "difficulty": "easy",
+    "category": "strings",
+    "kind": "Debug",
+    "starter": "public class Main {\n    public static void main(String[] args) {\n        String label = new String(\"VIP\");\n        System.out.println(label == \"VIP\");\n    }\n}",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        String label = new String(\"VIP\");\n        System.out.println(\"VIP\".equals(label));\n    }\n}",
+    "explanation": "The new expression creates a separate object. String.equals compares the characters and also handles a null argument when called on the literal."
+  },
+  {
+    "id": 13,
+    "title": "Read the whole passenger name",
+    "description": "A Scanner reads a ticket number and then an empty name. Print 7 Ana Li using the given two-line input.",
+    "difficulty": "medium",
+    "category": "input",
+    "kind": "Debug",
+    "starter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(\"7\\nAna Li\\n\");\n        int ticket = in.nextInt();\n        String name = in.nextLine();\n        System.out.println(ticket + \" \" + name);\n    }\n}",
+    "solution": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(\"7\\nAna Li\\n\");\n        int ticket = in.nextInt();\n        in.nextLine();\n        String name = in.nextLine();\n        System.out.println(ticket + \" \" + name);\n    }\n}",
+    "explanation": "nextInt leaves the rest of the numeric line unread. The extra nextLine consumes that remainder before the full name is read."
+  },
+  {
+    "id": 14,
+    "title": "Remove a number by value",
+    "description": "Remove the number 2 from [2, 4, 6] while preserving 4 and 6. The current call removes the last element.",
+    "difficulty": "medium",
+    "category": "collections",
+    "kind": "Debug",
+    "starter": "import java.util.List;\nimport java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> ids = new ArrayList<>(List.of(2, 4, 6));\n        ids.remove(2);\n        System.out.println(ids);\n    }\n}",
+    "solution": "import java.util.List;\nimport java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> ids = new ArrayList<>(List.of(2, 4, 6));\n        ids.remove(Integer.valueOf(2));\n        System.out.println(ids);\n    }\n}",
+    "explanation": "The int overload treats 2 as an index. Passing an Integer reference selects remove(Object), which removes the first matching value."
+  },
+  {
+    "id": 15,
+    "title": "Repeat a stream query",
+    "description": "Print both the count and sum of positive values in [-1, 2, 3]. The second terminal operation currently fails.",
+    "difficulty": "medium",
+    "category": "streams",
+    "kind": "Debug",
+    "starter": "import java.util.List;\nimport java.util.IntSummaryStatistics;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> values = List.of(-1, 2, 3);\n        var positive = values.stream().filter(n -> n > 0);\n        System.out.println(positive.count());\n        System.out.println(positive.mapToInt(Integer::intValue).sum());\n    }\n}",
+    "solution": "import java.util.List;\nimport java.util.IntSummaryStatistics;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> values = List.of(-1, 2, 3);\n        IntSummaryStatistics stats = values.stream()\n            .filter(n -> n > 0)\n            .mapToInt(Integer::intValue)\n            .summaryStatistics();\n        System.out.println(stats.getCount());\n        System.out.println(stats.getSum());\n    }\n}",
+    "explanation": "A terminal operation consumes a stream. Collecting summary statistics computes both the count of two and sum of five in one traversal."
+  },
+  {
+    "id": 16,
+    "title": "Order extreme integers",
+    "description": "The comparator puts the maximum integer before the minimum. Sort the three values in ascending order without overflow.",
+    "difficulty": "hard",
+    "category": "sorting",
+    "kind": "Debug",
+    "starter": "import java.util.List;\nimport java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> numbers = new ArrayList<>(List.of(\n            Integer.MAX_VALUE, Integer.MIN_VALUE, 0));\n        numbers.sort((a, b) -> a - b);\n        System.out.println(numbers);\n    }\n}",
+    "solution": "import java.util.List;\nimport java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> numbers = new ArrayList<>(List.of(\n            Integer.MAX_VALUE, Integer.MIN_VALUE, 0));\n        numbers.sort(Integer::compare);\n        System.out.println(numbers);\n    }\n}",
+    "explanation": "Subtracting two extreme int values can overflow and reverse the comparison sign. Integer.compare returns the correct ordering for the entire int range."
+  },
+  {
+    "id": 17,
+    "title": "Next weekday delivery",
+    "description": "Given Friday 2025-01-03, calculate the next Monday-through-Friday date. Ignore public holidays.",
+    "difficulty": "medium",
+    "category": "dates",
+    "solution": "import java.time.LocalDate;\n\npublic class Main {\n    public static void main(String[] args) {\n        LocalDate day = LocalDate.parse(\"2025-01-03\").plusDays(1);\n        while (day.getDayOfWeek().getValue() > 5) {\n            day = day.plusDays(1);\n        }\n        System.out.println(day);\n    }\n}",
+    "explanation": "DayOfWeek assigns six and seven to Saturday and Sunday. Starting one day ahead and skipping both yields 2025-01-06."
+  },
+  {
+    "id": 18,
+    "title": "Compute a decimal invoice",
+    "description": "Calculate the cost of three items at 0.10 and one at 0.20. Print an exact decimal total with two places.",
+    "difficulty": "medium",
+    "category": "numbers",
+    "solution": "import java.math.BigDecimal;\n\npublic class Main {\n    public static void main(String[] args) {\n        BigDecimal price = new BigDecimal(\"0.10\");\n        BigDecimal total = price.multiply(BigDecimal.valueOf(3))\n            .add(new BigDecimal(\"0.20\"));\n        System.out.println(total.setScale(2).toPlainString());\n    }\n}",
+    "explanation": "Constructing BigDecimal from decimal strings preserves exact input values. The result prints as 0.50 with no rounding required."
+  },
+  {
+    "id": 19,
+    "title": "Collect tagged ticket numbers",
+    "description": "Extract the digits following each T- tag in T-17, P-4, T-203. Print each captured number on a separate line.",
+    "difficulty": "medium",
+    "category": "regular expressions",
+    "solution": "import java.util.regex.Matcher;\nimport java.util.regex.Pattern;\n\npublic class Main {\n    public static void main(String[] args) {\n        Matcher tickets = Pattern.compile(\"\\\\bT-([0-9]+)\\\\b\")\n            .matcher(\"T-17, P-4, T-203\");\n        while (tickets.find()) {\n            System.out.println(tickets.group(1));\n        }\n    }\n}",
+    "explanation": "The prefix restricts the matches to tickets. Parentheses capture the digits so group(1) gives 17 and 203 without the prefix."
+  },
+  {
+    "id": 20,
+    "title": "Summarize a text file",
+    "description": "Write red, a blank line and blue to a temporary file. Count only the nonblank lines, close the stream and clean up the file.",
+    "difficulty": "hard",
+    "category": "files",
+    "solution": "import java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.io.IOException;\nimport java.util.stream.Stream;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Path file = Files.createTempFile(\"colors-\", \".txt\");\n        try {\n            Files.writeString(file, \"red\\n  \\nblue\\n\");\n            try (Stream<String> lines = Files.lines(file)) {\n                System.out.println(lines.filter(s -> !s.isBlank()).count());\n            }\n        } finally {\n            Files.deleteIfExists(file);\n        }\n    }\n}",
+    "explanation": "The inner try-with-resources closes the lazy line stream before the outer finally removes the file. Two lines contain visible text."
+  },
+  {
+    "id": 21,
+    "title": "Create a generic transfer method",
+    "description": "Transfer integers from a List<Integer> to a List<Number> using a type-safe generic method. Begin the destination with 0.5 and append 3 and 8.",
+    "difficulty": "hard",
+    "category": "generics",
+    "solution": "import java.util.List;\nimport java.util.ArrayList;\n\npublic class Main {\n    static <T> void transfer(List<? extends T> source,\n                             List<? super T> target) {\n        for (T item : source) target.add(item);\n    }\n\n    public static void main(String[] args) {\n        List<Number> target = new ArrayList<>();\n        target.add(0.5);\n        transfer(List.of(3, 8), target);\n        System.out.println(target);\n    }\n}",
+    "explanation": "The source can supply values of T or a subtype. The destination accepts T or a supertype, letting one Number list hold 0.5, 3 and 8."
+  },
+  {
+    "id": 22,
+    "title": "Combine independent stock counts",
+    "description": "Compute warehouse counts of 12 and 18 in separate CompletableFuture tasks. Combine the counts, subtract five reservations and print the available units.",
+    "difficulty": "hard",
+    "category": "concurrency",
+    "solution": "import java.util.concurrent.CompletableFuture;\n\npublic class Main {\n    public static void main(String[] args) {\n        CompletableFuture<Integer> east = CompletableFuture.supplyAsync(() -> 12);\n        CompletableFuture<Integer> west = CompletableFuture.supplyAsync(() -> 18);\n        int available = east.thenCombine(west, Integer::sum)\n            .thenApply(total -> total - 5)\n            .join();\n        System.out.println(available);\n    }\n}",
+    "explanation": "thenCombine waits for both successful results. The next stage subtracts the reserved units and join obtains 25 from the completed chain."
+  },
+  {
+    "id": 23,
+    "title": "Check even or odd",
+    "description": "Classify -17 as even or odd. Use the same rule for positive numbers and zero.",
+    "difficulty": "easy",
+    "category": "conditions",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int n = -17;\n        System.out.println(n % 2 == 0 ? \"Even\" : \"Odd\");\n    }\n}",
+    "explanation": "A remainder of zero after division by two identifies even numbers. Checking equality with zero also works when a negative odd number gives a negative remainder."
+  },
+  {
+    "id": 24,
+    "title": "Check a leap year",
+    "description": "Determine whether 1900, 2000 and 2024 are Gregorian leap years. Print each year and its boolean result.",
+    "difficulty": "easy",
+    "category": "conditions",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        for (int year : new int[]{1900, 2000, 2024}) {\n            boolean leap = year % 400 == 0\n                || (year % 4 == 0 && year % 100 != 0);\n            System.out.println(year + \" \" + leap);\n        }\n    }\n}",
+    "explanation": "A year divisible by 400 qualifies. Other centuries fail, even if divisible by four. The three outcomes are false, true and true."
+  },
+  {
+    "id": 25,
+    "title": "Convert Celsius to Fahrenheit",
+    "description": "Convert 25 degrees Celsius to Fahrenheit using the two temperature scales.",
+    "difficulty": "easy",
+    "category": "arithmetic",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        double celsius = 25;\n        double fahrenheit = celsius * 9 / 5 + 32;\n        System.out.println(fahrenheit);\n    }\n}",
+    "explanation": "Multiply by nine fifths, then add 32 for the different zero point. The sample yields 77 degrees Fahrenheit."
+  },
+  {
+    "id": 26,
+    "title": "Calculate a factorial",
+    "description": "Use a loop to compute 6 factorial. Initialize the product so the same logic returns one for zero.",
+    "difficulty": "easy",
+    "category": "loops",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int n = 6;\n        long product = 1;\n        for (int i = 2; i <= n; i++) {\n            product *= i;\n        }\n        System.out.println(product);\n    }\n}",
+    "explanation": "Every factor from two through six multiplies the running product, giving 720. For zero or one the loop makes no changes."
+  },
+  {
+    "id": 27,
+    "title": "Check a prime number",
+    "description": "Decide whether 29 is prime by trying divisors only through its square root. Treat every integer below two as nonprime.",
+    "difficulty": "medium",
+    "category": "numbers",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int n = 29;\n        boolean prime = n >= 2;\n        for (int d = 2; d <= n / d; d++) {\n            if (n % d == 0) {\n                prime = false;\n                break;\n            }\n        }\n        System.out.println(prime);\n    }\n}",
+    "explanation": "Any composite number has a factor at most its square root. No integer from two through five divides 29, so it is prime."
+  },
+  {
+    "id": 28,
+    "title": "List primes with a sieve",
+    "description": "Print every prime from two through 30 by marking multiples of discovered primes.",
+    "difficulty": "hard",
+    "category": "algorithms",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int limit = 30;\n        boolean[] composite = new boolean[limit + 1];\n        for (int p = 2; p * p <= limit; p++) {\n            if (composite[p]) continue;\n            for (int i = p * p; i <= limit; i += p) {\n                composite[i] = true;\n            }\n        }\n        for (int i = 2; i <= limit; i++) {\n            if (!composite[i]) System.out.println(i);\n        }\n    }\n}",
+    "explanation": "Start marking at each prime squared because smaller multiples already have a smaller prime factor. The unmarked numbers are 2, 3, 5, 7, 11, 13, 17, 19, 23 and 29."
+  },
+  {
+    "id": 29,
+    "title": "Generate the Fibonacci series",
+    "description": "Print the first eight Fibonacci terms starting at zero and one, using constant extra space.",
+    "difficulty": "easy",
+    "category": "loops",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int a = 0, b = 1;\n        for (int i = 0; i < 8; i++) {\n            System.out.println(a);\n            int next = a + b;\n            a = b;\n            b = next;\n        }\n    }\n}",
+    "explanation": "Print the current term, then advance the pair to the next term and their sum. This gives 0, 1, 1, 2, 3, 5, 8 and 13."
+  },
+  {
+    "id": 30,
+    "title": "Find the GCD and LCM",
+    "description": "Use the Euclidean algorithm on 18 and 24. Print their greatest common divisor and least common multiple.",
+    "difficulty": "medium",
+    "category": "numbers",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int x = 18, y = 24;\n        int a = x, b = y;\n        while (b != 0) {\n            int remainder = a % b;\n            a = b;\n            b = remainder;\n        }\n        System.out.println(a);\n        System.out.println(x / a * y);\n    }\n}",
+    "explanation": "Replacing a pair with the second number and the remainder preserves the common divisors. The final nonzero divisor is six. Dividing the first number by six and then multiplying by 24 gives 72."
+  },
+  {
+    "id": 31,
+    "title": "Reverse an integer",
+    "description": "Reverse the digits of the positive integer 4020 using arithmetic only. Return the result as an integer.",
+    "difficulty": "easy",
+    "category": "numbers",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int n = 4020;\n        int reversed = 0;\n        while (n > 0) {\n            reversed = reversed * 10 + n % 10;\n            n /= 10;\n        }\n        System.out.println(reversed);\n    }\n}",
+    "explanation": "Taking the remainder modulo ten extracts the final digit. Shift the accumulated result one place before appending that digit. The leading zero disappears, leaving 204."
+  },
+  {
+    "id": 32,
+    "title": "Recognize an Armstrong number",
+    "description": "Determine whether 9474 equals the sum of its digits each raised to the number of digits.",
+    "difficulty": "medium",
+    "category": "numbers",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int n = 9474;\n        String digits = Integer.toString(n);\n        int sum = 0;\n        for (char c : digits.toCharArray()) {\n            sum += (int) Math.pow(c - '0', digits.length());\n        }\n        System.out.println(sum == n);\n    }\n}",
+    "explanation": "There are four digits. Their fourth powers are 6561, 256, 2401 and 256. They sum to 9474, so the comparison succeeds."
+  },
+  {
+    "id": 33,
+    "title": "Print a multiplication table",
+    "description": "Display the multiplication table of seven from 1 through 10. Show both factors and the product on every line.",
+    "difficulty": "easy",
+    "category": "loops",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int n = 7;\n        for (int i = 1; i <= 10; i++) {\n            System.out.printf(\"%d x %d = %d%n\", n, i, n * i);\n        }\n    }\n}",
+    "explanation": "The fixed factor stays at seven while the counter advances. The ten formatted lines begin with 7 x 1 = 7 and finish with 7 x 10 = 70."
+  },
+  {
+    "id": 34,
+    "title": "Sum the digits",
+    "description": "Add the decimal digits of 6805 using repeated division and remainder.",
+    "difficulty": "easy",
+    "category": "numbers",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int n = 6805, total = 0;\n        while (n > 0) {\n            total += n % 10;\n            n /= 10;\n        }\n        System.out.println(total);\n    }\n}",
+    "explanation": "Each iteration removes one digit from the right and adds it to a running total. Five, zero, eight and six add up to 19."
+  },
+  {
+    "id": 35,
+    "title": "Draw a right-aligned star triangle",
+    "description": "Draw four rows of stars. Begin with one star and end with four, keeping the right edge aligned.",
+    "difficulty": "easy",
+    "category": "patterns",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int height = 4;\n        for (int row = 1; row <= height; row++) {\n            System.out.println(\" \".repeat(height - row) + \"*\".repeat(row));\n        }\n    }\n}",
+    "explanation": "The number of leading spaces is the height minus the current row number. Spaces and stars together occupy four columns on every line."
+  },
+  {
+    "id": 36,
+    "title": "Build Floyd's triangle",
+    "description": "Print four rows of consecutive integers starting at one. Row one contains one number and row four contains four numbers.",
+    "difficulty": "medium",
+    "category": "patterns",
+    "solution": "import java.util.StringJoiner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int next = 1;\n        for (int row = 1; row <= 4; row++) {\n            StringJoiner line = new StringJoiner(\" \");\n            for (int col = 0; col < row; col++) {\n                line.add(Integer.toString(next++));\n            }\n            System.out.println(line);\n        }\n    }\n}",
+    "explanation": "The counter lives outside the row loop so it continues where each preceding row stopped. The last line contains 7, 8, 9 and 10."
+  },
+  {
+    "id": 37,
+    "title": "Construct Pascal's triangle",
+    "description": "Generate the first five rows of Pascal’s triangle, beginning with a single one. Build each row from its predecessor.",
+    "difficulty": "medium",
+    "category": "patterns",
+    "solution": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] row = {1};\n        for (int i = 0; i < 5; i++) {\n            System.out.println(Arrays.toString(row));\n            int[] next = new int[row.length + 1];\n            for (int j = 0; j < row.length; j++) {\n                next[j] += row[j];\n                next[j + 1] += row[j];\n            }\n            row = next;\n        }\n    }\n}",
+    "explanation": "The first and last values of each row are one. Every interior value is the sum of the two entries directly above it. The fifth row is 1, 4, 6, 4, 1."
+  },
+  {
+    "id": 38,
+    "title": "Merge two sorted sequences",
+    "description": "Merge [1, 4, 8] and [2, 4, 7] into a sorted sequence without sorting again. Preserve repeated values.",
+    "difficulty": "medium",
+    "category": "arrays",
+    "solution": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] a = {1, 4, 8}, b = {2, 4, 7};\n        int[] out = new int[a.length + b.length];\n        int i = 0, j = 0, k = 0;\n        while (i < a.length && j < b.length) {\n            out[k++] = a[i] <= b[j] ? a[i++] : b[j++];\n        }\n        while (i < a.length) out[k++] = a[i++];\n        while (j < b.length) out[k++] = b[j++];\n        System.out.println(Arrays.toString(out));\n    }\n}",
+    "explanation": "Take the smaller available head at each step, then copy the remaining tail. Each element is handled once, producing [1, 2, 4, 4, 7, 8]."
+  },
+  {
+    "id": 39,
+    "title": "Rotate a sequence left",
+    "description": "Shift [1, 2, 3, 4, 5] seven places to the left, wrapping values to the end. Leave the source unchanged.",
+    "difficulty": "medium",
+    "category": "arrays",
+    "solution": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] input = {1, 2, 3, 4, 5};\n        int[] output = new int[input.length];\n        int shift = 7 % input.length;\n        for (int i = 0; i < input.length; i++) {\n            output[i] = input[(i + shift) % input.length];\n        }\n        System.out.println(Arrays.toString(output));\n    }\n}",
+    "explanation": "A full rotation of five restores the sequence. Seven shifts therefore act like two, producing [3, 4, 5, 1, 2]."
+  },
+  {
+    "id": 40,
+    "title": "Implement bubble sort",
+    "description": "Sort [5, 1, 4, 2, 8] in ascending order using adjacent swaps. Stop early when an entire pass makes no swap.",
+    "difficulty": "medium",
+    "category": "sorting",
+    "solution": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] a = {5, 1, 4, 2, 8};\n        for (int end = a.length - 1; end > 0; end--) {\n            boolean changed = false;\n            for (int i = 0; i < end; i++) {\n                if (a[i] > a[i + 1]) {\n                    int tmp = a[i];\n                    a[i] = a[i + 1];\n                    a[i + 1] = tmp;\n                    changed = true;\n                }\n            }\n            if (!changed) break;\n        }\n        System.out.println(Arrays.toString(a));\n    }\n}",
+    "explanation": "A left-to-right pass moves the largest remaining element to the right boundary. Shrink that boundary on each pass. No swaps means the sequence is sorted as [1, 2, 4, 5, 8]."
+  },
+  {
+    "id": 41,
+    "title": "Binary search for a target",
+    "description": "Use binary search to find 11 in [2, 5, 8, 11, 14]. Print its zero-based index or -1 if absent.",
+    "difficulty": "medium",
+    "category": "searching",
+    "solution": "public class Main {\n    public static void main(String[] args) {\n        int[] a = {2, 5, 8, 11, 14};\n        int target = 11, index = -1;\n        int low = 0, high = a.length - 1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (a[mid] == target) {\n                index = mid;\n                break;\n            }\n            if (a[mid] < target) low = mid + 1;\n            else high = mid - 1;\n        }\n        System.out.println(index);\n    }\n}",
+    "explanation": "A sorted sequence lets each comparison remove half of the candidates. The search first checks eight and then finds eleven at index three."
+  },
+  {
+    "id": 42,
+    "title": "Add two matrices",
+    "description": "Add [[1, 2], [3, 4]] and [[5, 6], [7, 8]] element by element. Print each result row.",
+    "difficulty": "medium",
+    "category": "matrices",
+    "solution": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[][] a = {{1, 2}, {3, 4}};\n        int[][] b = {{5, 6}, {7, 8}};\n        for (int i = 0; i < a.length; i++) {\n            int[] row = new int[a[i].length];\n            for (int j = 0; j < row.length; j++) {\n                row[j] = a[i][j] + b[i][j];\n            }\n            System.out.println(Arrays.toString(row));\n        }\n    }\n}",
+    "explanation": "Add entries at matching row and column positions. Equal matrix shapes give the two result rows [6, 8] and [10, 12]."
+  },
+  {
+    "id": 43,
+    "title": "Transpose a rectangular matrix",
+    "description": "Transpose [[1, 2, 3], [4, 5, 6]] so each original column becomes one result row.",
+    "difficulty": "medium",
+    "category": "matrices",
+    "solution": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[][] a = {{1, 2, 3}, {4, 5, 6}};\n        for (int col = 0; col < a[0].length; col++) {\n            int[] row = new int[a.length];\n            for (int i = 0; i < a.length; i++) {\n                row[i] = a[i][col];\n            }\n            System.out.println(Arrays.toString(row));\n        }\n    }\n}",
+    "explanation": "Exchanging the row and column coordinates turns a two-by-three matrix into three rows of two. The resulting rows are [1, 4], [2, 5] and [3, 6]."
+  },
+  {
+    "id": 44,
+    "title": "Multiply rectangular matrices",
+    "description": "Multiply [[1, 2, 3], [4, 5, 6]] by [[1, 2], [0, 1], [2, 0]]. Print the resulting rows.",
+    "difficulty": "hard",
+    "category": "matrices",
+    "solution": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[][] a = {{1, 2, 3}, {4, 5, 6}};\n        int[][] b = {{1, 2}, {0, 1}, {2, 0}};\n        for (int[] left : a) {\n            int[] result = new int[b[0].length];\n            for (int j = 0; j < result.length; j++) {\n                for (int k = 0; k < left.length; k++) {\n                    result[j] += left[k] * b[k][j];\n                }\n            }\n            System.out.println(Arrays.toString(result));\n        }\n    }\n}",
+    "explanation": "Take the dot product of each left row and right column. The first cell is 1 times 1 plus 2 times 0 plus 3 times 2, giving 7. The two result rows are [7, 4] and [16, 13]."
+  },
+  {
+    "id": 45,
+    "title": "Check a phrase palindrome",
+    "description": "Determine whether Never odd or even reads the same in both directions after ignoring spaces and letter case.",
+    "difficulty": "easy",
+    "category": "strings",
+    "solution": "import java.util.Locale;\n\npublic class Main {\n    public static void main(String[] args) {\n        String phrase = \"Never odd or even\";\n        String text = phrase.replace(\" \", \"\").toLowerCase(Locale.ROOT);\n        String reversed = new StringBuilder(text).reverse().toString();\n        System.out.println(text.equals(reversed));\n    }\n}",
+    "explanation": "Removing the spaces and lowercasing yields neveroddoreven. Its reverse is identical, so the phrase passes the palindrome check."
+  },
+  {
+    "id": 46,
+    "title": "Compare anagrams",
+    "description": "Check whether listen and silent contain the same letters with the same multiplicities.",
+    "difficulty": "easy",
+    "category": "strings",
+    "solution": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        char[] left = \"listen\".toCharArray();\n        char[] right = \"silent\".toCharArray();\n        Arrays.sort(left);\n        Arrays.sort(right);\n        System.out.println(Arrays.equals(left, right));\n    }\n}",
+    "explanation": "Sorting makes equal collections of characters appear in the same order. Both words reduce to eilnst and compare equal."
+  },
+  {
+    "id": 47,
+    "title": "Find the first unique letter",
+    "description": "Print the first character appearing exactly once in swiss. Display None if every letter repeats.",
+    "difficulty": "medium",
+    "category": "strings",
+    "solution": "import java.util.Map;\nimport java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        String word = \"swiss\";\n        Map<Character, Integer> counts = new HashMap<>();\n        for (char c : word.toCharArray()) counts.merge(c, 1, Integer::sum);\n        for (char c : word.toCharArray()) {\n            if (counts.get(c) == 1) {\n                System.out.println(c);\n                return;\n            }\n        }\n        System.out.println(\"None\");\n    }\n}",
+    "explanation": "Count all occurrences before checking candidates in the original order. The letter s repeats and w is the first character with count one."
+  },
+  {
+    "id": 48,
+    "title": "Validate nested brackets with a stack",
+    "description": "Check the bracket-only string {[()]} for matching round, square and curly brackets. Reject a misplaced closer or an unfinished pair.",
+    "difficulty": "hard",
+    "category": "data structures",
+    "solution": "import java.util.ArrayDeque;\nimport java.util.Deque;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        String text = \"{[()]}\";\n        Map<Character, Character> pairs = Map.of('(', ')', '[', ']', '{', '}');\n        Deque<Character> stack = new ArrayDeque<>();\n        for (char c : text.toCharArray()) {\n            if (pairs.containsKey(c)) {\n                stack.push(pairs.get(c));\n            } else if (stack.isEmpty() || stack.pop() != c) {\n                System.out.println(false);\n                return;\n            }\n        }\n        System.out.println(stack.isEmpty());\n    }\n}",
+    "explanation": "Store the expected closing symbol for each opener. A closing symbol must match the most recent expectation. The sample matches at every step and finishes with an empty stack."
+  },
+  {
+    "id": 49,
+    "title": "Traverse a graph breadth first",
+    "description": "Start at A. Its neighbors are B and C in that order. Both lead to D, which leads back to A. Visit each vertex once and print the breadth-first order.",
+    "difficulty": "hard",
+    "category": "graphs",
+    "solution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, List<String>> graph = Map.of(\n            \"A\", List.of(\"B\", \"C\"), \"B\", List.of(\"D\"),\n            \"C\", List.of(\"D\"), \"D\", List.of(\"A\"));\n        Queue<String> queue = new ArrayDeque<>();\n        Set<String> seen = new HashSet<>();\n        queue.add(\"A\");\n        seen.add(\"A\");\n        while (!queue.isEmpty()) {\n            String current = queue.remove();\n            System.out.println(current);\n            for (String next : graph.get(current)) {\n                if (seen.add(next)) queue.add(next);\n            }\n        }\n    }\n}",
+    "explanation": "The queue processes vertices in discovery order. Marking vertices as soon as they enter the queue prevents duplicate visits at D and breaks the cycle back to A. The order is A, B, C, D."
+  },
+  {
+    "id": 50,
+    "title": "Reverse a linked list",
+    "description": "Build a singly linked list containing 1, 2 and 3. Reverse its links in place using a loop and print the values from the new head.",
+    "difficulty": "hard",
+    "category": "data structures",
+    "solution": "public class Main {\n    static class Node {\n        int value;\n        Node next;\n        Node(int value, Node next) {\n            this.value = value;\n            this.next = next;\n        }\n    }\n\n    public static void main(String[] args) {\n        Node current = new Node(1, new Node(2, new Node(3, null)));\n        Node previous = null;\n        while (current != null) {\n            Node next = current.next;\n            current.next = previous;\n            previous = current;\n            current = next;\n        }\n        for (Node n = previous; n != null; n = n.next) {\n            System.out.println(n.value);\n        }\n    }\n}",
+    "explanation": "Keep a reference to the next node before turning each link backward. Once the original chain ends, the previous node is the new head. Walking the reversed links prints 3, 2 and 1 using constant extra space."
   }
 ]

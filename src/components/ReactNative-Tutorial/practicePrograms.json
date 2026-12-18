@@ -79,5 +79,217 @@
     "category": "lifecycle",
     "solution": "import React, {useEffect, useState} from 'react';\nimport {AppState, Text} from 'react-native';\n\nexport default function FocusTimer() {\n  const [ticks, setTicks] = useState(0);\n  const [status, setStatus] = useState(AppState.currentState);\n\n  useEffect(() => {\n    const sub = AppState.addEventListener('change', setStatus);\n    return () => sub.remove();\n  }, []);\n\n  useEffect(() => {\n    if (status !== 'active') return;\n    const id = setInterval(() => setTicks(n => n + 1), 1000);\n    return () => clearInterval(id);\n  }, [status]);\n\n  return <Text>Active ticks: {ticks}</Text>;\n}",
     "explanation": "One effect tracks app state. Another owns the interval while the status is active. Cleanup removes the old interval before a status change takes effect. This counts timer callbacks, so delays and partial seconds can affect the total."
+  },
+  {
+    "id": 10,
+    "title": "Repair a Raw String",
+    "description": "A string inside View triggers a native rendering error. Keep the parent and render the text in a supported child.",
+    "difficulty": "easy",
+    "category": "components",
+    "solution": "import React from 'react';\nimport {Text, View} from 'react-native';\n\nexport default function App() {\n  return <View><Text>Welcome aboard</Text></View>;\n}",
+    "explanation": "View handles layout. Visible text content belongs in Text.",
+    "kind": "Debug",
+    "starter": "import React from 'react';\nimport {Text, View} from 'react-native';\n\nexport default function App() {\n  return <View>Welcome aboard</View>;\n}"
+  },
+  {
+    "id": 11,
+    "title": "Fix a Native Press Event",
+    "description": "A button copied from a web component never updates the screen. Wire it to the native event.",
+    "difficulty": "easy",
+    "category": "events",
+    "solution": "import React, {useState} from 'react';\nimport {Pressable, Text} from 'react-native';\n\nexport default function App() {\n  const [ready, setReady] = useState(false);\n  return (\n    <Pressable accessibilityRole=\"button\" style={{padding: 16}}\n      onPress={() => setReady(true)}>\n      <Text>{ready ? 'Ready' : 'Get ready'}</Text>\n    </Pressable>\n  );\n}",
+    "explanation": "Pressable delivers native activation through onPress. Passing a function lets the user trigger the state change.",
+    "kind": "Debug",
+    "starter": "import React, {useState} from 'react';\nimport {Pressable, Text} from 'react-native';\n\nexport default function App() {\n  const [ready, setReady] = useState(false);\n  return (\n    <Pressable accessibilityRole=\"button\" style={{padding: 16}}\n      onClick={() => setReady(true)}>\n      <Text>{ready ? 'Ready' : 'Get ready'}</Text>\n    </Pressable>\n  );\n}"
+  },
+  {
+    "id": 12,
+    "title": "Recover Typed Text",
+    "description": "The controlled note field loses its value because its handler expects an event object. Store the typed string correctly.",
+    "difficulty": "easy",
+    "category": "forms",
+    "solution": "import React, {useState} from 'react';\nimport {TextInput} from 'react-native';\n\nexport default function App() {\n  const [note, setNote] = useState('');\n  return <TextInput accessibilityLabel=\"Note\" value={note}\n    onChangeText={value => setNote(value)} />;\n}",
+    "explanation": "onChangeText receives the text directly. onChange is a separate API that receives an event.",
+    "kind": "Debug",
+    "starter": "import React, {useState} from 'react';\nimport {TextInput} from 'react-native';\n\nexport default function App() {\n  const [note, setNote] = useState('');\n  return <TextInput accessibilityLabel=\"Note\" value={note}\n    onChangeText={value => setNote(value.nativeEvent.text)} />;\n}"
+  },
+  {
+    "id": 13,
+    "title": "Initials Avatar",
+    "description": "Turn the name Tara Singh into uppercase initials inside a circular 56-unit avatar.",
+    "difficulty": "easy",
+    "category": "strings",
+    "solution": "import React from 'react';\nimport {Text, View} from 'react-native';\n\nexport default function App() {\n  const initials = 'Tara Singh'.trim().split(/\\s+/)\n    .map(word => word[0]).join('').toUpperCase();\n  return (\n    <View style={{width: 56, height: 56, borderRadius: 28,\n      backgroundColor: '#193562', alignItems: 'center',\n      justifyContent: 'center'}}>\n      <Text style={{color: 'white'}}>{initials}</Text>\n    </View>\n  );\n}",
+    "explanation": "Two centered initials fit inside a square view whose corner radius is half its side length."
+  },
+  {
+    "id": 14,
+    "title": "Character Budget",
+    "description": "Limit a message to 80 UTF-16 code units and display the remaining allowance as it changes.",
+    "difficulty": "easy",
+    "category": "input",
+    "solution": "import React, {useState} from 'react';\nimport {Text, TextInput, View} from 'react-native';\n\nexport default function App() {\n  const [message, setMessage] = useState('');\n  return (\n    <View>\n      <TextInput multiline maxLength={80} value={message}\n        accessibilityLabel=\"Message\" onChangeText={setMessage} />\n      <Text>{80 - message.length} remaining</Text>\n    </View>\n  );\n}",
+    "explanation": "The native maxLength property limits input. The counter is computed from the same string and does not require separate state."
+  },
+  {
+    "id": 15,
+    "title": "Bronze to Gold",
+    "description": "Label a score below 50 Bronze, from 50 to 79 Silver and from 80 onward Gold. Display the result for 74.",
+    "difficulty": "easy",
+    "category": "conditional rendering",
+    "solution": "import React from 'react';\nimport {Text} from 'react-native';\n\nexport default function App() {\n  const score = 74;\n  const award = score >= 80 ? 'Gold' : score >= 50 ? 'Silver' : 'Bronze';\n  return <Text>{score} points · {award}</Text>;\n}",
+    "explanation": "Checking the highest threshold first ensures that 80 is Gold even though it is also above 50."
+  },
+  {
+    "id": 16,
+    "title": "Quick Score Reset",
+    "description": "Reset a displayed score of 35 only after the user confirms in a native alert.",
+    "difficulty": "easy",
+    "category": "alerts",
+    "solution": "import React, {useState} from 'react';\nimport {Alert, Button, Text, View} from 'react-native';\n\nexport default function App() {\n  const [score, setScore] = useState(35);\n  function confirm() {\n    Alert.alert('Reset score?', 'Start again at zero.', [\n      {text: 'Cancel', style: 'cancel'},\n      {text: 'Reset', onPress: () => setScore(0)},\n    ]);\n  }\n  return (\n    <View>\n      <Text>{score} points</Text>\n      <Button title=\"Start over\" onPress={confirm} />\n    </View>\n  );\n}",
+    "explanation": "The reset occurs in the confirming action’s callback. Dismissing the dialog leaves the state unchanged."
+  },
+  {
+    "id": 17,
+    "title": "Equal-Width Action Bar",
+    "description": "Arrange two equal-width buttons across a row with an eight-unit gap. Each should indicate which action was chosen.",
+    "difficulty": "easy",
+    "category": "layout",
+    "solution": "import React from 'react';\nimport {View, Button, Alert} from 'react-native';\n\nexport default function App() {\n  return (\n    <View style={{flexDirection: 'row', gap: 8}}>\n      <View style={{flex: 1}}>\n        <Button title=\"Read\" onPress={() => Alert.alert('Read')} />\n      </View>\n      <View style={{flex: 1}}>\n        <Button title=\"Listen\" onPress={() => Alert.alert('Listen')} />\n      </View>\n    </View>\n  );\n}",
+    "explanation": "The wrapper views receive identical flex values, so they divide the width left after the gap. Native Button uses its surrounding layout."
+  },
+  {
+    "id": 18,
+    "title": "Reveal Missing Rows",
+    "description": "A FlatList renders blank titles. Use the correct field from the renderItem argument to display both locations.",
+    "difficulty": "medium",
+    "category": "lists",
+    "solution": "import React from 'react';\nimport {FlatList, Text} from 'react-native';\n\nexport default function App() {\n  const stops = [{id: 'a', name: 'Market'}, {id: 'b', name: 'Park'}];\n  return <FlatList data={stops} keyExtractor={s => s.id}\n    renderItem={({item}) => <Text>{item.name}</Text>} />;\n}",
+    "explanation": "renderItem receives a wrapper containing item, index and separators. Destructure the record before reading name.",
+    "kind": "Debug",
+    "starter": "import React from 'react';\nimport {FlatList, Text} from 'react-native';\n\nexport default function App() {\n  const stops = [{id: 'a', name: 'Market'}, {id: 'b', name: 'Park'}];\n  return <FlatList data={stops} keyExtractor={s => s.id}\n    renderItem={(item) => <Text>{item.name}</Text>} />;\n}"
+  },
+  {
+    "id": 19,
+    "title": "Release a Keyboard Listener",
+    "description": "Fix a screen that leaves a keyboard listener registered after navigation. Keep the last-show timestamp behavior.",
+    "difficulty": "medium",
+    "category": "effects",
+    "solution": "import React, {useEffect, useState} from 'react';\nimport {Keyboard, Text, TextInput, View} from 'react-native';\n\nexport default function App() {\n  const [last, setLast] = useState('Never');\n  useEffect(() => {\n    const sub = Keyboard.addListener('keyboardDidShow', () => {\n      setLast(new Date().toLocaleTimeString());\n    });\n    return () => sub.remove();\n  }, []);\n  return (\n    <View>\n      <TextInput placeholder=\"Type here\" accessibilityLabel=\"Draft\" />\n      <Text>Last keyboard opening: {last}</Text>\n    </View>\n  );\n}",
+    "explanation": "The listener belongs to one mounted instance. Returning a cleanup function removes it when that instance unmounts.",
+    "kind": "Debug",
+    "starter": "import React, {useEffect, useState} from 'react';\nimport {Keyboard, Text, TextInput, View} from 'react-native';\n\nexport default function App() {\n  const [last, setLast] = useState('Never');\n  useEffect(() => {\n    const sub = Keyboard.addListener('keyboardDidShow', () => {\n      setLast(new Date().toLocaleTimeString());\n    });\n    \n  }, []);\n  return (\n    <View>\n      <TextInput placeholder=\"Type here\" accessibilityLabel=\"Draft\" />\n      <Text>Last keyboard opening: {last}</Text>\n    </View>\n  );\n}"
+  },
+  {
+    "id": 20,
+    "title": "Correct Disabled Styling",
+    "description": "A disabled control remains dark blue. Repair its style precedence so disabled controls appear gray.",
+    "difficulty": "medium",
+    "category": "styling",
+    "solution": "import React, {useState} from 'react';\nimport {Switch, View, Pressable, Text, Alert} from 'react-native';\n\nexport default function App() {\n  const [active, setActive] = useState(false);\n  const base = {padding: 16, backgroundColor: '#1540a2'};\n  const muted = {backgroundColor: '#595959'};\n  return (\n    <View>\n      <Switch accessibilityLabel=\"Enable publish\"\n        value={active} onValueChange={setActive} />\n      <Pressable accessibilityRole=\"button\" disabled={!active}\n        style={[base, !active && muted]}\n        onPress={() => Alert.alert('Published')}>\n        <Text style={{color: '#fff'}}>Publish</Text>\n      </Pressable>\n    </View>\n  );\n}",
+    "explanation": "Later styles override earlier values. Put the conditional style after the base so it can replace only the background.",
+    "kind": "Debug",
+    "starter": "import React, {useState} from 'react';\nimport {Switch, View, Pressable, Text, Alert} from 'react-native';\n\nexport default function App() {\n  const [active, setActive] = useState(false);\n  const base = {padding: 16, backgroundColor: '#1540a2'};\n  const muted = {backgroundColor: '#595959'};\n  return (\n    <View>\n      <Switch accessibilityLabel=\"Enable publish\"\n        value={active} onValueChange={setActive} />\n      <Pressable accessibilityRole=\"button\" disabled={!active}\n        style={[!active && muted, base]}\n        onPress={() => Alert.alert('Published')}>\n        <Text style={{color: '#fff'}}>Publish</Text>\n      </Pressable>\n    </View>\n  );\n}"
+  },
+  {
+    "id": 21,
+    "title": "Pack a Lunch",
+    "description": "Toggle three lunch items independently in a FlatList. Announce each choice as a checkbox and show the total selected.",
+    "difficulty": "medium",
+    "category": "lists",
+    "solution": "import React, {useState} from 'react';\nimport {FlatList, Pressable, Text} from 'react-native';\n\nconst foods = ['Apple', 'Bread', 'Cheese'];\n\nexport default function App() {\n  const [packed, setPacked] = useState([]);\n  function toggle(item) {\n    setPacked(old => old.includes(item)\n      ? old.filter(x => x !== item) : [...old, item]);\n  }\n  return <FlatList data={foods} extraData={packed}\n    keyExtractor={name => name}\n    ListHeaderComponent={<Text>Packed: {packed.length}</Text>}\n    renderItem={({item}) => (\n      <Pressable accessibilityRole=\"checkbox\" style={{padding: 12}}\n        accessibilityState={{checked: packed.includes(item)}}\n        onPress={() => toggle(item)}>\n        <Text>{packed.includes(item) ? '✓ ' : ''}{item}</Text>\n      </Pressable>\n    )} />;\n}",
+    "explanation": "The list receives new selection data through extraData. The checkmark, count and accessibility state all derive from the same array."
+  },
+  {
+    "id": 22,
+    "title": "Digits-Only Access Code",
+    "description": "Accept exactly four digits, preserve leading zeros and disable Continue until the input is complete.",
+    "difficulty": "medium",
+    "category": "forms",
+    "solution": "import React, {useState} from 'react';\nimport {TextInput, Button, View, Alert} from 'react-native';\n\nexport default function App() {\n  const [pin, setPin] = useState('');\n  return (\n    <View>\n      <TextInput accessibilityLabel=\"Code\" keyboardType=\"number-pad\"\n        value={pin}\n        onChangeText={t => setPin(t.replace(/\\D/g, '').slice(0, 4))} />\n      <Button title=\"Continue\" disabled={pin.length !== 4}\n        onPress={() => Alert.alert('Code format accepted')} />\n    </View>\n  );\n}",
+    "explanation": "The string stays intact for values such as 0021. Sanitizing pasted text supplements the numeric keyboard. This checks format only."
+  },
+  {
+    "id": 23,
+    "title": "Share a Shopping List",
+    "description": "Format a numbered shopping list before opening the native share sheet. Show a local message if the call fails.",
+    "difficulty": "medium",
+    "category": "sharing",
+    "solution": "import React, {useState} from 'react';\nimport {Share, Button, Text, View} from 'react-native';\n\nexport default function App() {\n  const [error, setError] = useState('');\n  async function send() {\n    const items = ['Milk', 'Tea', 'Sugar'];\n    const message = items.map((x, i) => (i + 1) + '. ' + x).join('\\n');\n    setError('');\n    try { await Share.share({message}); }\n    catch { setError('Sharing is unavailable'); }\n  }\n  return (\n    <View>\n      <Button title=\"Share shopping list\" onPress={send} />\n      <Text>{error}</Text>\n    </View>\n  );\n}",
+    "explanation": "map numbers each entry and join separates the lines. The handler awaits the native operation and responds to failure."
+  },
+  {
+    "id": 24,
+    "title": "Receipt Total",
+    "description": "Add a 10 percent service fee to a 12.50 bill when a switch is on. Keep money in cents and display two decimal places.",
+    "difficulty": "medium",
+    "category": "formatting",
+    "solution": "import React, {useState} from 'react';\nimport {View, Text, Switch} from 'react-native';\n\nexport default function App() {\n  const [fee, setFee] = useState(false);\n  const cents = 1250;\n  const total = cents + (fee ? Math.round(cents / 10) : 0);\n  return (\n    <View>\n      <Text>Include service fee</Text>\n      <Switch accessibilityLabel=\"Include service fee\"\n        value={fee} onValueChange={setFee} />\n      <Text>Total {(total / 100).toFixed(2)}</Text>\n    </View>\n  );\n}",
+    "explanation": "The fee is rounded to cents before addition. The displayed amount changes between 12.50 and 13.75 without storing a redundant total."
+  },
+  {
+    "id": 25,
+    "title": "Skip to Final Chapter",
+    "description": "Render 30 fixed-height chapters. Add a button that scrolls directly to the final chapter even before that row is measured.",
+    "difficulty": "medium",
+    "category": "refs",
+    "solution": "import React, {useRef} from 'react';\nimport {Button, FlatList, Text, View} from 'react-native';\n\nexport default function App() {\n  const list = useRef(null);\n  const chapters = Array.from({length: 30}, (_, i) => String(i + 1));\n  return (\n    <View style={{flex: 1}}>\n      <Button title=\"Last chapter\" onPress={() =>\n        list.current?.scrollToIndex({index: chapters.length - 1})\n      } />\n      <FlatList ref={list} data={chapters} keyExtractor={id => id}\n        getItemLayout={(_, i) => ({length: 64, offset: i * 64, index: i})}\n        renderItem={({item}) => (\n          <Text style={{height: 64}}>Chapter {item}</Text>\n        )} />\n    </View>\n  );\n}",
+    "explanation": "getItemLayout provides exact geometry for the fixed rows. scrollToIndex can then seek to an unmeasured row without estimating its offset."
+  },
+  {
+    "id": 26,
+    "title": "Stop a Delayed Warning",
+    "description": "A pending warning still appears when the user cancels before three seconds. Repair the cleanup and handle leaving the screen.",
+    "difficulty": "hard",
+    "category": "effects",
+    "solution": "import React, {useEffect, useState} from 'react';\nimport {Alert, Button} from 'react-native';\n\nexport default function App() {\n  const [armed, setArmed] = useState(false);\n  useEffect(() => {\n    if (!armed) return;\n    const id = setTimeout(() => {\n      setArmed(false);\n      Alert.alert('Time expired');\n    }, 3000);\n    return () => clearTimeout(id);\n  }, [armed]);\n  return <Button title={armed ? 'Cancel' : 'Start reminder'}\n    onPress={() => setArmed(x => !x)} />;\n}",
+    "explanation": "Removing the timeout when armed changes or the component unmounts prevents a stale callback. Checking the original captured state alone would miss later cancellations.",
+    "kind": "Debug",
+    "starter": "import React, {useEffect, useState} from 'react';\nimport {Alert, Button} from 'react-native';\n\nexport default function App() {\n  const [armed, setArmed] = useState(false);\n  useEffect(() => {\n    if (!armed) return;\n    const id = setTimeout(() => {\n      setArmed(false);\n      Alert.alert('Time expired');\n    }, 3000);\n    \n  }, [armed]);\n  return <Button title={armed ? 'Cancel' : 'Start reminder'}\n    onPress={() => setArmed(x => !x)} />;\n}"
+  },
+  {
+    "id": 27,
+    "title": "Read a Saved Draft Safely",
+    "description": "Open a saved draft in an editable field, ignore late reads after unmount and avoid overwriting data if the initial read fails.",
+    "difficulty": "hard",
+    "category": "storage",
+    "solution": "import React, {useEffect, useState} from 'react';\nimport {View, Button, TextInput, Text} from 'react-native';\nimport AsyncStorage from '@react-native-async-storage/async-storage';\n\nexport default function App() {\n  const [draft, setDraft] = useState('');\n  const [status, setStatus] = useState('Loading');\n  useEffect(() => {\n    let live = true;\n    AsyncStorage.getItem('essay-draft').then(value => {\n      if (live) {\n        setDraft(value ?? '');\n        setStatus('Ready');\n      }\n    }).catch(() => { if (live) setStatus('Read failed'); });\n    return () => { live = false; };\n  }, []);\n  async function save() {\n    setStatus('Saving');\n    try {\n      await AsyncStorage.setItem('essay-draft', draft);\n      setStatus('Saved');\n    } catch { setStatus('Write failed'); }\n  }\n  const locked = ['Loading', 'Saving', 'Read failed'].includes(status);\n  return (\n    <View>\n      <Text>{status}</Text>\n      <TextInput multiline accessibilityLabel=\"Draft\"\n        editable={!locked} value={draft}\n        onChangeText={text => { setDraft(text); setStatus('Edited'); }} />\n      <Button disabled={locked} title=\"Save\" onPress={save} />\n    </View>\n  );\n}",
+    "explanation": "Reading and saving use separate states. The field stays locked until the original data is known and during writes. A write failure allows another attempt."
+  },
+  {
+    "id": 28,
+    "title": "Browse a Product Catalog",
+    "description": "Build a native stack with two products. Navigate by product identifier, display the selected title and handle an unknown identifier.",
+    "difficulty": "hard",
+    "category": "navigation",
+    "solution": "import React from 'react';\nimport {Button, Text, View} from 'react-native';\nimport {NavigationContainer} from '@react-navigation/native';\nimport {createNativeStackNavigator} from '@react-navigation/native-stack';\n\nconst Stack = createNativeStackNavigator();\nconst items = [{id: 1, title: 'Book'}, {id: 2, title: 'Pen'}];\n\nfunction Shop({navigation}) {\n  return (\n    <View>\n      {items.map(p => (\n        <Button key={p.id} title={p.title}\n          onPress={() => navigation.navigate('Product', {id: p.id})} />\n      ))}\n    </View>\n  );\n}\n\nfunction Product({route}) {\n  const product = items.find(p => p.id === route.params?.id);\n  return <Text>{product?.title ?? 'Unavailable'}</Text>;\n}\n\nexport default function App() {\n  return (\n    <NavigationContainer>\n      <Stack.Navigator>\n        <Stack.Screen name=\"Shop\" component={Shop} />\n        <Stack.Screen name=\"Product\" component={Product} />\n      </Stack.Navigator>\n    </NavigationContainer>\n  );\n}",
+    "explanation": "A small serializable ID travels with the route. The detail screen looks up the live product, providing a fallback when the ID no longer exists."
+  },
+  {
+    "id": 29,
+    "title": "Paginated Native List",
+    "description": "Show 15 of 53 rows initially. Reveal another 15 near the end, reject overlapping page loads and clear scheduled work on unmount.",
+    "difficulty": "hard",
+    "category": "pagination",
+    "solution": "import React, {useEffect, useRef, useState} from 'react';\nimport {FlatList, Text, ActivityIndicator} from 'react-native';\n\nconst all = Array.from({length: 53}, (_, i) => String(i + 1));\n\nexport default function App() {\n  const [count, setCount] = useState(15);\n  const [busy, setBusy] = useState(false);\n  const timer = useRef(null);\n  useEffect(() => () => clearTimeout(timer.current), []);\n  function loadMore() {\n    if (count >= all.length || timer.current !== null) return;\n    setBusy(true);\n    timer.current = setTimeout(() => {\n      setCount(n => Math.min(n + 15, all.length));\n      timer.current = null;\n      setBusy(false);\n    }, 500);\n  }\n  return (\n    <FlatList data={all.slice(0, count)} keyExtractor={id => id}\n      renderItem={({item}) => <Text style={{padding: 20}}>Row {item}</Text>}\n      onEndReached={loadMore} onEndReachedThreshold={0.2}\n      ListFooterComponent={busy ? <ActivityIndicator /> : null} />\n  );\n}",
+    "explanation": "A ref acts as an immediate lock even when the list fires several callbacks before a render. The delayed function caps the last page at 53."
+  },
+  {
+    "id": 30,
+    "title": "Undo a Deleted Record",
+    "description": "Delete arbitrary names from a list. Support undoing several deletions in reverse order while preserving original positions.",
+    "difficulty": "hard",
+    "category": "reducers",
+    "solution": "import React, {useReducer} from 'react';\nimport {Button, View} from 'react-native';\n\nfunction reducer(state, action) {\n  const {names, history} = state;\n  if (action.type === 'remove') {\n    return {\n      names: names.filter(n => n !== action.name),\n      history: [...history, names],\n    };\n  }\n  if (action.type === 'undo' && history.length) {\n    return {names: history[history.length - 1], history: history.slice(0, -1)};\n  }\n  return state;\n}\n\nexport default function App() {\n  const [state, dispatch] = useReducer(reducer, {\n    names: ['Lee', 'Ann', 'Ray'], history: [],\n  });\n  return (\n    <View>\n      {state.names.map(name => (\n        <Button key={name} title={'Delete ' + name}\n          onPress={() => dispatch({type: 'remove', name})} />\n      ))}\n      <Button title=\"Undo\" disabled={!state.history.length}\n        onPress={() => dispatch({type: 'undo'})} />\n    </View>\n  );\n}",
+    "explanation": "Each removal pushes an immutable list snapshot onto the history stack. Undo restores the last snapshot and shortens the history."
+  },
+  {
+    "id": 31,
+    "title": "Expandable Groups",
+    "description": "Group topics under two accessible headers. Collapse each group independently while keeping its heading accessible to reopen it.",
+    "difficulty": "hard",
+    "category": "section lists",
+    "solution": "import React, {useState} from 'react';\nimport {SectionList, Text, Pressable} from 'react-native';\n\nconst groups = [\n  {title: 'Design', data: ['Type', 'Color']},\n  {title: 'Logic', data: ['State', 'Events']},\n];\n\nexport default function App() {\n  const [closed, setClosed] = useState({});\n  const sections = groups.map(group => ({\n    ...group, data: closed[group.title] ? [] : group.data,\n  }));\n  function header({section}) {\n    const key = section.title;\n    const expanded = !closed[key];\n    return (\n      <Pressable accessibilityRole=\"button\"\n        accessibilityState={{expanded}}\n        style={{padding: 16, backgroundColor: '#fff'}}\n        onPress={() => setClosed(old => ({...old, [key]: !old[key]}))}>\n        <Text>{expanded ? '− ' : '+ '}{key}</Text>\n      </Pressable>\n    );\n  }\n  return <SectionList sections={sections} keyExtractor={item => item}\n    renderSectionHeader={header}\n    renderItem={({item}) => <Text>{item}</Text>} />;\n}",
+    "explanation": "A record keyed by section title tracks independent collapsed states. Emptying only each hidden section’s data preserves its heading and its original source rows."
   }
 ]

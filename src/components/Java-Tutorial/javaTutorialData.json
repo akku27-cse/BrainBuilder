@@ -2,146 +2,1079 @@
   "Java HOME": {
     "section": "Basics",
     "icon": "home",
-    "description": "Write a Java program, predict its output and run it. The course builds from variables to collections and streams.",
+    "description": "Build a Java program from source, then use methods, classes and collections to solve larger problems. Later lessons cover files, streams, concurrent work and the standard library.",
     "syntax": "javac Main.java\njava Main",
     "example": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Ready to learn\");\n    }\n}",
     "output": "Ready to learn",
     "explanation": "Save this program as Main.java. From the same directory, run the two commands above. The compiler produces Main.class and the Java launcher starts the program.",
-    "notes": "Use a Java Development Kit (JDK) version 11 or later for these lessons. Match the filename to the public class name."
+    "notes": "Use a Java Development Kit (JDK) version 11 or later for these lessons. Match the filename to the public class name.",
+    "question": "Why should the source file for a public class named Main be named Main.java?",
+    "challenge": "Create a public Main class that prints Ready to learn and run it from a terminal.",
+    "quiz": {
+      "statement": "The tool that compiles Main.java into bytecode is ___.",
+      "answer": "javac",
+      "distractors": [
+        "java",
+        "javadoc"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What appears when the Java launcher starts Main?"
   },
   "Java Intro": {
     "section": "Basics",
     "icon": "information",
     "description": "Java compiles source files to bytecode that a Java Virtual Machine (JVM) can run.",
+    "syntax": "public static void main(String[] args) {\n    System.out.println(\"Hello\");\n}",
     "example": "public class Main {\n    public static void main(String[] args) {\n        System.out.print(\"Hello, \");\n        System.out.println(\"Java!\");\n    }\n}",
     "output": "Hello, Java!",
     "explanation": "The launcher calls main. The static modifier lets it run without creating a Main object. print leaves the cursor on the same line, and println adds a line break.",
-    "notes": "The JVM for each operating system runs the same compatible bytecode."
+    "notes": "The JVM for each operating system runs the same compatible bytecode.",
+    "question": "How does static let the launcher call main?",
+    "challenge": "Print Hello, and Java! together on one line using two calls.",
+    "quiz": {
+      "statement": "The component that executes Java bytecode is the ___.",
+      "answer": "JVM",
+      "distractors": [
+        "source editor",
+        "package declaration"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Do the two printing calls produce one line or two?"
+  },
+  "Java Get Started": {
+    "section": "Basics",
+    "icon": "rocket-launch",
+    "description": "Install a JDK, check that the terminal finds both javac and java, then pass arguments to a small program.",
+    "syntax": "javac -version\njava -version\njavac Main.java\njava Main blue",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        String color = args.length > 0 ? args[0] : \"green\";\n        System.out.println(color);\n    }\n}",
+    "output": "blue",
+    "explanation": "The launcher passes the words after Main to the program in a string array. The conditional expression reads the first word only when the array contains an element.",
+    "notes": "Run java Main again without an argument. The fallback color is green.",
+    "question": "How does main obtain command-line arguments safely when none may be supplied?",
+    "challenge": "Print the first color supplied on the command line, defaulting to green. Run it with blue.",
+    "quiz": {
+      "statement": "For an unpackaged compiled class named Main, launch it with ___.",
+      "answer": "java Main",
+      "distractors": [
+        "java Main.class",
+        "javac Main.class"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What value appears when you launch the compiled class with java Main blue?"
   },
   "Java Syntax": {
     "section": "Basics",
     "icon": "code-braces",
     "description": "Curly braces group statements. A semicolon ends a declaration or a method call.",
+    "syntax": "public class Main {\n    public static void main(String[] args) {\n        // Statements go here.\n    }\n}",
     "example": "public class Main {\n    public static void main(String[] args) {\n        // Three boxes, four books per box\n        System.out.println(3 * 4);\n    }\n}",
     "output": "12",
     "explanation": "Java evaluates the multiplication before calling println. A double slash starts a comment that lasts to the end of the line.",
-    "notes": "Java distinguishes uppercase and lowercase letters. System and system are different names."
+    "notes": "Java distinguishes uppercase and lowercase letters. System and system are different names.",
+    "question": "Where does a comment starting with // end?",
+    "challenge": "Calculate the number of books in three boxes of four and document the calculation.",
+    "quiz": {
+      "statement": "A Java block starts with the symbol ___.",
+      "answer": "{",
+      "distractors": [
+        "[",
+        "("
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What number appears when the expression inside println runs?"
+  },
+  "Java Comments": {
+    "section": "Basics",
+    "icon": "comment-text",
+    "description": "Explain the intent behind a decision with a line comment or a block comment. Java also supports documentation comments for tools such as Javadoc.",
+    "syntax": "// One line\n/* A longer comment */\n/** API documentation */",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        /* A box holds six books.\n           Reserve one slot for a divider. */\n        int usable = 6 - 1;\n        System.out.println(usable); // Books per box\n    }\n}",
+    "output": "5",
+    "explanation": "The compiler skips the block between /* and */ and the text after //. It still executes the assignment and print call.",
+    "notes": "Block comments cannot nest. Place a documentation comment immediately above the declaration it describes.",
+    "question": "Where does a Java documentation comment belong?",
+    "challenge": "Find the usable capacity of a six-book box after reserving a divider slot. Explain the reservation in comments.",
+    "quiz": {
+      "statement": "A single-line Java comment starts with ___.",
+      "answer": "//",
+      "distractors": [
+        "--",
+        "#"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which calculation is still active after the comments are ignored?"
+  },
+  "Java Output": {
+    "section": "Basics",
+    "icon": "console",
+    "description": "Use printf to insert values into a formatted line. A format specifier identifies the type and optional precision for a value.",
+    "syntax": "System.out.printf(\"%s %d%n\", label, count);",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        System.out.printf(java.util.Locale.ROOT,\n            \"%s %.2f%n\", \"Total\", 7.5);\n    }\n}",
+    "output": "Total 7.50",
+    "explanation": "%s receives the label and %.2f displays the decimal value with two fractional digits. %n ends the line. Locale.ROOT makes the decimal separator predictable.",
+    "notes": "Use %d for an integer and %% to print a literal percent sign.",
+    "question": "How does %.2f control the displayed precision of a decimal?",
+    "challenge": "Print a total of 7.5 with a label and exactly two digits after the decimal point.",
+    "quiz": {
+      "statement": "The PrintStream method that adds a line terminator after its argument is ___.",
+      "answer": "println",
+      "distractors": [
+        "print",
+        "append"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How are the amount and trailing zero formatted?"
   },
   "Java Variables": {
     "section": "Basics",
     "icon": "variable",
     "description": "A variable names a value of a declared type. Use final when the variable should be assigned just once.",
+    "syntax": "int count = 0;\nfinal int limit = 5;",
     "example": "public class Main {\n    public static void main(String[] args) {\n        final int target = 10;\n        int read = 3;\n        read += 2;\n        System.out.println(target - read);\n    }\n}",
     "output": "5",
     "explanation": "The compound assignment adds two to read and stores the result. The subtraction calculates the number of books left.",
-    "notes": "Assign local variables before reading them. Choose names that explain the units of a value."
+    "notes": "Assign local variables before reading them. Choose names that explain the units of a value.",
+    "question": "What constraint does final place on variable assignment?",
+    "challenge": "Start with three books read, add two and print how many remain toward a target of ten.",
+    "quiz": {
+      "statement": "To prevent a local int from being reassigned, declare it ___.",
+      "answer": "final",
+      "distractors": [
+        "static",
+        "volatile"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How many books are still needed after the update?"
   },
   "Java Data Types": {
     "section": "Basics",
     "icon": "database",
     "description": "Primitive values include int, double, boolean and char. A variable such as String stores a reference to an object.",
+    "syntax": "int whole = 1;\ndouble fraction = 0.5;\nchar initial = 'R';\nboolean ready = true;\nString name = \"Ravi\";",
     "example": "public class Main {\n    public static void main(String[] args) {\n        int pages = 7;\n        int days = 2;\n        double pace = (double) pages / days;\n        System.out.println(pages / days);\n        System.out.println(pace);\n    }\n}",
     "output": "3\n3.5",
     "explanation": "Two int operands give integer division, which discards the fractional part. Casting one operand to double before dividing preserves it here.",
-    "notes": "Use equals to compare the contents of two strings. The == operator compares their references."
+    "notes": "Use equals to compare the contents of two strings. The == operator compares their references.",
+    "question": "Why does casting one operand before division change the result?",
+    "challenge": "Divide seven pages across two days and print both the integer and fractional pace.",
+    "quiz": {
+      "statement": "In Java the expression 9 / 2 evaluates to ___.",
+      "answer": "4",
+      "distractors": [
+        "4.5",
+        "5"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which quotient keeps the fractional part?"
+  },
+  "Java Type Casting": {
+    "section": "Basics",
+    "icon": "swap-horizontal",
+    "description": "A widening conversion can happen automatically. A narrowing conversion requires an explicit cast when it may discard information.",
+    "syntax": "double wide = 8;\nint narrow = (int) wide;",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        int seats = 9;\n        double average = seats / 2.0;\n        int pairs = (int) average;\n        System.out.println(average);\n        System.out.println(pairs);\n    }\n}",
+    "output": "4.5\n4",
+    "explanation": "The double operand makes division produce a floating-point result. Casting 4.5 to int drops the fractional part toward zero.",
+    "notes": "Casting after integer division cannot recover a discarded fraction.",
+    "question": "What information is lost when 4.5 is cast to int?",
+    "challenge": "Divide nine seats into pairs. Print the fractional result and then the number of whole pairs.",
+    "quiz": {
+      "statement": "Casting 6.9 to int produces ___.",
+      "answer": "6",
+      "distractors": [
+        "7",
+        "6.9"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What values appear before and after conversion to int?"
+  },
+  "Java Operators": {
+    "section": "Basics",
+    "icon": "calculator",
+    "description": "Arithmetic operators compute values, comparison operators produce booleans and assignment operators update variables.",
+    "syntax": "int groups = total / size;\nint spare = total % size;",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        int cards = 23;\n        int packs = cards / 5;\n        int left = cards % 5;\n        cards -= left;\n        System.out.println(packs + \" \" + left + \" \" + cards);\n    }\n}",
+    "output": "4 3 20",
+    "explanation": "Integer division finds four full packs. The remainder operator finds three spare cards. The compound assignment removes those cards from the count.",
+    "notes": "Multiplication, division and remainder bind more tightly than addition. Parentheses make a different grouping explicit.",
+    "question": "How do division and remainder work together when packing a fixed number of items?",
+    "challenge": "Pack 23 cards in groups of five. Print full packs, leftover cards and total packed cards.",
+    "quiz": {
+      "statement": "The value of 19 % 4 is ___.",
+      "answer": "3",
+      "distractors": [
+        "4",
+        "0"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What are the quotient, remainder and final arithmetic result?"
+  },
+  "Java Booleans": {
+    "section": "Basics",
+    "icon": "check-circle",
+    "description": "Combine boolean expressions with && for both conditions, || for either condition and ! for negation.",
+    "syntax": "boolean allowed = active && !blocked;",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        int students = 0;\n        int books = 24;\n        boolean enough = students > 0 && books / students >= 2;\n        System.out.println(enough);\n    }\n}",
+    "output": "false",
+    "explanation": "The first condition is false. Short-circuit evaluation skips the right operand of &&, avoiding division by zero.",
+    "notes": "The || operator also short-circuits, skipping its right operand when the left operand is true.",
+    "question": "Why is division by zero avoided when the first condition of && is false?",
+    "challenge": "Check whether 24 books can supply two per student when there are zero students. Guard the division.",
+    "quiz": {
+      "statement": "A primitive boolean variable accepts the literal ___.",
+      "answer": "true",
+      "distractors": [
+        "1",
+        "\"true\""
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Does the combined condition succeed?"
+  },
+  "Java Strings": {
+    "section": "Basics",
+    "icon": "format-letter-case",
+    "description": "String values are immutable. Methods such as strip and substring return a result that you can keep in a new variable.",
+    "syntax": "String clean = raw.strip();\nboolean match = clean.equals(expected);",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        String raw = \"  ABC-42  \";\n        String code = raw.strip();\n        System.out.println(code.substring(0, 3));\n        System.out.println(code.equals(\"ABC-42\"));\n        System.out.println(raw.length());\n    }\n}",
+    "output": "ABC\ntrue\n10",
+    "explanation": "strip removes the surrounding spaces from its result. substring includes index 0 and stops before 3. equals compares text, while the original string still has ten code units.",
+    "notes": "Use a StringBuilder to append many fragments in a loop, then call toString once.",
+    "question": "Does strip change the original string, and how does substring treat its stop index?",
+    "challenge": "Trim two spaces from each end of ABC-42. Print the first three letters, a content comparison with ABC-42 and the original length.",
+    "quiz": {
+      "statement": "The String method for a case-sensitive content comparison is ___.",
+      "answer": "equals",
+      "distractors": [
+        "contains",
+        "equalsIgnoreCase"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What text, equality result and length does the program report?"
+  },
+  "Java User Input": {
+    "section": "Basics",
+    "icon": "keyboard",
+    "description": "A Scanner can read numbers or complete lines from standard input. Run this example in a terminal and type 8 followed by Enter.",
+    "syntax": "Scanner in = new Scanner(System.in);\nString text = in.nextLine();",
+    "example": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        if (in.hasNextInt()) {\n            int pieces = in.nextInt();\n            System.out.println(pieces * 2);\n        } else {\n            System.out.println(\"Enter a whole number\");\n        }\n    }\n}",
+    "output": "16",
+    "explanation": "hasNextInt checks the next token before nextInt consumes it. An invalid token takes the fallback branch.",
+    "notes": "After nextInt, the rest of the current line may be empty. Use nextLine to consume that remainder before reading a new line.",
+    "question": "How can a Scanner check that the next token is a valid integer before consuming it?",
+    "challenge": "Read an integer, double it and display a fallback for invalid input. Use 8 as the sample.",
+    "quiz": {
+      "statement": "A Scanner method that reads the rest of the current line is ___.",
+      "answer": "nextLine",
+      "distractors": [
+        "nextInt",
+        "hasNextLine"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What appears when the user enters the integer 8?"
   },
   "Java Conditionals": {
     "section": "Control flow",
     "icon": "call-split",
     "description": "Use an if chain to select one result from several possible outcomes.",
+    "syntax": "if (condition) {\n    // First path\n} else if (otherCondition) {\n    // Second path\n} else {\n    // Fallback\n}",
     "example": "public class Main {\n    public static void main(String[] args) {\n        int score = 82;\n        if (score >= 90) {\n            System.out.println(\"Excellent\");\n        } else if (score >= 60) {\n            System.out.println(\"Pass\");\n        } else {\n            System.out.println(\"Try again\");\n        }\n    }\n}",
     "output": "Pass",
     "explanation": "The first comparison is false. The second succeeds, so Java runs that block and skips the final else.",
-    "notes": "Check the highest threshold first when several ranges overlap."
+    "notes": "Check the highest threshold first when several ranges overlap.",
+    "question": "Why should overlapping grade thresholds be checked from highest to lowest?",
+    "challenge": "Classify a score of 82 using thresholds of 90 for Excellent and 60 for Pass.",
+    "quiz": {
+      "statement": "When the first condition in an if / else if chain succeeds, the remaining branches are ___.",
+      "answer": "skipped",
+      "distractors": [
+        "all executed",
+        "evaluated twice"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which rating is chosen at the supplied score?"
+  },
+  "Java Switch": {
+    "section": "Control flow",
+    "icon": "swap-vertical",
+    "description": "A switch selects a starting point based on one value. Group several labels to share one result.",
+    "syntax": "switch (value) {\n    case 1: break;\n    default: break;\n}",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        String day = \"Sat\";\n        switch (day) {\n            case \"Sat\":\n            case \"Sun\":\n                System.out.println(\"Weekend\");\n                break;\n            default:\n                System.out.println(\"Weekday\");\n        }\n    }\n}",
+    "output": "Weekend",
+    "explanation": "Sat matches the first case and continues into the shared weekend code. The break exits the switch before the default branch.",
+    "notes": "In this colon form, control falls through to the next statement unless a break, return or other transfer stops it.",
+    "question": "Why do the Sat and Sun case labels reach the same statement?",
+    "challenge": "Use a switch to classify Sat and Sun as weekend days, and every other day as a weekday. Try Sat.",
+    "quiz": {
+      "statement": "In a traditional switch with colon labels, ___ exits the switch without exiting the enclosing method.",
+      "answer": "break",
+      "distractors": [
+        "default",
+        "return"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which label is selected for this day?"
+  },
+  "Java While Loop": {
+    "section": "Control flow",
+    "icon": "reload",
+    "description": "Use while for repetition controlled by a condition. Use do-while when the body must run at least once.",
+    "syntax": "while (condition) {\n    // Update state\n}\ndo {\n    // Update state\n} while (condition);",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        int balance = 7;\n        while (balance >= 3) {\n            balance -= 3;\n        }\n        System.out.println(balance);\n        do {\n            balance++;\n        } while (balance < 0);\n        System.out.println(balance);\n    }\n}",
+    "output": "1\n2",
+    "explanation": "The while loop subtracts three twice and stops with one remaining. The do-while loop increments once before checking its false condition.",
+    "notes": "Check that each iteration can move the program toward a stopping condition.",
+    "question": "Which loop form executes its body once even if the first condition check fails?",
+    "challenge": "Subtract three repeatedly from seven until fewer than three remain. Print the remainder, increment once in a do-while loop and print again.",
+    "quiz": {
+      "statement": "A do-while body is entered at least ___ before its condition is checked.",
+      "answer": "once",
+      "distractors": [
+        "twice",
+        "three times"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How many iterations run and what is printed?"
+  },
+  "Java For Loop": {
+    "section": "Control flow",
+    "icon": "repeat",
+    "description": "A counted for loop puts initialization, a continuation condition and an update together.",
+    "syntax": "for (int i = 0; i < limit; i++) {\n    // Use i\n}",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int i = 2; i <= 6; i += 2) {\n            sum += i;\n        }\n        System.out.println(sum);\n    }\n}",
+    "output": "12",
+    "explanation": "The counter starts at two and advances by two after each iteration. The inclusive bound admits six before eight fails the check.",
+    "notes": "A variable declared in the initializer goes out of scope after the loop.",
+    "question": "How often does a for loop update its counter, and when does the counter leave scope?",
+    "challenge": "Sum the even numbers from two through six using a counted loop.",
+    "quiz": {
+      "statement": "The loop for (int i = 2; i < 8; i += 2) runs ___ times.",
+      "answer": "3",
+      "distractors": [
+        "4",
+        "6"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What is the running total when the loop finishes?"
+  },
+  "Java Break and Continue": {
+    "section": "Control flow",
+    "icon": "exit-run",
+    "description": "Use continue to skip the rest of one iteration and break to leave the nearest enclosing loop.",
+    "syntax": "if (skip) continue;\nif (done) break;",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 6; i++) {\n            if (i == 2) continue;\n            if (i == 4) break;\n            System.out.println(i);\n        }\n    }\n}",
+    "output": "1\n3",
+    "explanation": "At two the loop jumps to the update. At four it exits, so neither five nor six reaches the print call.",
+    "notes": "In a while loop, update the condition before a continue that might otherwise repeat forever.",
+    "question": "How do break and continue differ in a counted loop?",
+    "challenge": "Loop from one through six. Skip two, stop at four and print each remaining value.",
+    "quiz": {
+      "statement": "To skip only the rest of the current loop iteration, use ___.",
+      "answer": "continue",
+      "distractors": [
+        "break",
+        "return"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which values are printed before the break?"
   },
   "Java Arrays and Loops": {
     "section": "Control flow",
     "icon": "code-array",
     "description": "An array holds a fixed number of elements. An enhanced for loop visits each element in order.",
+    "syntax": "int[] numbers = {1, 2, 3};\nfor (int value : numbers) {\n    System.out.println(value);\n}",
     "example": "public class Main {\n    public static void main(String[] args) {\n        int[] minutes = {15, 20, 10};\n        int total = 0;\n        for (int time : minutes) {\n            total += time;\n        }\n        System.out.println(total);\n    }\n}",
     "output": "45",
     "explanation": "The loop assigns each duration to time. total lives outside the loop so it keeps the accumulated sum.",
-    "notes": "Use minutes[0] for the first entry and minutes.length for the number of entries."
+    "notes": "Use minutes[0] for the first entry and minutes.length for the number of entries.",
+    "question": "Why must the running total be declared outside the enhanced for loop?",
+    "challenge": "Use an enhanced for loop to total sessions lasting 15, 20 and 10 minutes.",
+    "quiz": {
+      "statement": "For an int array a, the number of elements is ___.",
+      "answer": "a.length",
+      "distractors": [
+        "a.size()",
+        "a.length()"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What is the combined duration of the sessions?"
+  },
+  "Java Multidimensional Arrays": {
+    "section": "Control flow",
+    "icon": "grid",
+    "description": "A two-dimensional Java array contains references to row arrays. The row lengths may differ.",
+    "syntax": "int[][] grid = {{1, 2}, {3}};\nint cell = grid[0][1];",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        int[][] rows = {{2, 3}, {7}, {1, 2, 3}};\n        for (int[] row : rows) {\n            int sum = 0;\n            for (int value : row) sum += value;\n            System.out.println(sum);\n        }\n    }\n}",
+    "output": "5\n7\n6",
+    "explanation": "The outer loop retrieves each row. The inner loop adds only the values in that row, and the local sum starts at zero for every row.",
+    "notes": "Use rows.length for the number of rows and rows[i].length for the width of a particular row.",
+    "question": "How can a Java array represent rows of different widths?",
+    "challenge": "Print each row sum for the rows [2, 3], [7] and [1, 2, 3].",
+    "quiz": {
+      "statement": "In a two-dimensional Java array m, the first value of the second row is ___.",
+      "answer": "m[1][0]",
+      "distractors": [
+        "m[0][1]",
+        "m[2][1]"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which totals does the nested loop calculate?"
   },
   "Java Methods": {
     "section": "Methods and objects",
     "icon": "function",
     "description": "A method groups an operation behind a name. Parameters supply inputs and return passes a result back to the caller.",
+    "syntax": "static int doubleValue(int n) {\n    return n * 2;\n}",
     "example": "public class Main {\n    static int total(int count, int price) {\n        return count * price;\n    }\n\n    public static void main(String[] args) {\n        int cost = total(3, 12);\n        System.out.println(cost);\n    }\n}",
     "output": "36",
     "explanation": "The first argument becomes count and the second becomes price. Both are copied into the method as int values.",
-    "notes": "Declare a method void when it performs an action without returning a value."
+    "notes": "Declare a method void when it performs an action without returning a value.",
+    "question": "How do integer arguments reach a method and how is the result sent back?",
+    "challenge": "Write a method to return total cost, then call it with three items at 12 each.",
+    "quiz": {
+      "statement": "A method that produces no return value declares the return type ___.",
+      "answer": "void",
+      "distractors": [
+        "null",
+        "none"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What cost does the method return to the caller?"
+  },
+  "Java Method Overloading": {
+    "section": "Methods and objects",
+    "icon": "function",
+    "description": "Overloaded methods share a name and accept different parameter lists. The compiler chooses a compatible signature at the call site.",
+    "syntax": "static int area(int side)\nstatic int area(int width, int height)",
+    "example": "public class Main {\n    static int area(int side) { return side * side; }\n    static int area(int width, int height) { return width * height; }\n\n    public static void main(String[] args) {\n        System.out.println(area(4));\n        System.out.println(area(4, 6));\n    }\n}",
+    "output": "16\n24",
+    "explanation": "The one-argument call squares a side. The two-argument call multiplies width and height. Both methods can return the same type.",
+    "notes": "Changing only a return type does not create a valid overload.",
+    "question": "Why does changing only a return type fail to create an overload?",
+    "challenge": "Overload an area method for a square of side four and a rectangle of width four and height six.",
+    "quiz": {
+      "statement": "Two methods of the same class can be overloaded by changing only their ___.",
+      "answer": "parameter types",
+      "distractors": [
+        "return types",
+        "parameter names"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What does each overload compute?"
+  },
+  "Java Scope": {
+    "section": "Methods and objects",
+    "icon": "eye-circle",
+    "description": "Scope determines where you can use a name. A local variable can hide a field with the same name.",
+    "syntax": "int value = 4;\nSystem.out.println(Main.value);",
+    "example": "public class Main {\n    static int count = 10;\n\n    public static void main(String[] args) {\n        int count = 2;\n        if (count > 0) {\n            int next = count + 1;\n            System.out.println(next);\n        }\n        System.out.println(Main.count);\n    }\n}",
+    "output": "3\n10",
+    "explanation": "The local count hides the static field in main. The block can read the local variable, and Main.count selects the field explicitly.",
+    "notes": "Using next outside the if block would fail to compile.",
+    "question": "How can you access a static field hidden by a local variable?",
+    "challenge": "Use a local count of two inside a block to print the next value. Then print a same-named class field holding ten.",
+    "quiz": {
+      "statement": "A local variable declared inside an if block is ___ after that block ends.",
+      "answer": "out of scope",
+      "distractors": [
+        "a class field",
+        "implicitly static"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which local and outer values do the two calls read?"
+  },
+  "Java Recursion": {
+    "section": "Methods and objects",
+    "icon": "repeat-variant",
+    "description": "A recursive method calls itself on a smaller input. A base case ends the chain without another call.",
+    "syntax": "if (n == 0) return 0;\nreturn n + sum(n - 1);",
+    "example": "public class Main {\n    static int sum(int n) {\n        if (n <= 0) return 0;\n        return n + sum(n - 1);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(sum(4));\n    }\n}",
+    "output": "10",
+    "explanation": "Each call waits for the sum below it. At zero the method returns 0, then the waiting calls add 1, 2, 3 and 4 in turn.",
+    "notes": "Use a loop for very deep sequences to avoid exhausting the call stack.",
+    "question": "What stops the recursive calls when computing a sum from one through n?",
+    "challenge": "Use recursion to sum the whole numbers from one through four.",
+    "quiz": {
+      "statement": "A terminating recursive factorial for nonnegative n can use n == 0 as its ___.",
+      "answer": "base case",
+      "distractors": [
+        "constructor",
+        "overload"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What sum returns from the recursive calls?"
   },
   "Java Classes": {
     "section": "Methods and objects",
     "icon": "cube-outline",
     "description": "A class defines fields and methods for a kind of object. A constructor prepares the state of a new instance.",
+    "syntax": "class Item {\n    String name;\n    Item(String name) { this.name = name; }\n}",
     "example": "public class Main {\n    static class Book {\n        final String title;\n        Book(String title) {\n            this.title = title;\n        }\n    }\n\n    public static void main(String[] args) {\n        Book book = new Book(\"Dune\");\n        System.out.println(book.title);\n    }\n}",
     "output": "Dune",
     "explanation": "The constructor assigns its title argument to the title field of this object. Each Book can have a different title.",
-    "notes": "These examples nest small classes inside Main so you can run the entire example from a single file."
+    "notes": "These examples nest small classes inside Main so you can run the entire example from a single file.",
+    "question": "What does this.title refer to when the constructor also has a title argument?",
+    "challenge": "Create a Book with a final title field, initialize it to Dune and display the title.",
+    "quiz": {
+      "statement": "The operator that constructs a new class instance is ___.",
+      "answer": "new",
+      "distractors": [
+        "this",
+        "instanceof"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which title is stored in the instance?"
+  },
+  "Java Constructors": {
+    "section": "Methods and objects",
+    "icon": "cube-outline",
+    "description": "A constructor shares the class name and has no return type. Overload constructors to offer a default and a custom setup.",
+    "syntax": "Item() { this(1); }\nItem(int count) { this.count = count; }",
+    "example": "public class Main {\n    static class Item {\n        final int count;\n        Item() { this(1); }\n        Item(int count) { this.count = count; }\n    }\n\n    public static void main(String[] args) {\n        Item single = new Item();\n        Item pack = new Item(6);\n        System.out.println(single.count + pack.count);\n    }\n}",
+    "output": "7",
+    "explanation": "The no-argument constructor delegates to the second constructor using this(1). Each creation initializes its own field.",
+    "notes": "In Java 11 a call to another constructor using this(...) must be the first statement.",
+    "question": "How can a no-argument constructor reuse a constructor that accepts a quantity?",
+    "challenge": "Create one default item with count one and a pack of six through overloaded constructors. Print the combined count.",
+    "quiz": {
+      "statement": "The declaration of a Java constructor specifies ___ return type.",
+      "answer": "no",
+      "distractors": [
+        "a void",
+        "an explicit class"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which value is available after construction?"
+  },
+  "Java Encapsulation": {
+    "section": "Methods and objects",
+    "icon": "lock-outline",
+    "description": "Encapsulation restricts direct access to state. Public methods can enforce the rules for changing private fields.",
+    "syntax": "private int total;\npublic int getTotal() { return total; }",
+    "example": "public class Main {\n    static class Cart {\n        private int total;\n        public void add(int units) {\n            if (units > 0) total += units;\n        }\n        public int getTotal() { return total; }\n    }\n\n    public static void main(String[] args) {\n        Cart cart = new Cart();\n        cart.add(4);\n        cart.add(-2);\n        System.out.println(cart.getTotal());\n    }\n}",
+    "output": "4",
+    "explanation": "The add method accepts positive quantities and ignores negative ones. The getter returns the stored count without changing it.",
+    "notes": "Expose operations such as add when a general setter could allow invalid values.",
+    "question": "How does a public method protect a private field from invalid updates?",
+    "challenge": "Hide the cart total and accept only positive additions. Add four and then negative two before displaying the total.",
+    "quiz": {
+      "statement": "A field intended for direct access only within its declaring top-level class and its nested types should be ___.",
+      "answer": "private",
+      "distractors": [
+        "public",
+        "protected"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What value can the getter return after the attempted changes?"
+  },
+  "Java Static and Final": {
+    "section": "Methods and objects",
+    "icon": "lock",
+    "description": "A static field belongs to the class. A final variable receives a value once. These modifiers can be combined for shared constants.",
+    "syntax": "static final int LIMIT = 10;",
+    "example": "public class Main {\n    static class Room {\n        static final int SEATS = 4;\n        static int created;\n        Room() { created++; }\n    }\n\n    public static void main(String[] args) {\n        new Room();\n        new Room();\n        System.out.println(Room.created * Room.SEATS);\n    }\n}",
+    "output": "8",
+    "explanation": "Both constructor calls increment the same static counter. Multiplying two rooms by the shared constant of four gives eight seats.",
+    "notes": "A final reference cannot be reassigned, but the object it points to may still be mutable.",
+    "question": "Why do two instances increment the same counter, and what does final protect?",
+    "challenge": "Count two created rooms with a static field, then compute total seats using a shared constant of four.",
+    "quiz": {
+      "statement": "A field shared by all instances of the same class is declared ___.",
+      "answer": "static",
+      "distractors": [
+        "final",
+        "transient"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How does the shared calculation use the constant?"
   },
   "Java Inheritance": {
     "section": "Methods and objects",
     "icon": "source-branch",
     "description": "A subclass can extend another class and override a method to change its behavior.",
+    "syntax": "class Child extends Parent {\n    @Override\n    String label() { return \"child\"; }\n}",
     "example": "public class Main {\n    static class Animal {\n        String sound() { return \"unknown\"; }\n    }\n    static class Cat extends Animal {\n        @Override\n        String sound() { return \"meow\"; }\n    }\n\n    public static void main(String[] args) {\n        Animal pet = new Cat();\n        System.out.println(pet.sound());\n    }\n}",
     "output": "meow",
     "explanation": "Although pet has the declared type Animal, the actual object is a Cat. Java dispatches the method call to the Cat implementation.",
-    "notes": "Use @Override to catch mistakes such as misspelling the method name."
+    "notes": "Use @Override to catch mistakes such as misspelling the method name.",
+    "question": "How does Java select an overridden method when the reference type is Animal and the object is a Cat?",
+    "challenge": "Override an animal sound in Cat and call it through an Animal reference.",
+    "quiz": {
+      "statement": "A class names its direct superclass after ___.",
+      "answer": "extends",
+      "distractors": [
+        "implements",
+        "inherits"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which implementation supplies the sound?"
+  },
+  "Java Abstract Classes": {
+    "section": "Methods and objects",
+    "icon": "source-branch",
+    "description": "An abstract class can provide shared behavior while leaving individual operations for subclasses to implement.",
+    "syntax": "abstract class Shape {\n    abstract int area();\n}",
+    "example": "public class Main {\n    static abstract class Shape {\n        abstract int area();\n        void show() { System.out.println(\"Area \" + area()); }\n    }\n    static class Square extends Shape {\n        @Override int area() { return 3 * 3; }\n    }\n\n    public static void main(String[] args) {\n        Shape tile = new Square();\n        tile.show();\n    }\n}",
+    "output": "Area 9",
+    "explanation": "Shape supplies show, which calls the abstract area method. Runtime dispatch selects the concrete calculation on Square.",
+    "notes": "An abstract class cannot be instantiated directly. A concrete subclass must implement its inherited abstract methods.",
+    "question": "How can a concrete method on an abstract class use a method supplied by a subclass?",
+    "challenge": "Give Shape a display method that uses an abstract area method. Implement it for a square of side three.",
+    "quiz": {
+      "statement": "A class with a method lacking a body and declared abstract must itself be declared ___.",
+      "answer": "abstract",
+      "distractors": [
+        "final",
+        "private final"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What area does the concrete subclass calculate?"
   },
   "Java Interfaces": {
     "section": "Methods and objects",
     "icon": "connection",
     "description": "An interface expresses a contract. Classes that implement it can be used through a common type.",
+    "syntax": "interface Printable { void print(); }\nclass Page implements Printable {\n    public void print() { System.out.println(\"Page\"); }\n}",
     "example": "public class Main {\n    interface Label {\n        String text();\n    }\n    static class Ticket implements Label {\n        public String text() {\n            return \"Admit one\";\n        }\n    }\n\n    public static void main(String[] args) {\n        Label item = new Ticket();\n        System.out.println(item.text());\n    }\n}",
     "output": "Admit one",
     "explanation": "The caller needs only the text method in the contract. Another implementation could build a label from a seat number.",
-    "notes": "A class may implement more than one interface. An implementing method must retain the public access of the interface method."
+    "notes": "A class may implement more than one interface. An implementing method must retain the public access of the interface method.",
+    "question": "What access level must a class use when implementing a public interface method?",
+    "challenge": "Implement a Label interface in Ticket and print Admit one through an interface reference.",
+    "quiz": {
+      "statement": "A class declares that it fulfills an interface with ___.",
+      "answer": "implements",
+      "distractors": [
+        "extends",
+        "permits"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What label does the implementation produce through the interface?"
   },
-  "Java Exceptions": {
-    "section": "Organizing programs",
-    "icon": "alert-circle-outline",
-    "description": "A failing operation can throw an exception. Use catch to handle a specific failure you can recover from.",
-    "example": "public class Main {\n    public static void main(String[] args) {\n        String input = \"four\";\n        try {\n            int n = Integer.parseInt(input);\n            System.out.println(n * 2);\n        } catch (NumberFormatException e) {\n            System.out.println(\"Enter digits\");\n        }\n    }\n}",
-    "output": "Enter digits",
-    "explanation": "Parsing fails before n receives a value. Execution jumps to the matching catch block and skips the multiplication.",
-    "notes": "Keep the try block small so the source of a failure stays clear."
+  "Java Enums": {
+    "section": "Methods and objects",
+    "icon": "numeric",
+    "description": "An enum defines a fixed group of named instances. Use it to restrict a value to the states your program understands.",
+    "syntax": "enum State { OPEN, CLOSED }",
+    "example": "public class Main {\n    enum State { OPEN, CLOSED }\n\n    public static void main(String[] args) {\n        State door = State.OPEN;\n        System.out.println(door == State.OPEN);\n        System.out.println(State.values().length);\n    }\n}",
+    "output": "true\n2",
+    "explanation": "State.OPEN refers to one enum constant, so identity comparison is appropriate. values returns both declared constants.",
+    "notes": "Use meaningful names for storage rather than relying on a position that can change when constants are reordered.",
+    "question": "Why is identity comparison appropriate for enum constants?",
+    "challenge": "Define OPEN and CLOSED door states. Compare an open door with OPEN and print the number of possible states.",
+    "quiz": {
+      "statement": "An enum method that returns the declared constant name as a string is ___.",
+      "answer": "name()",
+      "distractors": [
+        "ordinal()",
+        "values()"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How does the comparison evaluate and which number is printed?"
   },
   "Java Packages": {
     "section": "Organizing programs",
     "icon": "package-variant",
     "description": "Packages group related classes and distinguish classes with the same short name. Import a class to use its short name.",
+    "syntax": "package school.books;\n\nimport java.time.LocalDate;",
     "example": "import java.time.LocalDate;\n\npublic class Main {\n    public static void main(String[] args) {\n        LocalDate date = LocalDate.of(2024, 2, 28);\n        System.out.println(date.plusDays(1));\n    }\n}",
     "output": "2024-02-29",
     "explanation": "LocalDate belongs to java.time. Its plusDays method produces a new date and accounts for the leap year.",
-    "notes": "A package declaration for your own class belongs above its imports. For example, package school.books would usually live under school/books."
+    "notes": "A package declaration for your own class belongs above its imports. For example, package school.books would usually live under school/books.",
+    "question": "What does importing LocalDate allow you to do in a source file?",
+    "challenge": "Import LocalDate and calculate the day after February 28, 2024.",
+    "quiz": {
+      "statement": "To refer to List by its simple name, use import ___.",
+      "answer": "java.util.List",
+      "distractors": [
+        "java.io.List",
+        "java.lang.List"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which date is computed by the imported type?"
+  },
+  "Java Exceptions": {
+    "section": "Organizing programs",
+    "icon": "alert-circle-outline",
+    "description": "A failing operation can throw an exception. Use catch to handle a specific failure you can recover from.",
+    "syntax": "try {\n    Integer.parseInt(input);\n} catch (NumberFormatException e) {\n    System.out.println(\"Invalid number\");\n}",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        String input = \"four\";\n        try {\n            int n = Integer.parseInt(input);\n            System.out.println(n * 2);\n        } catch (NumberFormatException e) {\n            System.out.println(\"Enter digits\");\n        }\n    }\n}",
+    "output": "Enter digits",
+    "explanation": "Parsing fails before n receives a value. Execution jumps to the matching catch block and skips the multiplication.",
+    "notes": "Keep the try block small so the source of a failure stays clear.",
+    "question": "What happens to statements following a failed parse inside the try block?",
+    "challenge": "Attempt to double the parsed value of four written as a word and show a helpful message when parsing fails.",
+    "quiz": {
+      "statement": "A matching ___ block handles an exception thrown inside try.",
+      "answer": "catch",
+      "distractors": [
+        "finally",
+        "throws"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What happens when parsing the word four?"
+  },
+  "Java Throw and Finally": {
+    "section": "Organizing programs",
+    "icon": "alert-circle-outline",
+    "description": "Use throw to signal an invalid argument and finally to run a step as control leaves a try statement.",
+    "syntax": "throw new IllegalArgumentException(\"Invalid value\");",
+    "example": "public class Main {\n    static void check(int count) {\n        if (count < 0) {\n            throw new IllegalArgumentException(\"Negative count\");\n        }\n    }\n\n    public static void main(String[] args) {\n        try {\n            check(-1);\n            System.out.println(\"Saved\");\n        } catch (IllegalArgumentException e) {\n            System.out.println(e.getMessage());\n        } finally {\n            System.out.println(\"Finished\");\n        }\n    }\n}",
+    "output": "Negative count\nFinished",
+    "explanation": "The explicit throw skips the save message. The matching handler displays the reason, then finally prints the closing message.",
+    "notes": "A throws clause declares possible exceptions on a method. A throw statement raises an exception at a specific point.",
+    "question": "How does a throw statement differ from a throws clause?",
+    "challenge": "Reject a count of negative one with a custom exception message, display it and always print Finished.",
+    "quiz": {
+      "statement": "The keyword that explicitly raises an exception object is ___.",
+      "answer": "throw",
+      "distractors": [
+        "throws",
+        "catch"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which messages appear and in what order when validation fails?"
+  },
+  "Java File Handling": {
+    "section": "Organizing programs",
+    "icon": "file-document-outline",
+    "description": "Use Path to identify a file and Files to read or write it. A temporary file lets you practice without overwriting a saved document.",
+    "syntax": "Files.writeString(path, text);\nString copy = Files.readString(path);",
+    "example": "import java.io.IOException;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Path note = Files.createTempFile(\"note-\", \".txt\");\n        try {\n            Files.writeString(note, \"Chapter 3\");\n            System.out.println(Files.readString(note));\n        } finally {\n            Files.deleteIfExists(note);\n        }\n    }\n}",
+    "output": "Chapter 3",
+    "explanation": "The Files methods open and close the file for each UTF-8 operation. The finally block removes the temporary file even when reading fails. The throws clause passes I/O failures to the caller.",
+    "notes": "For large files, use a BufferedReader inside try-with-resources and process one line at a time.",
+    "question": "Why is cleanup placed in a finally block and what does the throws clause do here?",
+    "challenge": "Write Chapter 3 to a temporary file, print the contents and remove the file on exit.",
+    "quiz": {
+      "statement": "The Java 11 Files method returning a text file as one String is ___.",
+      "answer": "readString",
+      "distractors": [
+        "readAllLines",
+        "lines"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What text is read from the temporary file before cleanup?"
   },
   "Java Collections and Generics": {
     "section": "Collections and streams",
     "icon": "format-list-bulleted",
     "description": "A List stores elements in order. A type parameter such as String lets the compiler check what you put in the collection.",
+    "syntax": "List<Integer> values = new ArrayList<>();\nvalues.add(10);",
     "example": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> books = new ArrayList<>();\n        books.add(\"Dune\");\n        books.add(\"Emma\");\n        System.out.println(books.get(1));\n        System.out.println(books.size());\n    }\n}",
     "output": "Emma\n2",
     "explanation": "The list grows as items are added. Index 1 refers to the second title. The diamond <> takes its type from the declaration.",
-    "notes": "Use wrapper types such as Integer instead of primitive types such as int in generic collections."
+    "notes": "Use wrapper types such as Integer instead of primitive types such as int in generic collections.",
+    "question": "What does a List type argument let the compiler check?",
+    "challenge": "Add Dune and Emma to a list of strings and print the second title and the list size.",
+    "quiz": {
+      "statement": "For a list of boxed integers, the correct type is ___.",
+      "answer": "List<Integer>",
+      "distractors": [
+        "List<int>",
+        "List<Number[]>"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which element and size are reported?"
+  },
+  "Java Sets": {
+    "section": "Collections and streams",
+    "icon": "format-list-bulleted",
+    "description": "A Set retains one copy of each distinct element. A LinkedHashSet also preserves the order in which elements were first inserted.",
+    "syntax": "Set<String> tags = new LinkedHashSet<>();",
+    "example": "import java.util.Set;\nimport java.util.LinkedHashSet;\n\npublic class Main {\n    public static void main(String[] args) {\n        Set<String> tags = new LinkedHashSet<>();\n        tags.add(\"red\");\n        tags.add(\"blue\");\n        System.out.println(tags.add(\"red\"));\n        System.out.println(tags);\n    }\n}",
+    "output": "false\n[red, blue]",
+    "explanation": "The second red compares equal to the first, so add returns false and the set keeps its two original entries.",
+    "notes": "Use a TreeSet to maintain sorted order. A HashSet gives no iteration-order guarantee.",
+    "question": "What does LinkedHashSet do when you add the same string twice?",
+    "challenge": "Add red, blue and red to a set preserving insertion order. Print the last insertion result and the remaining colors.",
+    "quiz": {
+      "statement": "Adding the same String value twice to an empty HashSet leaves its size at ___.",
+      "answer": "1",
+      "distractors": [
+        "0",
+        "2"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How does the duplicate insertion affect the return value and final set?"
   },
   "Java Maps": {
     "section": "Collections and streams",
     "icon": "code-json",
     "description": "A map looks up values by unique keys. Updating a key replaces its previous value.",
+    "syntax": "Map<String, Integer> counts = new HashMap<>();\ncounts.put(\"red\", 1);",
     "example": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> stock = new HashMap<>();\n        stock.put(\"pens\", 3);\n        int sold = 1;\n        stock.put(\"pens\", stock.get(\"pens\") - sold);\n        System.out.println(stock.get(\"pens\"));\n        System.out.println(stock.getOrDefault(\"ink\", 0));\n    }\n}",
     "output": "2\n0",
     "explanation": "The second put updates the quantity for pens. getOrDefault supplies a fallback for the missing ink key without inserting it.",
-    "notes": "Use LinkedHashMap when your output must preserve insertion order."
+    "notes": "Use LinkedHashMap when your output must preserve insertion order.",
+    "question": "Does getOrDefault insert a missing key into a map?",
+    "challenge": "Store three pens, sell one and print the remaining count and a default of zero for missing ink.",
+    "quiz": {
+      "statement": "With a HashMap, a second put for an equal key ___ the previous value.",
+      "answer": "replaces",
+      "distractors": [
+        "appends to",
+        "always preserves"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What counts are returned for the present and absent keys?"
+  },
+  "Java Queues and Stacks": {
+    "section": "Collections and streams",
+    "icon": "format-list-bulleted",
+    "description": "A Deque supports insertion and removal at both ends. Use opposite ends for a queue or the same end for a stack.",
+    "syntax": "deque.addLast(item);\ndeque.removeFirst();\ndeque.removeLast();",
+    "example": "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Main {\n    public static void main(String[] args) {\n        Deque<String> tasks = new ArrayDeque<>();\n        tasks.addLast(\"A\");\n        tasks.addLast(\"B\");\n        tasks.addLast(\"C\");\n        System.out.println(tasks.removeFirst());\n        System.out.println(tasks.removeLast());\n        System.out.println(tasks.peekFirst());\n    }\n}",
+    "output": "A\nC\nB",
+    "explanation": "The first removal retrieves the oldest entry. The last removal retrieves the newest. A peek reads B without removing it.",
+    "notes": "pollFirst returns null for an empty ArrayDeque, while removeFirst throws an exception.",
+    "question": "How do removal and peek operations differ on a deque?",
+    "challenge": "Append A, B and C. Remove and print the oldest entry, then the newest, then peek at the remaining entry.",
+    "quiz": {
+      "statement": "A queue in FIFO order removes the ___ inserted element first.",
+      "answer": "earliest",
+      "distractors": [
+        "latest",
+        "largest"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What is removed from each end and what remains?"
+  },
+  "Java Sorting": {
+    "section": "Collections and streams",
+    "icon": "sort",
+    "description": "Use a Comparator to define the property that determines order. Add a secondary comparison to resolve ties.",
+    "syntax": "items.sort(Comparator.comparingInt(String::length));",
+    "example": "import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Comparator;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> names = new ArrayList<>(List.of(\"Lina\", \"Bo\", \"Al\"));\n        names.sort(Comparator.comparingInt(String::length)\n            .thenComparing(Comparator.naturalOrder()));\n        System.out.println(names);\n    }\n}",
+    "output": "[Al, Bo, Lina]",
+    "explanation": "The first comparison puts two-letter names before four-letter names. The natural order comparison then places Al before Bo.",
+    "notes": "List.sort modifies the list. Make a mutable copy of an unmodifiable List.of result before sorting.",
+    "question": "When does a secondary comparator decide the order?",
+    "challenge": "Sort Lina, Bo and Al first by length and then alphabetically.",
+    "quiz": {
+      "statement": "A comparator that puts a before b returns a ___ value for compare(a, b).",
+      "answer": "negative",
+      "distractors": [
+        "positive",
+        "zero"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What order results when two names have the same length?"
   },
   "Java Streams and Lambdas": {
     "section": "Collections and streams",
     "icon": "filter",
     "description": "A stream chains operations over elements. A lambda supplies the behavior of one step, such as deciding which values to keep.",
+    "syntax": "long count = values.stream()\n    .filter(value -> value > 0)\n    .count();",
     "example": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> marks = List.of(40, 70, 88);\n        long passes = marks.stream()\n            .filter(mark -> mark >= 60)\n            .count();\n        System.out.println(passes);\n    }\n}",
     "output": "2",
     "explanation": "filter describes which grades qualify. The terminal operation count triggers the traversal and counts the two matching grades.",
-    "notes": "Create a new stream for another traversal. The original list still contains all three marks."
+    "notes": "Create a new stream for another traversal. The original list still contains all three marks.",
+    "question": "Which operation triggers the traversal of the filtered stream?",
+    "challenge": "Count how many of 40, 70 and 88 reach a passing mark of 60 using a stream.",
+    "quiz": {
+      "statement": "The stream operation that keeps only elements satisfying a predicate is ___.",
+      "answer": "filter",
+      "distractors": [
+        "map",
+        "reduce"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How many elements pass the stream operation?"
+  },
+  "Java Generic Methods": {
+    "section": "Advanced topics",
+    "icon": "code-brackets",
+    "description": "A method can declare its own type parameter. The compiler infers a concrete type from each call and checks how the result is used.",
+    "syntax": "static <T> T first(List<T> items) { return items.get(0); }",
+    "example": "import java.util.List;\n\npublic class Main {\n    static <T> T first(List<T> items) {\n        return items.get(0);\n    }\n\n    public static void main(String[] args) {\n        String label = first(List.of(\"A\", \"B\"));\n        int number = first(List.of(9, 4));\n        System.out.println(label + number);\n    }\n}",
+    "output": "A9",
+    "explanation": "The first call uses String and the second uses Integer. The integer result unboxes into an int. Both calls reuse one implementation.",
+    "notes": "The type parameter checks element types. It cannot guarantee that a list has a first item, so this method expects a nonempty list.",
+    "question": "What determines the type returned by a generic first method at each call?",
+    "challenge": "Use one generic method to select the first elements of [A, B] and [9, 4], then print them together.",
+    "quiz": {
+      "statement": "For a static generic identity method the type parameter goes in static ___ T id(T x).",
+      "answer": "<T>",
+      "distractors": [
+        "[T]",
+        "T[]"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which value is returned by the generic method?"
+  },
+  "Java Optional": {
+    "section": "Advanced topics",
+    "icon": "help-circle-outline",
+    "description": "Optional represents a result that may be absent. Chain transformations with map and supply a fallback with orElse.",
+    "syntax": "Optional.ofNullable(value).map(String::strip).orElse(\"Guest\");",
+    "example": "import java.util.Optional;\n\npublic class Main {\n    public static void main(String[] args) {\n        String input = null;\n        String name = Optional.ofNullable(input)\n            .map(String::strip)\n            .orElse(\"Guest\");\n        System.out.println(name);\n    }\n}",
+    "output": "Guest",
+    "explanation": "ofNullable turns null into an empty Optional. With no value to transform, map skips strip and orElse supplies the default.",
+    "notes": "Use orElseGet with a supplier when constructing the fallback would be expensive.",
+    "question": "When does Optional.map skip the supplied transformation?",
+    "challenge": "Strip a possibly missing name and display Guest for a null value.",
+    "quiz": {
+      "statement": "To supply a fallback value for an empty Optional use ___.",
+      "answer": "orElse",
+      "distractors": [
+        "get",
+        "ifPresent"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What name is used when the optional is empty?"
+  },
+  "Java Threads": {
+    "section": "Advanced topics",
+    "icon": "source-branch",
+    "description": "A Thread runs a task independently. Call start to schedule the work and join when the caller needs to wait for completion.",
+    "syntax": "Thread worker = new Thread(task);\nworker.start();\nworker.join();",
+    "example": "public class Main {\n    public static void main(String[] args) throws InterruptedException {\n        Thread worker = new Thread(() -> System.out.println(\"Working\"));\n        worker.start();\n        worker.join();\n        System.out.println(\"Done\");\n    }\n}",
+    "output": "Working\nDone",
+    "explanation": "The worker prints first because the main thread waits at join before printing Done. Calling run directly would execute on the calling thread.",
+    "notes": "When several threads update shared data, coordinate access using synchronization or thread-safe utilities.",
+    "question": "Why does the example call join after starting a thread?",
+    "challenge": "Run a worker that prints Working and ensure the main thread prints Done only after it finishes.",
+    "quiz": {
+      "statement": "A fresh Thread begins concurrent execution when the caller invokes ___.",
+      "answer": "start()",
+      "distractors": [
+        "run()",
+        "join()"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What order of messages does join enforce?"
+  },
+  "Java Asynchronous Tasks": {
+    "section": "Advanced topics",
+    "icon": "timer-outline",
+    "description": "A CompletableFuture carries a result from an asynchronous operation into a chain of follow-up steps.",
+    "syntax": "CompletableFuture.supplyAsync(task).thenApply(transform);",
+    "example": "import java.util.concurrent.CompletableFuture;\n\npublic class Main {\n    public static void main(String[] args) {\n        CompletableFuture<Integer> total = CompletableFuture\n            .supplyAsync(() -> 6 * 7)\n            .thenApply(value -> value + 1);\n        System.out.println(total.join());\n    }\n}",
+    "output": "43",
+    "explanation": "supplyAsync submits the multiplication. thenApply receives 42 and produces a new future containing 43. join waits for that result.",
+    "notes": "A failed stage propagates its exception through the chain. Use exceptionally to provide a fallback when recovery is possible.",
+    "question": "How do thenApply and join participate in a CompletableFuture chain?",
+    "challenge": "Multiply six by seven asynchronously, add one in a follow-up stage and display the completed result.",
+    "quiz": {
+      "statement": "A CompletableFuture method for mapping a successful result to another value is ___.",
+      "answer": "thenApply",
+      "distractors": [
+        "thenRun",
+        "thenAccept"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What value reaches the caller after the asynchronous transformation?"
+  },
+  "Java Math": {
+    "section": "Standard library",
+    "icon": "calculator",
+    "description": "The Math class provides static numerical operations including absolute value, rounding, roots and bounds.",
+    "syntax": "Math.max(lower, Math.min(upper, value));",
+    "example": "public class Main {\n    public static void main(String[] args) {\n        int score = 107;\n        int bounded = Math.max(0, Math.min(100, score));\n        System.out.println(bounded);\n        System.out.println(Math.sqrt(bounded));\n    }\n}",
+    "output": "100\n10.0",
+    "explanation": "The inner minimum caps the value at 100. The outer maximum prevents negative results. The square root is returned as a double.",
+    "notes": "Math belongs to java.lang and is available without an import.",
+    "question": "How can min and max constrain a score to the range zero through 100?",
+    "challenge": "Limit a score of 107 to the range zero through 100 and print both the bounded score and its square root.",
+    "quiz": {
+      "statement": "Math.ceil(2.1) returns ___.",
+      "answer": "3.0",
+      "distractors": [
+        "2.0",
+        "2.1"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which integer and floating-point results are displayed?"
+  },
+  "Java Date and Time": {
+    "section": "Standard library",
+    "icon": "clock-outline",
+    "description": "Use LocalDate for calendar dates and ChronoUnit to measure the interval between two dates.",
+    "syntax": "LocalDate end = start.plusDays(7);\nlong days = ChronoUnit.DAYS.between(start, end);",
+    "example": "import java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\n\npublic class Main {\n    public static void main(String[] args) {\n        LocalDate start = LocalDate.parse(\"2025-12-29\");\n        LocalDate end = start.plusDays(7);\n        System.out.println(end);\n        System.out.println(ChronoUnit.DAYS.between(start, end));\n    }\n}",
+    "output": "2026-01-05\n7",
+    "explanation": "plusDays crosses the year boundary and returns a new date. The original start remains unchanged, so between measures the full seven days.",
+    "notes": "LocalDate holds no time or time zone. Use Instant for a specific moment on the timeline.",
+    "question": "Does adding days to a LocalDate change the original value?",
+    "challenge": "Advance December 29, 2025 by seven days and print the end date and elapsed days.",
+    "quiz": {
+      "statement": "The java.time type representing a date without time of day is ___.",
+      "answer": "LocalDate",
+      "distractors": [
+        "LocalTime",
+        "Duration"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which date and interval are printed?"
+  },
+  "Java Regular Expressions": {
+    "section": "Standard library",
+    "icon": "text-search",
+    "description": "Compile a pattern and use a Matcher to locate repeated matches within a longer string.",
+    "syntax": "Matcher matcher = pattern.matcher(text);\nwhile (matcher.find()) System.out.println(matcher.group());",
+    "example": "import java.util.regex.Matcher;\nimport java.util.regex.Pattern;\n\npublic class Main {\n    public static void main(String[] args) {\n        Pattern tag = Pattern.compile(\"[A-Z]{2}-[0-9]+\");\n        Matcher match = tag.matcher(\"See AB-4 and XY-15.\");\n        while (match.find()) {\n            System.out.println(match.group());\n        }\n    }\n}",
+    "output": "AB-4\nXY-15",
+    "explanation": "The pattern expects two uppercase ASCII letters, a hyphen and one or more digits. Each find advances to the next occurrence. group returns the matched text.",
+    "notes": "Use matches when the entire input must fit the pattern.",
+    "question": "When should a Matcher use find rather than matches?",
+    "challenge": "Find every tag made of two uppercase letters, a hyphen and digits in the sentence See AB-4 and XY-15.",
+    "quiz": {
+      "statement": "Matcher.find() looks for ___ in the input.",
+      "answer": "a matching subsequence",
+      "distractors": [
+        "a literal period only",
+        "a file path"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which substrings satisfy the regular expression?"
   }
 }

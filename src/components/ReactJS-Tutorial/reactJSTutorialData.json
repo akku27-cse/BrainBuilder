@@ -1,138 +1,949 @@
 {
   "Introduction": {
-    "section": "Basics",
+    "section": "Getting started",
     "icon": "information",
     "description": "React builds a page from small components. Each component describes what should appear for its current data.",
+    "syntax": "export default function App() {\n  return <h1>{message}</h1>;\n}",
     "example": "export default function App() {\n  const lessons = 3;\n  return <h1>{lessons} lessons today</h1>;\n}",
     "output": "3 lessons today",
     "explanation": "In a React web project, the entry point renders App inside the page. React turns the heading into a browser element. Change the number and the heading updates when App renders again.",
-    "notes": "The examples use JSX. Paste a complete example into App.jsx in a React project that uses the automatic JSX transform."
+    "notes": "The examples use JSX. Paste a complete example into App.jsx in a React project that uses the automatic JSX transform.",
+    "question": "How does a React component turn changing data into a page?",
+    "challenge": "Render a heading showing how many lessons are scheduled today.",
+    "quiz": {
+      "statement": "React web components describe what should appear in the ___.",
+      "answer": "browser",
+      "distractors": [
+        "package lockfile",
+        "database"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What text appears in the heading after the first render?"
+  },
+  "Project Setup and Rendering": {
+    "section": "Getting started",
+    "icon": "rocket-launch",
+    "description": "The browser needs a DOM container for a client-rendered page. With React 18, createRoot connects a React tree to that container.",
+    "syntax": "// index.html\n<div id=\"root\"></div>\n\n// main.jsx\ncreateRoot(container).render(<App />);",
+    "example": "import {createRoot} from 'react-dom/client';\n\nfunction App() {\n  return <h1>Study room</h1>;\n}\n\nconst container = document.getElementById('root');\nconst root = createRoot(container);\nroot.render(<App />);",
+    "output": "Study room",
+    "explanation": "Place the div in the host page and run the JavaScript in a JSX-enabled bundler after that element exists. createRoot prepares the container and render mounts the component.",
+    "notes": "Use this example in the entry module. Subsequent examples generally export App from App.jsx for the entry module to import.",
+    "question": "What are the separate responsibilities of createRoot and root.render?",
+    "challenge": "Mount an App component inside an existing root element and display a Study room heading.",
+    "quiz": {
+      "statement": "The React DOM client function used to create a root on an empty container is ___.",
+      "answer": "createRoot",
+      "distractors": [
+        "createPortal",
+        "hydrateRoot"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What replaces the contents of the root element?"
   },
   "JSX": {
     "section": "Basics",
     "icon": "code-braces",
     "description": "JSX combines markup and JavaScript expressions. Use braces to insert a value or the result of a calculation.",
+    "syntax": "<p className=\"score\">{points * 2}</p>",
     "example": "export default function App() {\n  const student = 'Lina';\n  const solved = 4;\n  return (\n    <section className=\"report\">\n      <h2>Hello, {student}!</h2>\n      <p>{solved * 5} points</p>\n    </section>\n  );\n}",
     "output": "Hello, Lina!\n20 points",
     "explanation": "The braces around student read a variable. The second pair multiplies the score before React renders the paragraph. className sets the HTML class.",
-    "notes": "Close each tag, including self-closing tags such as <img />. Use a fragment, <>...</>, to group siblings without adding another DOM element."
+    "notes": "Close each tag, including self-closing tags such as <img />. Use a fragment, <>...</>, to group siblings without adding another DOM element.",
+    "question": "How can JSX mix JavaScript expressions with markup?",
+    "challenge": "Greet Lina and show her points for solving four questions worth five points each.",
+    "quiz": {
+      "statement": "The JSX property for assigning a CSS class is ___.",
+      "answer": "className",
+      "distractors": [
+        "styleName",
+        "cssClass"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which name and points total appear in the report?"
   },
   "Components": {
     "section": "Basics",
     "icon": "cube-outline",
     "description": "A function component returns the elements for one part of a page. A parent can render it multiple times.",
+    "syntax": "function Heading() { return <h1>Home</h1>; }\n<Heading />",
     "example": "function Welcome() {\n  return <h2>Welcome back!</h2>;\n}\n\nexport default function App() {\n  return (\n    <main>\n      <Welcome />\n      <p>Pick a course to continue.</p>\n    </main>\n  );\n}",
     "output": "Welcome back!\nPick a course to continue.",
     "explanation": "React calls App, then renders Welcome where its tag appears. Each component can be read and edited independently.",
-    "notes": "Capitalize component names so JSX distinguishes them from built-in elements such as main and p."
+    "notes": "Capitalize component names so JSX distinguishes them from built-in elements such as main and p.",
+    "question": "How does JSX distinguish a custom component from a built-in element?",
+    "challenge": "Render a reusable welcome heading above a prompt to choose a course.",
+    "quiz": {
+      "statement": "JSX treats a tag whose name starts with a capital letter as a reference to ___.",
+      "answer": "a component binding",
+      "distractors": [
+        "an HTML tag string",
+        "a stylesheet"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which two lines are rendered and in what order?"
+  },
+  "Imports and Exports": {
+    "section": "Basics",
+    "icon": "package-variant",
+    "description": "Modules give each component a home. A module can have one default export and multiple named exports.",
+    "syntax": "// Badge.jsx\nexport function Badge() { return <span>New</span>; }\n\n// App.jsx\nimport {Badge} from './Badge';",
+    "example": "export function Badge() {\n  return <span>New</span>;\n}\n\nexport default function App() {\n  return <h2>React <Badge /></h2>;\n}",
+    "output": "React New",
+    "explanation": "Both functions live in the same module here. Another file can import them with import App, {Badge} from './App'. The braces select the named export.",
+    "notes": "Default imports can choose a local name. To rename a named import, use a form such as import {Badge as Label} from './App'.",
+    "question": "How does a named export change the way a component is imported?",
+    "challenge": "Export a reusable Badge by name and render it inside a heading in the default component.",
+    "quiz": {
+      "statement": "To import a named export Card with its original name, write import ___ from './Card'.",
+      "answer": "{ Card }",
+      "distractors": [
+        "Card",
+        "* Card"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How do the imported components combine in the page?"
   },
   "Props": {
     "section": "Basics",
     "icon": "package-variant",
     "description": "Props are inputs passed from a parent to a child. One component can display a different greeting for each person.",
+    "syntax": "function Welcome({name = 'friend'}) { return <p>{name}</p>; }\n<Welcome name=\"Sara\" />",
     "example": "function Welcome({name = 'friend'}) {\n  return <p>Hello, {name}!</p>;\n}\n\nexport default function App() {\n  return (\n    <>\n      <Welcome name=\"Sara\" />\n      <Welcome />\n    </>\n  );\n}",
     "output": "Hello, Sara!\nHello, friend!",
     "explanation": "Destructuring reads name from the props object. The second greeting uses the default because the parent omitted name.",
-    "notes": "Treat props as read-only. When a child needs to request an update, pass it a callback from the parent."
+    "notes": "Treat props as read-only. When a child needs to request an update, pass it a callback from the parent.",
+    "question": "When does a destructured component prop use its default value?",
+    "challenge": "Display two greetings from a single component, one with a name and one using a default.",
+    "quiz": {
+      "statement": "A child should treat props received from its parent as ___.",
+      "answer": "read-only",
+      "distractors": [
+        "mutable local state",
+        "global variables"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What does each greeting display when one name is omitted?"
+  },
+  "Composition and Children": {
+    "section": "Basics",
+    "icon": "layers",
+    "description": "A wrapper component can accept nested elements through its children prop. This keeps the wrapper independent of the content it displays.",
+    "syntax": "function Panel({children}) { return <section>{children}</section>; }\n<Panel><p>Details</p></Panel>",
+    "example": "function Panel({title, children}) {\n  return (\n    <section>\n      <h2>{title}</h2>\n      {children}\n    </section>\n  );\n}\n\nexport default function App() {\n  return (\n    <Panel title=\"Today\">\n      <p>Read one chapter.</p>\n    </Panel>\n  );\n}",
+    "output": "Today\nRead one chapter.",
+    "explanation": "JSX passes the nested paragraph as children. The wrapper places it below the title, so the caller can replace that paragraph with a list or other component.",
+    "notes": "Use named props for separate slots such as a toolbar and footer when the layout needs several distinct regions.",
+    "question": "How can a parent supply arbitrary content to a reusable layout?",
+    "challenge": "Build a reusable panel with a title and a nested paragraph selected by the caller.",
+    "quiz": {
+      "statement": "Nested JSX passed to a custom wrapper is available through props.___.",
+      "answer": "children",
+      "distractors": [
+        "content",
+        "innerHTML"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What appears inside the panel underneath its heading?"
+  },
+  "Fragments": {
+    "section": "Basics",
+    "icon": "code-braces",
+    "description": "A fragment groups siblings without creating a surrounding DOM element. A named Fragment can also carry a key.",
+    "syntax": "<Fragment key={item.id}>\n  <dt>{item.term}</dt>\n  <dd>{item.meaning}</dd>\n</Fragment>",
+    "example": "import {Fragment} from 'react';\n\nconst terms = [\n  {id: 1, name: 'Props', meaning: 'Inputs'},\n  {id: 2, name: 'State', meaning: 'Memory'},\n];\n\nexport default function App() {\n  return (\n    <dl>\n      {terms.map(t => (\n        <Fragment key={t.id}>\n          <dt>{t.name}</dt>\n          <dd>{t.meaning}</dd>\n        </Fragment>\n      ))}\n    </dl>\n  );\n}",
+    "output": "Props\n  Inputs\nState\n  Memory",
+    "explanation": "Each iteration returns one keyed unit while the browser receives a dt and dd directly inside the description list.",
+    "notes": "Use short fragment syntax when no key is needed. The short form cannot receive a key.",
+    "question": "When is the explicit Fragment component necessary in a mapped list?",
+    "challenge": "Display two terms with their definitions in a description list without a wrapper around each pair.",
+    "quiz": {
+      "statement": "The JSX shorthand for grouping siblings without a wrapper element is ___.",
+      "answer": "<>...</>",
+      "distractors": [
+        "<div>...</div>",
+        "<span>...</span>"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which terms and definitions are rendered in the list?"
+  },
+  "Styling Components": {
+    "section": "Basics",
+    "icon": "palette",
+    "description": "Use className to attach CSS rules and a style object for values that depend on JavaScript data.",
+    "syntax": "<p className=\"summary\" style={{fontWeight: 700}}>{text}</p>",
+    "example": "export default function App() {\n  const remaining = 2;\n  const style = {\n    color: remaining ? '#173b80' : '#176937',\n    padding: 12,\n    fontWeight: 700,\n  };\n  return <p style={style}>{remaining} left</p>;\n}",
+    "output": "A bold blue label reading 2 left with 12 pixels of padding.",
+    "explanation": "React converts the numeric padding to pixels. The fontWeight property accepts a unitless number. When remaining reaches zero, the conditional changes the text color.",
+    "notes": "Use camelCase for most style keys. Keep media queries and hover or focus selectors in CSS.",
+    "question": "How do numeric padding and font weight values differ in a React style object?",
+    "challenge": "Style a remaining-count label with padding and bold text. Use blue for pending work and green when finished.",
+    "quiz": {
+      "statement": "The inline style property name for background color in JSX is ___.",
+      "answer": "backgroundColor",
+      "distractors": [
+        "background-color",
+        "bgColor"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What does the label look like after both styles are applied?"
   },
   "State": {
     "section": "Basics",
     "icon": "database",
     "description": "State is information a component remembers between renders. useState returns a value and a function that schedules an update.",
+    "syntax": "const [count, setCount] = useState(0);\nsetCount(n => n + 1);",
     "example": "import {useState} from 'react';\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n  return (\n    <button onClick={() => setCount(n => n + 1)}>\n      Count: {count}\n    </button>\n  );\n}",
     "output": "Initially: Count: 0\nAfter two clicks: Count: 2",
     "explanation": "On each click React applies the updater to the pending count. The next render reads the updated value and displays it in the button.",
-    "notes": "Use an updater when the next state depends on the previous state. Multiple calls will then compose in order."
+    "notes": "Use an updater when the next state depends on the previous state. Multiple calls will then compose in order.",
+    "question": "Why use an updater function for a counter?",
+    "challenge": "Build a button that counts its own clicks starting at zero.",
+    "quiz": {
+      "statement": "The second item returned by useState is ___.",
+      "answer": "a setter function",
+      "distractors": [
+        "the previous state",
+        "a ref"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What count is visible initially and after two clicks?"
   },
   "Events": {
     "section": "Basics",
     "icon": "gesture-tap",
     "description": "Pass a function to a React event prop to respond to a user action.",
+    "syntax": "<button onClick={handleClick}>Save</button>",
     "example": "import {useState} from 'react';\n\nexport default function App() {\n  const [message, setMessage] = useState('Ready');\n  function handleClick() {\n    setMessage('Saved');\n  }\n\n  return (\n    <>\n      <button onClick={handleClick}>Save</button>\n      <p role=\"status\">{message}</p>\n    </>\n  );\n}",
     "output": "Before click: Ready\nAfter click: Saved",
     "explanation": "React calls handleClick when the user activates Save. Passing handleClick() would call it during rendering.",
-    "notes": "Use a button for actions so keyboard users can activate them too."
+    "notes": "Use a button for actions so keyboard users can activate them too.",
+    "question": "What is the difference between passing a click handler and calling it during rendering?",
+    "challenge": "Set a visible status from Ready to Saved when the user clicks Save.",
+    "quiz": {
+      "statement": "To invoke save only when a button is clicked, supply onClick=___.",
+      "answer": "{save}",
+      "distractors": [
+        "{save()}",
+        "\"save()\""
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which status appears before and after clicking Save?"
   },
   "Conditional Rendering": {
     "section": "Interactive pages",
     "icon": "code-braces",
     "description": "Choose what to display by branching on props or state. An early return is useful when the rest of a screen needs data.",
+    "syntax": "if (!items.length) return <p>Empty</p>;\nreturn <p>{items[0]}</p>;",
     "example": "function Results({names}) {\n  if (names.length === 0) {\n    return <p>No matches</p>;\n  }\n  return <p>First match: {names[0]}</p>;\n}\n\nexport default function App() {\n  return <Results names={['Lea', 'Dev']} />;\n}",
     "output": "First match: Lea",
     "explanation": "The empty case returns before the component reads the first name. Pass an empty array to see the fallback.",
-    "notes": "When using && in JSX, put a boolean on the left. The number 0 can appear as visible text."
+    "notes": "When using && in JSX, put a boolean on the left. The number 0 can appear as visible text.",
+    "question": "How can an early return protect a component from empty data?",
+    "challenge": "Display the first matching name or a fallback when the list is empty.",
+    "quiz": {
+      "statement": "A component can intentionally render nothing by returning ___.",
+      "answer": "null",
+      "distractors": [
+        "true.toString()",
+        "<br />"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which name is chosen by the conditional expression?"
   },
   "Lists and Keys": {
     "section": "Interactive pages",
     "icon": "format-list-bulleted",
     "description": "Map each record to an element and give it a stable key so React can follow the same item through sorting or deletion.",
+    "syntax": "{items.map(item => <li key={item.id}>{item.title}</li>)}",
     "example": "const lessons = [\n  {id: 9, title: 'Props', done: true},\n  {id: 3, title: 'State', done: false},\n  {id: 6, title: 'Events', done: false},\n];\n\nexport default function App() {\n  const pending = lessons.filter(item => !item.done);\n  return (\n    <ul>\n      {pending.map(item => (\n        <li key={item.id}>{item.title}</li>\n      ))}\n    </ul>\n  );\n}",
     "output": "• State\n• Events",
     "explanation": "filter creates a list of incomplete lessons. map turns each into a list item. The key remains the same when a different lesson gets completed.",
-    "notes": "Keys need to be unique among siblings. Use IDs from the data when items can move."
+    "notes": "Keys need to be unique among siblings. Use IDs from the data when items can move.",
+    "question": "Why do stable list keys matter when items are removed or reordered?",
+    "challenge": "Filter out completed lessons and render the remaining titles with stable keys.",
+    "quiz": {
+      "statement": "For items with stable unique IDs, the best key when reordering is ___.",
+      "answer": "the item ID",
+      "distractors": [
+        "a fresh random number",
+        "the current index"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which items appear in the list and in what order?"
+  },
+  "Event Propagation": {
+    "section": "Interactive pages",
+    "icon": "gesture-tap",
+    "description": "Most React click events bubble from a target through its ancestors. A child can stop propagation for an action that belongs to it alone.",
+    "syntax": "event.stopPropagation();",
+    "example": "import {useState} from 'react';\n\nexport default function App() {\n  const [message, setMessage] = useState('Ready');\n  return (\n    <section onClick={() => setMessage('Section clicked')}>\n      <button onClick={e => {\n        e.stopPropagation();\n        setMessage('Button clicked');\n      }}>\n        Save\n      </button>\n      <p>{message}</p>\n    </section>\n  );\n}",
+    "output": "Clicking Save shows Button clicked. Clicking the paragraph shows Section clicked.",
+    "explanation": "The button stops the event before the section’s bubbling handler runs. A click on the paragraph still travels up to the section.",
+    "notes": "preventDefault cancels a browser action such as navigation. stopPropagation controls event routing. Keep actual user actions accessible through native controls.",
+    "question": "How does stopping propagation differ from preventing a browser default action?",
+    "challenge": "Show which area received a click. Keep a Save button from firing the surrounding section’s click handler.",
+    "quiz": {
+      "statement": "To keep a child click from bubbling to an ancestor, call ___.",
+      "answer": "stopPropagation()",
+      "distractors": [
+        "preventDefault()",
+        "persist()"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What changes if you click Save and then the paragraph?"
   },
   "Controlled Forms": {
     "section": "Interactive pages",
     "icon": "form-textbox",
     "description": "A controlled input reads its value from state. Its change handler keeps the state in sync with typing.",
+    "syntax": "<input value={name} onChange={e => setName(e.target.value)} />",
     "example": "import {useState} from 'react';\n\nexport default function App() {\n  const [name, setName] = useState('');\n  return (\n    <>\n      <label>\n        Name\n        <input value={name}\n          onChange={e => setName(e.target.value)} />\n      </label>\n      <p>Hello, {name.trim() || 'friend'}!</p>\n    </>\n  );\n}",
     "output": "Empty field: Hello, friend!\nAfter typing Jo: Hello, Jo!",
     "explanation": "Each change stores the exact input text. The greeting trims spaces only for display, so editing and cursor movement stay predictable.",
-    "notes": "Initialize a controlled text field with an empty string. Keep derived text such as the greeting out of state."
+    "notes": "Initialize a controlled text field with an empty string. Keep derived text such as the greeting out of state.",
+    "question": "Where does a controlled text input get its displayed value?",
+    "challenge": "Update a greeting as the learner types, using friend when the input is blank.",
+    "quiz": {
+      "statement": "A controlled text input receives its current text through ___.",
+      "answer": "value",
+      "distractors": [
+        "defaultValue",
+        "placeholder"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What greeting appears for an empty field and after typing Jo?"
+  },
+  "Form Submission and Validation": {
+    "section": "Interactive pages",
+    "icon": "form-textbox",
+    "description": "Handle submission on the form so pressing Enter and activating its submit button share the same logic.",
+    "syntax": "<form onSubmit={handleSubmit}>\n  <button type=\"submit\">Submit</button>\n</form>",
+    "example": "import {useState} from 'react';\n\nexport default function App() {\n  const [status, setStatus] = useState('');\n  function submit(event) {\n    event.preventDefault();\n    const data = new FormData(event.currentTarget);\n    const title = String(data.get('title')).trim();\n    setStatus(title ? 'Saved ' + title : 'Enter a title');\n  }\n  return (\n    <form onSubmit={submit}>\n      <label>Title <input name=\"title\" /></label>\n      <button type=\"submit\">Save</button>\n      <p role=\"status\">{status}</p>\n    </form>\n  );\n}",
+    "output": "Submitting spaces shows Enter a title. Submitting Hooks shows Saved Hooks.",
+    "explanation": "The browser stores the uncontrolled input value. FormData reads it by name at submission time. preventDefault keeps the current page open.",
+    "notes": "Use defaultValue for an initial uncontrolled value. Validate submitted data again wherever it is stored.",
+    "question": "How can a form read the current value of an uncontrolled input without a change handler?",
+    "challenge": "Submit a lesson title without reloading the page. Reject whitespace and display the trimmed title when valid.",
+    "quiz": {
+      "statement": "A submit handler prevents browser navigation with event.___.",
+      "answer": "preventDefault()",
+      "distractors": [
+        "stopPropagation()",
+        "reset()"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What happens when you submit spaces and then submit Hooks?"
+  },
+  "Accessible Labels with useId": {
+    "section": "Interactive pages",
+    "icon": "form-textbox",
+    "description": "A label can point to a form field by ID. useId supplies a distinct ID for each mounted component instance.",
+    "syntax": "const id = useId();\n<label htmlFor={id}>Email</label>\n<input id={id} />",
+    "example": "import {useId} from 'react';\n\nfunction Field({label}) {\n  const id = useId();\n  return (\n    <div>\n      <label htmlFor={id}>{label}</label>\n      <input id={id} />\n    </div>\n  );\n}\n\nexport default function App() {\n  return (\n    <>\n      <Field label=\"First name\" />\n      <Field label=\"Last name\" />\n    </>\n  );\n}",
+    "output": "Each name label focuses its own field when clicked.",
+    "explanation": "Matching htmlFor and id associate the label with its input. Each Field calls the Hook independently, avoiding an ID collision.",
+    "notes": "Use values from the data as list keys. useId is intended for accessibility relationships within the rendered tree.",
+    "question": "Why is a fixed input ID risky inside a reusable component?",
+    "challenge": "Render two instances of a field component and connect each label to the right input.",
+    "quiz": {
+      "statement": "To associate a label with an input ID in JSX, assign the label’s ___ prop.",
+      "answer": "htmlFor",
+      "distractors": [
+        "name",
+        "ref"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Where does focus go when each label is clicked?"
+  },
+  "State Snapshots and Batching": {
+    "section": "State patterns",
+    "icon": "clock-outline",
+    "description": "Each render receives a snapshot of state. React queues changes from an event and can process them together before updating the screen.",
+    "syntax": "setScore(s => s + 1);\nsetScore(s => s + 1);",
+    "example": "import {useState} from 'react';\n\nexport default function App() {\n  const [score, setScore] = useState(0);\n  function award() {\n    setScore(s => s + 1);\n    setScore(s => s + 1);\n  }\n  return <button onClick={award}>Score {score}</button>;\n}",
+    "output": "Score 0 → Score 2 → Score 4",
+    "explanation": "Each updater receives the preceding queued value. Two calls to setScore(score + 1) would both request the same replacement because score is fixed for this render.",
+    "notes": "Keep updater functions pure. Send notifications or analytics from the event handler.",
+    "question": "Why can two state replacements add only one point while two updater functions add two?",
+    "challenge": "Award two points per click by queuing two separate one-point updates.",
+    "quiz": {
+      "statement": "Two setCount(c => c + 1) calls in one event add ___ to the previous count.",
+      "answer": "2",
+      "distractors": [
+        "1",
+        "0"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What scores appear after the first two clicks?"
+  },
+  "Updating Objects": {
+    "section": "State patterns",
+    "icon": "cube-outline",
+    "description": "Treat state as a snapshot. Updating a nested object requires new objects along the path to the changed field.",
+    "syntax": "setUser(u => ({...u, prefs: {...u.prefs, dark: true}}));",
+    "example": "import {useState} from 'react';\n\nexport default function App() {\n  const [user, setUser] = useState({\n    name: 'Ari', prefs: {dark: false, size: 16},\n  });\n  function toggle() {\n    setUser(u => ({\n      ...u, prefs: {...u.prefs, dark: !u.prefs.dark},\n    }));\n  }\n  return (\n    <button onClick={toggle}>\n      {user.name} · {user.prefs.dark ? 'Dark' : 'Light'}\n    </button>\n  );\n}",
+    "output": "Ari · Light → Ari · Dark",
+    "explanation": "The outer spread preserves the name. The inner spread retains the size while replacing dark. Previous snapshots keep their original nested object.",
+    "notes": "Object spread is shallow. Updating a deeply nested value can be simpler after flattening the state shape.",
+    "question": "Why does changing a nested preference require more than copying the outer object?",
+    "challenge": "Toggle a nested appearance setting while preserving its sibling font size and the user’s name.",
+    "quiz": {
+      "statement": "To set age to 5 while keeping other fields, use setUser(___).",
+      "answer": "{...user, age: 5}",
+      "distractors": [
+        "{age: 5}",
+        "user.age = 5"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which parts of the profile change when the theme is toggled?"
+  },
+  "Updating Arrays": {
+    "section": "State patterns",
+    "icon": "format-list-bulleted",
+    "description": "Return a fresh array when adding, removing or changing items in state. filter keeps the entries that satisfy a condition.",
+    "syntax": "setItems(items => items.filter(item => item.id !== id));",
+    "example": "import {useState} from 'react';\n\nexport default function App() {\n  const [names, setNames] = useState(['Lee', 'Ali']);\n  return (\n    <ul>\n      {names.map(name => (\n        <li key={name}>\n          <button onClick={() =>\n            setNames(old => old.filter(n => n !== name))\n          }>\n            Remove {name}\n          </button>\n        </li>\n      ))}\n    </ul>\n  );\n}",
+    "output": "Remove Lee and Remove Ali. Clicking Remove Lee leaves only Remove Ali.",
+    "explanation": "The updater filters the previous array, producing a new one that excludes the chosen name. Names in this example are unique.",
+    "notes": "Use stable IDs when names can repeat. Use map to replace a changed record and spread to append new records.",
+    "question": "How can an item be removed from array state without modifying a prior render’s data?",
+    "challenge": "Render a remove action for each of two unique names and keep the other entry when one is removed.",
+    "quiz": {
+      "statement": "To produce a new array excluding an item by ID, use ___.",
+      "answer": "filter",
+      "distractors": [
+        "push",
+        "splice"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What buttons remain after clicking Remove Lee?"
+  },
+  "Lifting State Up": {
+    "section": "State patterns",
+    "icon": "source-branch",
+    "description": "Two sibling components can stay synchronized by reading a single value stored in their nearest common parent.",
+    "syntax": "<Editor value={value} onEdit={setValue} />",
+    "example": "import {useState} from 'react';\n\nfunction Editor({label, value, onEdit}) {\n  return (\n    <label>\n      {label}\n      <input value={value} onChange={e => onEdit(e.target.value)} />\n    </label>\n  );\n}\n\nexport default function App() {\n  const [word, setWord] = useState('');\n  return (\n    <>\n      <Editor label=\"A\" value={word} onEdit={setWord} />\n      <Editor label=\"B\" value={word} onEdit={setWord} />\n    </>\n  );\n}",
+    "output": "Typing React in either input makes both display React.",
+    "explanation": "Both children pass edits to the parent’s setter. The parent then renders each editor with the same updated word.",
+    "notes": "Keep state local until another part of the interface needs the same information.",
+    "question": "Where should two sibling editors store a value that must remain synchronized?",
+    "challenge": "Keep two text inputs synchronized so that either one can update both.",
+    "quiz": {
+      "statement": "Two siblings can share one source of truth by placing state in their ___.",
+      "answer": "nearest common parent",
+      "distractors": [
+        "separate local stores",
+        "JSX keys"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What do both inputs display after typing React into the second one?"
+  },
+  "Preserving and Resetting State": {
+    "section": "State patterns",
+    "icon": "repeat",
+    "description": "React uses a component’s type, position and key to decide whether its state belongs to the same instance.",
+    "syntax": "<Draft key={lessonId} />",
+    "example": "import {useState} from 'react';\n\nfunction Draft() {\n  const [note, setNote] = useState('');\n  return <textarea aria-label=\"Note\" value={note}\n    onChange={e => setNote(e.target.value)} />;\n}\n\nexport default function App() {\n  const [lesson, setLesson] = useState(1);\n  return (\n    <>\n      <h2>Lesson {lesson}</h2>\n      <Draft key={lesson} />\n      <button onClick={() => setLesson(n => n + 1)}>Next</button>\n    </>\n  );\n}",
+    "output": "Typing keeps a note on Lesson 1. Next displays Lesson 2 with an empty note.",
+    "explanation": "The key changes on each lesson switch, so React removes the old Draft and mounts a fresh one with an empty state.",
+    "notes": "If learners should recover earlier notes, store a map of drafts by lesson ID in the parent.",
+    "question": "How can a change of lesson intentionally reset a child’s local state?",
+    "challenge": "Clear a note editor automatically when moving to the next lesson using a component key.",
+    "quiz": {
+      "statement": "Changing a mounted form’s key at the same position ___ its local state.",
+      "answer": "resets",
+      "distractors": [
+        "duplicates",
+        "always preserves"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Type a note and click Next. Is the note still there?"
   },
   "Hooks": {
-    "section": "Advanced",
+    "section": "Hooks and effects",
     "icon": "hook",
     "description": "Hooks let function components use React features. A custom Hook packages reusable behavior and starts with the word use.",
+    "syntax": "function useToggle(initial) {\n  const [on, setOn] = useState(initial);\n  return [on, () => setOn(old => !old)];\n}",
     "example": "import {useState} from 'react';\n\nfunction useToggle(initial) {\n  const [on, setOn] = useState(initial);\n  return [on, () => setOn(value => !value)];\n}\n\nexport default function App() {\n  const [open, toggle] = useToggle(false);\n  return (\n    <>\n      <button onClick={toggle} aria-expanded={open}>\n        Hint\n      </button>\n      {open && <p>Try using a stable key.</p>}\n    </>\n  );\n}",
     "output": "Initially: Hint\nAfter one click: Hint and a short tip",
     "explanation": "useToggle combines a boolean state value with its update function. A second call to useToggle in another component gets its own state.",
-    "notes": "Call Hooks at the top level of a component or custom Hook, before conditional returns. Keep them out of loops and event handlers."
+    "notes": "Call Hooks at the top level of a component or custom Hook, before conditional returns. Keep them out of loops and event handlers.",
+    "question": "Do two components that call the same custom Hook share the same state?",
+    "challenge": "Create a custom toggle Hook to show or hide a hint.",
+    "quiz": {
+      "statement": "In a function component, useState must be called at the ___ of the component or a custom Hook.",
+      "answer": "top level",
+      "distractors": [
+        "end of an event handler",
+        "start of each loop iteration"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What changes on the page after the first Hint click?"
   },
-  "Context API": {
-    "section": "Advanced",
-    "icon": "account-group",
-    "description": "Context lets a parent provide a value to distant descendants. A component reads it with useContext.",
-    "example": "import {createContext, useContext} from 'react';\n\nconst Language = createContext('English');\n\nfunction Label() {\n  const language = useContext(Language);\n  return <p>Language: {language}</p>;\n}\n\nfunction Toolbar() {\n  return <header><Label /></header>;\n}\n\nexport default function App() {\n  return (\n    <Language.Provider value=\"Bengali\">\n      <Toolbar />\n    </Language.Provider>\n  );\n}",
-    "output": "Language: Bengali",
-    "explanation": "Label reads the closest matching provider above it. Toolbar simply renders Label. The default English applies if the tree has no provider.",
-    "notes": "Use context for shared values such as a locale. Ordinary props are easier to follow when only a direct child needs the value."
+  "Refs and Mutable Values": {
+    "section": "Hooks and effects",
+    "icon": "hook",
+    "description": "A ref keeps a mutable value across renders. Changing ref.current does not schedule a render.",
+    "syntax": "const visits = useRef(0);\nvisits.current += 1;",
+    "example": "import {useRef, useState} from 'react';\n\nexport default function App() {\n  const clicks = useRef(0);\n  const [shown, setShown] = useState(0);\n  return (\n    <>\n      <button onClick={() => { clicks.current += 1; }}>Count</button>\n      <button onClick={() => setShown(clicks.current)}>Reveal</button>\n      <p>{shown}</p>\n    </>\n  );\n}",
+    "output": "Press Count twice. The label stays at 0 until Reveal changes it to 2.",
+    "explanation": "Count records clicks in the ref. Reveal copies the current number into state, which causes React to update the visible label.",
+    "notes": "Read and write this kind of ref in event handlers or effects. Use state for values that should immediately affect rendering.",
+    "question": "Why can a ref change while the visible counter stays the same?",
+    "challenge": "Record clicks without updating the page until the user presses Reveal.",
+    "quiz": {
+      "statement": "Changing ref.current by itself ___ a render.",
+      "answer": "does not request",
+      "distractors": [
+        "always requests",
+        "immediately commits"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Click Count twice, then Reveal. When does the label change?"
   },
   "Lifecycle": {
-    "section": "Advanced",
+    "section": "Hooks and effects",
     "icon": "clock-outline",
     "description": "A component mounts, updates and eventually unmounts. useEffect synchronizes the rendered component with external systems such as timers.",
+    "syntax": "useEffect(() => {\n  const id = setInterval(tick, 1000);\n  return () => clearInterval(id);\n}, []);",
     "example": "import {useEffect, useState} from 'react';\n\nexport default function App() {\n  const [seconds, setSeconds] = useState(0);\n  useEffect(() => {\n    const timer = setInterval(() => {\n      setSeconds(n => n + 1);\n    }, 1000);\n    return () => clearInterval(timer);\n  }, []);\n\n  return <p>Ticks: {seconds}</p>;\n}",
     "output": "Ticks: 0\nTicks: 1\nTicks: 2",
     "explanation": "The effect installs a timer after the component appears. The returned function stops it when the component leaves. A functional update avoids reading an outdated counter.",
-    "notes": "Class components have componentDidMount, componentDidUpdate and componentWillUnmount. With Hooks, group setup and cleanup by the resource they manage."
+    "notes": "Class components have componentDidMount, componentDidUpdate and componentWillUnmount. With Hooks, group setup and cleanup by the resource they manage.",
+    "question": "How can an effect prevent a timer from continuing after a component unmounts?",
+    "challenge": "Display a counter that advances every second and releases its timer when removed.",
+    "quiz": {
+      "statement": "A function returned from a useEffect setup runs as ___.",
+      "answer": "cleanup",
+      "distractors": [
+        "a JSX child",
+        "a render callback"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What values appear during the first two timer intervals?"
+  },
+  "Effect Dependencies": {
+    "section": "Hooks and effects",
+    "icon": "repeat",
+    "description": "An effect can synchronize a browser API with changing state. Its dependency list names the reactive values the effect reads.",
+    "syntax": "useEffect(() => {\n  document.title = title;\n}, [title]);",
+    "example": "import {useEffect, useState} from 'react';\n\nexport default function App() {\n  const [page, setPage] = useState(1);\n  useEffect(() => {\n    const before = document.title;\n    document.title = 'Page ' + page;\n    return () => { document.title = before; };\n  }, [page]);\n  return <button onClick={() => setPage(n => n + 1)}>Next</button>;\n}",
+    "output": "The tab title starts at Page 1. A click sets it to Page 2.",
+    "explanation": "When page changes, React runs the previous cleanup before the new setup. Removing the component restores the title from before the last setup.",
+    "notes": "A filtered array or a computed total usually belongs directly in render. Effects are useful for synchronization with systems outside React.",
+    "question": "When does React run cleanup if an effect dependency changes?",
+    "challenge": "Keep the browser tab title synchronized with a page counter and restore the previous title on unmount.",
+    "quiz": {
+      "statement": "React compares corresponding effect dependencies using ___.",
+      "answer": "Object.is",
+      "distractors": [
+        "JSON.stringify",
+        "deep structural equality"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What happens to the browser tab title after the first click?"
+  },
+  "Measuring Layout": {
+    "section": "Hooks and effects",
+    "icon": "ruler",
+    "description": "useLayoutEffect reads layout after React updates the DOM but before the browser paints the result.",
+    "syntax": "useLayoutEffect(() => {\n  setWidth(node.current.getBoundingClientRect().width);\n}, []);",
+    "example": "import {useLayoutEffect, useRef, useState} from 'react';\n\nexport default function App() {\n  const box = useRef(null);\n  const [width, setWidth] = useState(0);\n  useLayoutEffect(() => {\n    setWidth(box.current.getBoundingClientRect().width);\n  }, []);\n  return <div ref={box} style={{width: 160}}>{width} px</div>;\n}",
+    "output": "The fixed-width box displays 160 px.",
+    "explanation": "The ref points at the committed element. Reading its bounding rectangle supplies a measured width that React can display before the first paint.",
+    "notes": "This example measures once. Use ResizeObserver for changes over time. Layout effects can delay paint, so keep them short.",
+    "question": "When would you choose a layout effect for a DOM measurement?",
+    "challenge": "Measure a fixed-width element as it mounts and display its measured width before paint.",
+    "quiz": {
+      "statement": "For measuring a DOM node after commit but before repaint, use ___.",
+      "answer": "useLayoutEffect",
+      "distractors": [
+        "useMemo",
+        "useId"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What width appears after the first measurement?"
+  },
+  "Fetching Data and Handling Errors": {
+    "section": "Hooks and effects",
+    "icon": "cloud-download",
+    "description": "An effect can fetch page data after mounting. Display a waiting message, validate the reply and provide a fallback if the request fails.",
+    "syntax": "const response = await fetch(url);\nif (!response.ok) throw new Error('Request failed');\nconst data = await response.json();",
+    "example": "import {useEffect, useState} from 'react';\n\nexport default function App() {\n  const [label, setLabel] = useState('Loading');\n  useEffect(() => {\n    const controller = new AbortController();\n    async function load() {\n      try {\n        const res = await fetch('/lesson.json', {\n          signal: controller.signal,\n        });\n        if (!res.ok) throw new Error();\n        const data = await res.json();\n        if (typeof data.title !== 'string') throw new Error();\n        if (!controller.signal.aborted) setLabel(data.title);\n      } catch {\n        if (!controller.signal.aborted) setLabel('Unavailable');\n      }\n    }\n    load();\n    return () => controller.abort();\n  }, []);\n  return <p role=\"status\">{label}</p>;\n}",
+    "output": "With a public /lesson.json file containing {\"title\":\"Lists\"}, Loading changes to Lists. A missing file shows Unavailable.",
+    "explanation": "fetch can resolve for an HTTP error, so the code checks ok. Cleanup aborts the request. The catch block avoids treating an intentional cancellation as a failure.",
+    "notes": "Run this in a web project serving the sample JSON. For data shared among many routes, a framework loader or shared cache can avoid redundant requests.",
+    "question": "How can a component distinguish an HTTP failure from a request canceled on unmount?",
+    "challenge": "Read a lesson title from a local JSON resource with loading, success, error and cancellation handling.",
+    "quiz": {
+      "statement": "To detect an HTTP 404 after fetch resolves, inspect ___.",
+      "answer": "response.ok",
+      "distractors": [
+        "response.bodyUsed",
+        "response.redirected"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What appears if /lesson.json returns {\"title\":\"Lists\"}? What if the file is missing?"
+  },
+  "Strict Mode and Purity": {
+    "section": "Hooks and effects",
+    "icon": "shield-outline",
+    "description": "A pure render derives its result from props, state and context without modifying external data. Strict Mode adds development checks that help expose accidental side effects.",
+    "syntax": "<StrictMode><App /></StrictMode>",
+    "example": "import {StrictMode} from 'react';\n\nconst topics = ['State', 'Props'];\n\nfunction Topics({items}) {\n  const sorted = [...items].sort();\n  return <p>{sorted.join(', ')}</p>;\n}\n\nexport default function App() {\n  return (\n    <StrictMode>\n      <Topics items={topics} />\n      <p>{topics.join(', ')}</p>\n    </StrictMode>\n  );\n}",
+    "output": "Props, State\nState, Props",
+    "explanation": "Development checks can repeat render work. Sorting a copy means each call leaves the source array unchanged, so the second paragraph still shows the original order.",
+    "notes": "Strict Mode can also run an extra setup and cleanup cycle for effects in development. Pair setup with cleanup so repeated visits are safe.",
+    "question": "How can Strict Mode reveal a render that mutates its props?",
+    "challenge": "Show a sorted list and its original order together under Strict Mode without changing the input array.",
+    "quiz": {
+      "statement": "Strict Mode’s extra development render calls help expose ___.",
+      "answer": "impure render logic",
+      "distractors": [
+        "invalid SQL queries",
+        "styling preferences"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "In what order do the two lists display the topics?"
+  },
+  "Context API": {
+    "section": "Shared state",
+    "icon": "account-group",
+    "description": "Context lets a parent provide a value to distant descendants. A component reads it with useContext.",
+    "syntax": "const Theme = createContext('light');\nconst theme = useContext(Theme);\n<Theme.Provider value=\"dark\">{children}</Theme.Provider>",
+    "example": "import {createContext, useContext} from 'react';\n\nconst Language = createContext('English');\n\nfunction Label() {\n  const language = useContext(Language);\n  return <p>Language: {language}</p>;\n}\n\nfunction Toolbar() {\n  return <header><Label /></header>;\n}\n\nexport default function App() {\n  return (\n    <Language.Provider value=\"Bengali\">\n      <Toolbar />\n    </Language.Provider>\n  );\n}",
+    "output": "Language: Bengali",
+    "explanation": "Label reads the closest matching provider above it. Toolbar simply renders Label. The default English applies if the tree has no provider.",
+    "notes": "Use context for shared values such as a locale. Ordinary props are easier to follow when only a direct child needs the value.",
+    "question": "How does a context consumer decide which value to read?",
+    "challenge": "Provide Bengali as the language and read it through an intermediate toolbar.",
+    "quiz": {
+      "statement": "A context consumer reads from the ___ matching provider above it.",
+      "answer": "nearest",
+      "distractors": [
+        "outermost",
+        "oldest mounted"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What language does the nested component display?"
   },
   "Reducers": {
-    "section": "Advanced",
+    "section": "Shared state",
     "icon": "state-machine",
     "description": "useReducer centralizes related state transitions. Events dispatch actions and a pure reducer calculates the next state.",
+    "syntax": "const [state, dispatch] = useReducer(reducer, initialState);\ndispatch({type: \"reset\"});",
     "example": "import {useReducer} from 'react';\n\nfunction reducer(score, action) {\n  switch (action.type) {\n    case 'correct': return score + 5;\n    case 'reset': return 0;\n    default: return score;\n  }\n}\n\nexport default function App() {\n  const [score, dispatch] = useReducer(reducer, 0);\n  return (\n    <>\n      <p>Score: {score}</p>\n      <button onClick={() => dispatch({type: 'correct'})}>\n        Correct\n      </button>\n      <button onClick={() => dispatch({type: 'reset'})}>\n        Reset\n      </button>\n    </>\n  );\n}",
     "output": "Two correct answers: Score: 10\nAfter reset: Score: 0",
     "explanation": "Each click sends a description of what happened. The reducer maps that action and the current score to a new score.",
-    "notes": "For object state, return a new object when a field changes. Keep network requests and timers outside the reducer."
+    "notes": "For object state, return a new object when a field changes. Keep network requests and timers outside the reducer.",
+    "question": "What work belongs inside a reducer and what stays outside it?",
+    "challenge": "Use a reducer to award five points per correct answer and support resetting the score.",
+    "quiz": {
+      "statement": "A reducer computes a new state from the current state and ___.",
+      "answer": "an action",
+      "distractors": [
+        "a DOM event listener",
+        "a cleanup callback"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What score appears after two correct answers and then a reset?"
+  },
+  "External Stores": {
+    "section": "Shared state",
+    "icon": "database",
+    "description": "useSyncExternalStore connects React to a value maintained outside component state. It takes a subscription function and a function that reads a snapshot.",
+    "syntax": "const value = useSyncExternalStore(subscribe, getSnapshot);",
+    "example": "import {useSyncExternalStore} from 'react';\n\nfunction subscribe(notify) {\n  window.addEventListener('resize', notify);\n  return () => window.removeEventListener('resize', notify);\n}\n\nfunction width() {\n  return window.innerWidth;\n}\n\nexport default function App() {\n  const pixels = useSyncExternalStore(subscribe, width);\n  return <p>Window width: {pixels}</p>;\n}",
+    "output": "A browser window with an inner width of 960 pixels displays Window width: 960. Resizing updates the number.",
+    "explanation": "The browser owns the measurement. Each resize asks React to read a new snapshot. The returned unsubscribe function removes the listener.",
+    "notes": "This example renders in the browser. Server rendering also needs an appropriate getServerSnapshot argument. Reuse snapshot objects when data is unchanged.",
+    "question": "What functions does React need to keep a browser-owned value synchronized with a component?",
+    "challenge": "Subscribe to browser resize events and show the current window width with automatic cleanup.",
+    "quiz": {
+      "statement": "The Hook designed for subscribing to a non-React store is ___.",
+      "answer": "useSyncExternalStore",
+      "distractors": [
+        "useDeferredValue",
+        "useImperativeHandle"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What appears in a 960-pixel window, and how does resizing affect it?"
   },
   "Memoization": {
-    "section": "Advanced",
+    "section": "Performance",
     "icon": "speedometer",
     "description": "useMemo can reuse the result of a calculation when its dependencies stay the same.",
+    "syntax": "const ranked = useMemo(() => sortRows(rows), [rows]);",
     "example": "import {useMemo, useState} from 'react';\n\nconst scores = [9, 3, 7];\n\nexport default function App() {\n  const [reverse, setReverse] = useState(false);\n  const ranked = useMemo(() => {\n    const sorted = [...scores].sort((a, b) => a - b);\n    return reverse ? sorted.reverse() : sorted;\n  }, [reverse]);\n\n  return (\n    <button onClick={() => setReverse(r => !r)}>\n      {ranked.join(', ')}\n    </button>\n  );\n}",
     "output": "3, 7, 9\nAfter a click: 9, 7, 3",
     "explanation": "The calculation copies scores before sorting. Changing reverse invalidates the cache. A render with the same reverse value can reuse the calculated order.",
-    "notes": "This small list is cheap to sort. Measure the cost on representative data before adding memoization."
+    "notes": "This small list is cheap to sort. Measure the cost on representative data before adding memoization.",
+    "question": "When can useMemo reuse a calculated result?",
+    "challenge": "Sort three scores without mutating the input and toggle between ascending and descending order.",
+    "quiz": {
+      "statement": "The Hook for caching the result of a calculation across unchanged dependencies is ___.",
+      "answer": "useMemo",
+      "distractors": [
+        "useEffect",
+        "useRefEffect"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How does the order of scores change after one click?"
+  },
+  "memo and useCallback": {
+    "section": "Performance",
+    "icon": "speedometer",
+    "description": "memo can skip rendering a child whose props compare equal. useCallback preserves the identity of a callback when its dependencies stay unchanged.",
+    "syntax": "const onAdd = useCallback(() => setCount(n => n + 1), []);",
+    "example": "import {memo, useCallback, useState} from 'react';\n\nconst Add = memo(function Add({onAdd}) {\n  return <button onClick={onAdd}>Add</button>;\n});\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n  const add = useCallback(() => setCount(n => n + 1), []);\n  return (\n    <>\n      <Add onAdd={add} />\n      <p>{count}</p>\n    </>\n  );\n}",
+    "output": "The number starts at 0 and rises by one on each click.",
+    "explanation": "The updater reads the queued count, so the callback does not need count as a dependency. Add receives the same function after each update and may skip work.",
+    "notes": "A memoized component still updates when its own state or consumed context changes. Profile a real bottleneck before adding these optimizations.",
+    "question": "Why can a fresh function prop defeat the benefit of memo?",
+    "challenge": "Keep a child button’s callback stable while it increments a counter displayed by its parent.",
+    "quiz": {
+      "statement": "To cache a callback identity while its dependencies stay equal, use ___.",
+      "answer": "useCallback",
+      "distractors": [
+        "useTransition",
+        "useId"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How does the number change as you click the child button?"
+  },
+  "Transitions": {
+    "section": "Performance",
+    "icon": "clock-outline",
+    "description": "A transition marks a state update as less urgent so React can prioritize immediate interactions such as typing.",
+    "syntax": "const [pending, startTransition] = useTransition();\nstartTransition(() => setQuery(text));",
+    "example": "import {useState, useTransition} from 'react';\n\nconst words = ['array', 'map', 'ref'];\n\nexport default function App() {\n  const [text, setText] = useState('');\n  const [query, setQuery] = useState('');\n  const [pending, start] = useTransition();\n  function change(event) {\n    const value = event.target.value;\n    setText(value);\n    start(() => setQuery(value));\n  }\n  return (\n    <>\n      <input aria-label=\"Filter\" value={text} onChange={change} />\n      <p>{pending ? 'Filtering' :\n        words.filter(w => w.includes(query)).join(', ')}</p>\n    </>\n  );\n}",
+    "output": "Typing a narrows the list to array, map. A brief Filtering message can appear.",
+    "explanation": "The input’s value changes urgently. The results use the query state scheduled by the transition. On small lists the pending state can be too short to see.",
+    "notes": "Keep controlled input updates urgent. A transition changes rendering priority and does not debounce network requests.",
+    "question": "Why should a controlled input and a slow results view use separate updates during a transition?",
+    "challenge": "Keep a filter field responsive while scheduling a lower-priority update for its matching results.",
+    "quiz": {
+      "statement": "To mark a nonurgent state update as a transition, wrap it in ___.",
+      "answer": "startTransition",
+      "distractors": [
+        "flushSync",
+        "createPortal"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which results remain after typing a into the filter?"
+  },
+  "Profiling Renders": {
+    "section": "Performance",
+    "icon": "speedometer",
+    "description": "The Profiler component measures rendering work in part of a React tree. Its callback receives the profiler ID, render phase and timing data.",
+    "syntax": "<Profiler id=\"Panel\" onRender={report}>{children}</Profiler>",
+    "example": "import {Profiler, useState} from 'react';\n\nfunction report(id, phase, duration) {\n  console.log(id, phase, duration.toFixed(2) + ' ms');\n}\n\nexport default function App() {\n  const [n, setN] = useState(0);\n  return (\n    <Profiler id=\"Count\" onRender={report}>\n      <button onClick={() => setN(n + 1)}>Count {n}</button>\n    </Profiler>\n  );\n}",
+    "output": "The development console reports Count mount and then Count update on a click. Durations vary by run.",
+    "explanation": "The profiler wraps only the button subtree. The callback reports the rendering duration for each committed update, allowing comparison across interactions.",
+    "notes": "Profiling adds overhead and is disabled in ordinary production builds. Compare similar interactions and data sizes.",
+    "question": "Which values can a Profiler callback use to distinguish initial rendering from subsequent updates?",
+    "challenge": "Log the ID, phase and duration of renders for a button that increments its label.",
+    "quiz": {
+      "statement": "The component that collects render timing through an onRender callback is ___.",
+      "answer": "Profiler",
+      "distractors": [
+        "Fragment",
+        "Suspense"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which phases are logged on mount and after clicking the button in development?"
+  },
+  "Portals": {
+    "section": "Advanced React",
+    "icon": "layers",
+    "description": "A portal renders JSX into another DOM container while keeping the content in the same React tree.",
+    "syntax": "createPortal(children, document.body)",
+    "example": "import {createPortal} from 'react-dom';\n\nexport default function App() {\n  return (\n    <main style={{overflow: 'hidden', height: 36}}>\n      Course outline\n      {createPortal(\n        <p role=\"status\" style={{position: 'fixed', bottom: 12}}>\n          Lesson saved\n        </p>,\n        document.body\n      )}\n    </main>\n  );\n}",
+    "output": "Course outline appears in the main content. Lesson saved sits near the bottom of the window.",
+    "explanation": "The notification is a DOM child of body and escapes clipping by main. In React it still belongs to the same parent, inherits context and bubbles React events through that tree.",
+    "notes": "Render this in a browser. When building dialogs, handle focus, dismissal and keyboard interaction as well as placement.",
+    "question": "What changes and what stays connected when JSX is rendered through a portal?",
+    "challenge": "Render a save notification near the bottom of the window outside a clipped container.",
+    "quiz": {
+      "statement": "To display JSX in a different DOM node while keeping its React parent, use ___.",
+      "answer": "createPortal",
+      "distractors": [
+        "createRoot",
+        "createElementNS"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Where do the outline and saved message appear?"
+  },
+  "Class Components": {
+    "section": "Advanced React",
+    "icon": "cube-outline",
+    "description": "A class component extends Component and implements render. Its state is held on the instance and updated with setState.",
+    "syntax": "class Greeting extends Component {\n  render() { return <p>{this.props.name}</p>; }\n}",
+    "example": "import {Component} from 'react';\n\nclass Counter extends Component {\n  state = {steps: 0};\n\n  render() {\n    return (\n      <button onClick={() => this.setState(s => ({\n        steps: s.steps + 1,\n      }))}>\n        Steps {this.state.steps}\n      </button>\n    );\n  }\n}\n\nexport default function App() {\n  return <Counter />;\n}",
+    "output": "Steps 0 → Steps 1",
+    "explanation": "The updater returns a partial state object that React merges into the current class state. render reads the updated count on the next pass.",
+    "notes": "Hooks belong in function components or custom Hooks. Class lifecycle methods remain useful when reading existing code.",
+    "question": "How does a class component read and update local state?",
+    "challenge": "Build a step counter using a class component and a functional setState update.",
+    "quiz": {
+      "statement": "The class component method that returns the UI description is ___.",
+      "answer": "render",
+      "distractors": [
+        "componentDidMount",
+        "setState"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What does the step label show before and after one click?"
+  },
+  "Error Boundaries": {
+    "section": "Advanced React",
+    "icon": "alert-circle-outline",
+    "description": "An error boundary can replace a failing child subtree with fallback UI while leaving other regions available.",
+    "syntax": "static getDerivedStateFromError() { return {failed: true}; }",
+    "example": "import {Component} from 'react';\n\nclass Boundary extends Component {\n  state = {failed: false};\n  static getDerivedStateFromError() {\n    return {failed: true};\n  }\n  render() {\n    return this.state.failed\n      ? <p>Report unavailable</p>\n      : this.props.children;\n  }\n}\n\nfunction Report({rows}) {\n  if (!Array.isArray(rows)) throw new Error('Expected rows');\n  return <p>{rows.length} rows</p>;\n}\n\nexport default function App() {\n  return (\n    <>\n      <h1>Dashboard</h1>\n      <Boundary><Report rows={null} /></Boundary>\n    </>\n  );\n}",
+    "output": "Dashboard\nReport unavailable",
+    "explanation": "The child throws during render. React applies the state returned by the nearest boundary and renders its fallback. Development tools can also display the error.",
+    "notes": "Handle exceptions in event handlers and ordinary asynchronous callbacks locally. A boundary cannot catch its own rendering failure.",
+    "question": "Which part of the page can remain usable when a child throws during rendering?",
+    "challenge": "Keep a dashboard title visible while replacing a report with a fallback when it receives invalid data.",
+    "quiz": {
+      "statement": "A class boundary can select fallback state after a child throws during rendering using ___.",
+      "answer": "getDerivedStateFromError",
+      "distractors": [
+        "componentWillUnmount",
+        "shouldComponentUpdate"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which parts of the page remain visible when the report fails?"
+  },
+  "Lazy Loading and Suspense": {
+    "section": "Advanced React",
+    "icon": "cloud-download",
+    "description": "lazy loads a component module when the component first renders. Suspense supplies a temporary view while the module is loading.",
+    "syntax": "const Report = lazy(() => import('./Report'));",
+    "example": "import {lazy, Suspense, useState} from 'react';\n\n// Report.jsx must default-export a component, for example\n// export default function Report() { return <p>12 points</p>; }\nconst Report = lazy(() => import('./Report'));\n\nexport default function App() {\n  const [show, setShow] = useState(false);\n  return (\n    <>\n      <button onClick={() => setShow(true)}>Open report</button>\n      <Suspense fallback={<p>Loading report</p>}>\n        {show && <Report />}\n      </Suspense>\n    </>\n  );\n}",
+    "output": "Opening the report can show Loading report briefly before 12 points appears.",
+    "explanation": "Create the sibling Report.jsx module shown in the comment. Initially show is false. The first click renders Report, which starts the dynamic import. Suspense displays its fallback until the module resolves.",
+    "notes": "Declare lazy components at module scope to preserve identity across renders. Use an error boundary for a rejected import.",
+    "question": "What triggers a lazy module import and what appears while it loads?",
+    "challenge": "Load a report component only after a button click and provide a loading fallback.",
+    "quiz": {
+      "statement": "While a lazy child loads, Suspense displays its ___ prop.",
+      "answer": "fallback",
+      "distractors": [
+        "pending",
+        "placeholder"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What might the user see while opening the report and once it loads?"
+  },
+  "Routing and URL Parameters": {
+    "section": "Advanced React",
+    "icon": "navigation",
+    "description": "A dynamic segment in a route path captures part of the current URL. A matched component reads it through useParams.",
+    "syntax": "<Route path=\"/lesson/:id\" element={<Lesson />} />",
+    "example": "import {BrowserRouter, Link, Route, Routes, useParams} from 'react-router-dom';\n\nfunction Lesson() {\n  const {id} = useParams();\n  return <h2>Lesson {id}</h2>;\n}\n\nexport default function App() {\n  return (\n    <BrowserRouter>\n      <Link to=\"/lesson/12\">Open lesson</Link>\n      <Routes>\n        <Route path=\"/\" element={<p>Choose a lesson</p>} />\n        <Route path=\"/lesson/:id\" element={<Lesson />} />\n        <Route path=\"*\" element={<p>Page unavailable</p>} />\n      </Routes>\n    </BrowserRouter>\n  );\n}",
+    "output": "At / the page prompts for a lesson. Following the link to /lesson/12 displays Lesson 12.",
+    "explanation": "The :id segment matches the text 12. useParams returns the matched value as a string. The wildcard route catches unknown paths.",
+    "notes": "This web example uses react-router-dom v6. Validate the parameter before converting it to a number or looking up data.",
+    "question": "How does a component read an identifier from a React Router path?",
+    "challenge": "Map a lesson URL to a dynamic heading and show a fallback for unknown paths.",
+    "quiz": {
+      "statement": "For a route pattern /books/:id matching /books/27, the id parameter is ___.",
+      "answer": "\"27\"",
+      "distractors": [
+        "\"/books\"",
+        "\"id\""
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What changes when you follow the link to /lesson/12?"
+  },
+  "Server Rendering and Hydration": {
+    "section": "Advanced React",
+    "icon": "server",
+    "description": "Server rendering creates an HTML preview. Hydration connects React to that existing markup so event handlers can run in the browser.",
+    "syntax": "// Server\nconst html = renderToString(<App />);\n// Browser\nhydrateRoot(container, <App />);",
+    "example": "import {useState} from 'react';\nimport {hydrateRoot} from 'react-dom/client';\n\n// Client entry. The server supplies\n// <div id=\"root\"><button>Show hint</button></div>\nfunction Hint() {\n  const [open, setOpen] = useState(false);\n  return (\n    <button onClick={() => setOpen(v => !v)}>\n      {open ? 'Use a key' : 'Show hint'}\n    </button>\n  );\n}\n\nhydrateRoot(document.getElementById('root'), <Hint />);",
+    "output": "The existing Show hint button becomes interactive and toggles to Use a key.",
+    "explanation": "The initial client render must match the existing server HTML. Hydration reuses that DOM and connects the click handler. A server entry can use renderToString from react-dom/server.",
+    "notes": "This is a client entry module for a page with supplied HTML. Values that depend on browser-only data can be initialized after hydration in an effect.",
+    "question": "Why must the first client render match the server markup during hydration?",
+    "challenge": "Connect a toggle handler to an existing server-rendered hint button without replacing the root markup.",
+    "quiz": {
+      "statement": "The React DOM client API for attaching to matching server-rendered HTML is ___.",
+      "answer": "hydrateRoot",
+      "distractors": [
+        "createPortal",
+        "renderToString"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How does the existing hint button respond once hydration finishes?"
   },
   "API Reference": {
     "section": "References",
     "icon": "book-open",
     "description": "useState and useReducer manage local state. useRef keeps a value across renders, and useEffect synchronizes external resources. memo can skip renders when props are unchanged.",
+    "syntax": "const field = useRef(null);\n<input ref={field} />\nfield.current?.focus();",
     "example": "import {useRef} from 'react';\n\nexport default function App() {\n  const search = useRef(null);\n  return (\n    <>\n      <input ref={search} aria-label=\"Search\" />\n      <button onClick={() => search.current?.focus()}>\n        Focus search\n      </button>\n    </>\n  );\n}",
     "output": "Clicking Focus search places the cursor in the field.",
     "explanation": "React assigns the DOM node to search.current after mounting. The event handler uses the node directly for an operation the browser already understands.",
-    "notes": "useMemo caches a calculation, useCallback caches a function, and lazy with Suspense can defer loading a component."
+    "notes": "useMemo caches a calculation, useCallback caches a function, and lazy with Suspense can defer loading a component.",
+    "question": "When can an event handler use the DOM node stored in a ref?",
+    "challenge": "Use a ref to focus a search field from a separate button.",
+    "quiz": {
+      "statement": "The property that holds the DOM node in a React ref is ___.",
+      "answer": "current",
+      "distractors": [
+        "value",
+        "nodeRef"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Where is the cursor after clicking Focus search?"
   },
   "Useful Libraries": {
     "section": "References",
@@ -142,6 +953,18 @@
     "example": "import {BrowserRouter, Link, Route, Routes} from 'react-router-dom';\n\nexport default function App() {\n  return (\n    <BrowserRouter>\n      <Link to=\"/\">Home</Link>{' '}\n      <Link to=\"/courses\">Courses</Link>\n      <Routes>\n        <Route path=\"/\" element={<p>Welcome</p>} />\n        <Route path=\"/courses\" element={<p>Course list</p>} />\n      </Routes>\n    </BrowserRouter>\n  );\n}",
     "output": "At /: Welcome\nAt /courses: Course list",
     "explanation": "The links change the URL, and Routes renders the matching page. The example uses the React Router v6 declarative API.",
-    "notes": "Install only the packages your web project needs. A simple form can start with useState."
+    "notes": "Install only the packages your web project needs. A simple form can start with useState.",
+    "question": "How do Link and Routes work together in a React Router page?",
+    "challenge": "Create Home and Courses routes that users can open from two navigation links.",
+    "quiz": {
+      "statement": "In React Router the component matching a group of Route children to the URL is ___.",
+      "answer": "Routes",
+      "distractors": [
+        "Link",
+        "Outlet"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which page content appears at / and at /courses?"
   }
 }

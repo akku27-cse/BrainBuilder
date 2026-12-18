@@ -88,5 +88,219 @@
     "category": "page structure",
     "solution": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Club FAQ</title>\n  </head>\n  <body>\n    <a href=\"#content\">Skip to content</a>\n    <nav><a href=\"/\">Home</a></nav>\n    <main id=\"content\" tabindex=\"-1\">\n      <h1>Club FAQ</h1>\n      <details>\n        <summary>Who can join?</summary>\n        <p>Everyone is welcome.</p>\n      </details>\n      <details>\n        <summary>Where do we meet?</summary>\n        <p>At the library.</p>\n      </details>\n    </main>\n  </body>\n</html>",
     "explanation": "The skip link targets the main area, which can receive focus without becoming another tab stop. Separate details elements give each question its own open state."
+  },
+  {
+    "id": 11,
+    "title": "Repair a Tab Title",
+    "description": "Make Workshop the browser tab title and show Open seats as the visible heading. Correct the document structure.",
+    "difficulty": "easy",
+    "category": "document structure",
+    "solution": "<!doctype html>\n<html lang=\"en\">\n<head><title>Workshop</title></head>\n<body><h1>Open seats</h1></body>\n</html>",
+    "explanation": "The title belongs in the document head. The visible heading belongs in the body.",
+    "kind": "Debug",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head><h1>Open seats</h1></head>\n<body><title>Workshop</title></body>\n</html>"
+  },
+  {
+    "id": 12,
+    "title": "Escape a Formula",
+    "description": "Display the literal expression x < 10 && y > 0 as inline code.",
+    "difficulty": "easy",
+    "category": "text",
+    "solution": "<code>x &lt; 10 &amp;&amp; y &gt; 0</code>",
+    "explanation": "Character references preserve the intended symbols in the text. The code element identifies a programming expression."
+  },
+  {
+    "id": 13,
+    "title": "Fix Misnested Emphasis",
+    "description": "Keep Final date important and stress only Final. Repair the closing tags.",
+    "difficulty": "easy",
+    "category": "text",
+    "solution": "<p><strong><em>Final</em> date</strong></p>",
+    "explanation": "The inner em closes before date. The outer strong wraps both words.",
+    "kind": "Debug",
+    "starter": "<p><strong><em>Final</strong> date</em></p>"
+  },
+  {
+    "id": 14,
+    "title": "Link to a Parent Folder",
+    "description": "From /events/june/index.html, link to /events/agenda.pdf using a relative path and identify the file type in the link text.",
+    "difficulty": "easy",
+    "category": "links",
+    "solution": "<a href=\"../agenda.pdf\">June agenda (PDF)</a>",
+    "explanation": "The path moves up from june to events. The visible label prepares readers for a PDF."
+  },
+  {
+    "id": 15,
+    "title": "Mark a Schedule Change",
+    "description": "Show the original date of 3 May as deleted and the new date of 4 May 2027 as inserted, with a machine-readable replacement.",
+    "difficulty": "easy",
+    "category": "text",
+    "solution": "<p><del>3 May</del> <ins><time datetime=\"2027-05-04\">4 May 2027</time></ins></p>",
+    "explanation": "The del and ins elements describe the edit. The datetime value identifies the new date independently of how it is written."
+  },
+  {
+    "id": 16,
+    "title": "Repair a Nested Menu",
+    "description": "Place Tea and Juice inside the Drinks item of a menu. Keep Soup a separate main item.",
+    "difficulty": "easy",
+    "category": "lists",
+    "solution": "<ul>\n  <li>Drinks\n    <ul><li>Tea</li><li>Juice</li></ul>\n  </li>\n  <li>Soup</li>\n</ul>",
+    "explanation": "The sublist belongs inside the list item it describes. Closing Drinks after the inner list restores that relationship.",
+    "kind": "Debug",
+    "starter": "<ul>\n  <li>Drinks</li>\n  <ul><li>Tea</li><li>Juice</li></ul>\n  <li>Soup</li>\n</ul>"
+  },
+  {
+    "id": 17,
+    "title": "Publish a Product Glossary",
+    "description": "Pair SKU with Stock keeping unit and ETA with Estimated time of arrival using descriptive markup.",
+    "difficulty": "easy",
+    "category": "semantics",
+    "solution": "<dl>\n  <dt>SKU</dt><dd>Stock keeping unit</dd>\n  <dt>ETA</dt><dd>Estimated time of arrival</dd>\n</dl>",
+    "explanation": "Each dt supplies a term and its following dd gives the expansion."
+  },
+  {
+    "id": 18,
+    "title": "Name an Image Link",
+    "description": "Make the icon-only link announce the destination Account settings without adding a visible label.",
+    "difficulty": "easy",
+    "category": "accessibility",
+    "solution": "<a href=\"/account\"><img src=\"gear.svg\" alt=\"Account settings\"></a>",
+    "explanation": "An image that is the only child of a link can give it an accessible name through alt.",
+    "kind": "Debug",
+    "starter": "<a href=\"/account\"><img src=\"gear.svg\" alt=\"\"></a>"
+  },
+  {
+    "id": 19,
+    "title": "Unblock a Submit Button",
+    "description": "Enable the Save button immediately and keep the form submission method as POST.",
+    "difficulty": "medium",
+    "category": "forms",
+    "solution": "<form method=\"post\" action=\"/save\">\n  <button type=\"submit\">Save</button>\n</form>",
+    "explanation": "A boolean attribute takes effect whenever it is present. Removing disabled makes the button interactive.",
+    "kind": "Debug",
+    "starter": "<form method=\"post\" action=\"/save\">\n  <button type=\"submit\" disabled=\"false\">Save</button>\n</form>"
+  },
+  {
+    "id": 20,
+    "title": "Choose a Train Seat",
+    "description": "Build a GET search for /seats with an initially selected window position and a required count of one to six passengers.",
+    "difficulty": "medium",
+    "category": "forms",
+    "solution": "<form method=\"get\" action=\"/seats\">\n  <label>Position\n    <select name=\"position\">\n      <option value=\"aisle\">Aisle</option>\n      <option selected value=\"window\">Window</option>\n    </select>\n  </label>\n  <label>Passengers <input name=\"count\" type=\"number\" min=\"1\" max=\"6\" required></label>\n  <button>Find seats</button>\n</form>",
+    "explanation": "The selected option sets a default. The numeric control uses required and bounds to reject empty or out-of-range counts."
+  },
+  {
+    "id": 21,
+    "title": "Connect Feedback Labels",
+    "description": "Make each visible label focus the correct field and submit both fields under separate keys.",
+    "difficulty": "medium",
+    "category": "accessibility",
+    "solution": "<form method=\"post\" action=\"/feedback\">\n  <label for=\"subject\">Subject</label>\n  <input id=\"subject\" name=\"subject\">\n  <label for=\"message\">Message</label>\n  <textarea id=\"message\" name=\"message\"></textarea>\n  <button>Send</button>\n</form>",
+    "explanation": "Each for value targets a unique id. Each name supplies a key when sending the form.",
+    "kind": "Debug",
+    "starter": "<form method=\"post\" action=\"/feedback\">\n  <label for=\"item\">Subject</label>\n  <input id=\"item\">\n  <label for=\"item\">Message</label>\n  <textarea id=\"item\"></textarea>\n  <button>Send</button>\n</form>"
+  },
+  {
+    "id": 22,
+    "title": "Annotate a Weather Chart",
+    "description": "Create a figure for rain.png. Describe a rise from 10 to 30 mm and caption it June rainfall, West Park.",
+    "difficulty": "medium",
+    "category": "images",
+    "solution": "<figure>\n  <img src=\"rain.png\" alt=\"Rainfall rose from 10 to 30 mm\">\n  <figcaption>June rainfall, West Park</figcaption>\n</figure>",
+    "explanation": "The alternative conveys the trend. The caption gives the period and location to everyone."
+  },
+  {
+    "id": 23,
+    "title": "Build a Podcast Card",
+    "description": "Present a podcast titled Side Streets with a native player for episode.mp3, no automatic preload request, and a transcript link.",
+    "difficulty": "medium",
+    "category": "media",
+    "solution": "<article>\n  <h2>Side Streets</h2>\n  <audio controls preload=\"none\" src=\"episode.mp3\"></audio>\n  <a href=\"episode.html\">Read Side Streets transcript</a>\n</article>",
+    "explanation": "The controls provide playback actions. Preload none asks the browser to defer downloading audio. The transcript remains available outside the player."
+  },
+  {
+    "id": 24,
+    "title": "Report Storage Usage",
+    "description": "Show 6 GB used out of 8 GB as a labeled measurement with a warning threshold of 7 GB and a visible text summary.",
+    "difficulty": "medium",
+    "category": "semantics",
+    "solution": "<label>Disk usage\n  <meter min=\"0\" max=\"8\" high=\"7\" value=\"6\">6 of 8 GB</meter>\n</label>\n<p>6 GB of 8 GB used</p>",
+    "explanation": "The meter describes a quantity within bounds. The high attribute marks the upper region. The paragraph keeps the actual numbers visible."
+  },
+  {
+    "id": 25,
+    "title": "Separate Navigation Regions",
+    "description": "Mark up a site menu for Home and a page menu for #pricing. Give them distinct names and include the pricing target.",
+    "difficulty": "medium",
+    "category": "page structure",
+    "solution": "<nav aria-label=\"Site\"><a href=\"/\">Home</a></nav>\n<main>\n  <h1>Plans</h1>\n  <nav aria-label=\"On this page\"><a href=\"#pricing\">Pricing</a></nav>\n  <h2 id=\"pricing\">Pricing</h2>\n  <p>Starts at $5 per month.</p>\n</main>",
+    "explanation": "The two landmark labels identify their scope. The fragment and heading id match exactly."
+  },
+  {
+    "id": 26,
+    "title": "Offer Bilingual Captions",
+    "description": "Embed climb.mp4 with controls, default English captions and an optional Spanish caption track.",
+    "difficulty": "medium",
+    "category": "media",
+    "solution": "<video controls src=\"climb.mp4\">\n  <track kind=\"captions\" src=\"en.vtt\" srclang=\"en\" label=\"English\" default>\n  <track kind=\"captions\" src=\"es.vtt\" srclang=\"es\" label=\"Español\">\n</video>",
+    "explanation": "Each WebVTT file has its own language and visible label. Only English is marked as the default."
+  },
+  {
+    "id": 27,
+    "title": "Restore Script Dependencies",
+    "description": "A chart script must run after its data script and after the page has been parsed. Repair the loading order while allowing both files to download during parsing.",
+    "difficulty": "hard",
+    "category": "scripts",
+    "solution": "<script defer src=\"data.js\"></script>\n<script defer src=\"chart.js\"></script>",
+    "explanation": "These external classic scripts execute in document order with defer. Async could let chart.js run before its dependencies.",
+    "kind": "Debug",
+    "starter": "<script async src=\"chart.js\"></script>\n<script async src=\"data.js\"></script>"
+  },
+  {
+    "id": 28,
+    "title": "Group Quarterly Results",
+    "description": "Create a sales table with City as a two-row header and Quarter 1 spanning January and February. Show Pune with 12 and 18 and identify header scopes.",
+    "difficulty": "hard",
+    "category": "tables",
+    "solution": "<table>\n  <caption>Sales</caption>\n  <colgroup><col></colgroup>\n  <colgroup span=\"2\"></colgroup>\n  <thead>\n    <tr><th rowspan=\"2\" scope=\"col\">City</th>\n        <th colspan=\"2\" scope=\"colgroup\">Quarter 1</th></tr>\n    <tr><th scope=\"col\">January</th><th scope=\"col\">February</th></tr>\n  </thead>\n  <tbody><tr><th scope=\"row\">Pune</th><td>12</td><td>18</td></tr></tbody>\n</table>",
+    "explanation": "The two month columns form a group. The quarter header spans that group, and the City heading already occupies its slot on the second row."
+  },
+  {
+    "id": 29,
+    "title": "Fix a File Form",
+    "description": "Allow a learner to send a required PNG avatar as the field avatar to /profile. Repair the method, encoding and control.",
+    "difficulty": "hard",
+    "category": "forms",
+    "solution": "<form action=\"/profile\" method=\"post\" enctype=\"multipart/form-data\">\n  <label>Avatar <input type=\"file\" accept=\"image/png\" name=\"avatar\" required></label>\n  <button>Save</button>\n</form>",
+    "explanation": "File content requires multipart encoding here. Name supplies the field key and accept guides the picker. The server must verify the uploaded data.",
+    "kind": "Debug",
+    "starter": "<form action=\"/profile\" method=\"get\">\n  <label>Avatar <input type=\"file\"></label>\n  <button>Save</button>\n</form>"
+  },
+  {
+    "id": 30,
+    "title": "Draw an Accessible Route",
+    "description": "Draw a navy line from (5,25) to (95,25) in a 100 by 50 viewBox. Give it a programmatic title and a longer description of the route.",
+    "difficulty": "hard",
+    "category": "SVG",
+    "solution": "<svg viewBox=\"0 0 100 50\" width=\"200\" height=\"100\"\n     role=\"img\" aria-labelledby=\"route\" aria-describedby=\"journey\">\n  <title id=\"route\">Shuttle route</title>\n  <desc id=\"journey\">A direct ride from Central to City Hall.</desc>\n  <line x1=\"5\" y1=\"25\" x2=\"95\" y2=\"25\" stroke=\"navy\" stroke-width=\"2\" />\n</svg>",
+    "explanation": "The title names the route and desc explains what the line means. The viewBox scales both coordinates and stroke to the display size."
+  },
+  {
+    "id": 31,
+    "title": "Create a Confirmation Dialog",
+    "description": "Use a native modal dialog with Cancel and Confirm actions to update a status paragraph after it closes. Treat an Escape dismissal as cancellation.",
+    "difficulty": "hard",
+    "category": "interaction",
+    "solution": "<button id=\"ask\" type=\"button\">Reserve</button>\n<dialog id=\"choice\" aria-labelledby=\"heading\">\n  <h2 id=\"heading\">Reserve a seat?</h2>\n  <form method=\"dialog\">\n    <button value=\"no\">Cancel</button>\n    <button value=\"yes\">Confirm</button>\n  </form>\n</dialog>\n<p id=\"status\" role=\"status\"></p>\n<script>\n  const box = document.getElementById(\"choice\");\n  document.getElementById(\"ask\").onclick = () => {\n    box.returnValue = \"no\";\n    box.showModal();\n  };\n  box.onclose = () => {\n    document.getElementById(\"status\").textContent =\n      box.returnValue === \"yes\" ? \"Confirmed\" : \"Cancelled\";\n  };\n</script>",
+    "explanation": "A dialog form closes with the chosen button value. Resetting returnValue before every opening prevents Escape from reusing an earlier confirmation."
+  },
+  {
+    "id": 32,
+    "title": "Clone a Product Row",
+    "description": "Use a template containing a product name and price. Add Pen at 2 and Bag at 9 to a list without duplicating ids or inserting user data as HTML.",
+    "difficulty": "hard",
+    "category": "templates",
+    "solution": "<ul id=\"catalogue\"></ul>\n<template id=\"item\">\n  <li><strong></strong> — <span></span></li>\n</template>\n<script>\n  const template = document.getElementById(\"item\");\n  const list = document.getElementById(\"catalogue\");\n  for (const [name, price] of [[\"Pen\", 2], [\"Bag\", 9]]) {\n    const row = template.content.cloneNode(true);\n    row.querySelector(\"strong\").textContent = name;\n    row.querySelector(\"span\").textContent = \"$\" + price;\n    list.append(row);\n  }\n</script>",
+    "explanation": "A deep clone includes both child elements. Querying inside the new fragment fills only that row. Text assignments treat the values as plain data."
   }
 ]

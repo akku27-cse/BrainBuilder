@@ -1,396 +1,1234 @@
 {
     "C HOME": {
-      "section": "Basic",
-      "icon": "home",
-      "description": "Begin with a small C program, then work through variables, control flow, functions and memory. The final sections introduce files, structures and the standard library.",
-      "notes": "Try changing one value in an example. Predict the resulting output before compiling it and compare your prediction with what you see."
+        "section": "Basic",
+        "icon": "home",
+        "description": "Begin with a small C program, then work through variables, control flow, functions and memory. The final sections introduce files, structures and the standard library.",
+        "notes": "Try changing one value in an example. Predict the resulting output before compiling it and compare your prediction with what you see.",
+        "quiz": {
+            "statement": "The operator that multiplies two integers is ___.",
+            "answer": "*",
+            "distractors": [
+                "+",
+                "%"
+            ]
+        },
+        "question": "How could you check your understanding of a short C program before running it?",
+        "challenge": "Print how many pages you read in three days at six pages per day.",
+        "syntax": "printf(\"%d\\n\", expression);",
+        "example": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d\\n\", 3 * 6);\n    return 0;\n}",
+        "output": "18",
+        "explanation": "The multiplication operator combines three days and six pages per day. printf displays the product as an integer.",
+        "difficulty": "easy",
+        "prediction": "How many pages does this calculation print?"
     },
     "C Intro": {
-      "section": "Basic",
-      "icon": "information",
-      "description": "C is a procedural language developed by Dennis Ritchie at Bell Labs in the early 1970s. Programmers use it for operating systems, embedded devices and libraries.",
-      "explanation": "A compiler translates a source file into object code. A linker combines the object files and any required libraries into an executable.",
-      "notes": "C gives you control over memory and data layout. You are responsible for checking array bounds and releasing storage you allocate."
+        "section": "Basic",
+        "icon": "information",
+        "description": "C is a procedural language developed by Dennis Ritchie at Bell Labs in the early 1970s. Programmers use it for operating systems, embedded devices and libraries.",
+        "explanation": "A compiler translates a source file into object code. A linker combines the object files and any required libraries into an executable. The puts function writes a string followed by a newline.",
+        "notes": "C gives you control over memory and data layout. You are responsible for checking array bounds and releasing storage you allocate.",
+        "quiz": {
+            "statement": "The ___ combines object files into an executable.",
+            "answer": "linker",
+            "distractors": [
+                "preprocessor",
+                "editor"
+            ]
+        },
+        "question": "Which steps turn C source code into an executable?",
+        "challenge": "Build a two-line sign with puts.",
+        "syntax": "puts(\"text\");",
+        "example": "#include <stdio.h>\n\nint main(void) {\n    puts(\"Welcome\");\n    puts(\"Open today\");\n    return 0;\n}",
+        "output": "Welcome\nOpen today",
+        "difficulty": "easy",
+        "prediction": "Which lines do the two calls to puts produce?"
     },
     "C Get Started": {
-      "section": "Basic",
-      "icon": "rocket-launch",
-      "description": "To start programming in C, you'll need a C compiler installed on your computer. Popular compilers include GCC (GNU Compiler Collection), Clang, and Microsoft Visual C++.",
-      "syntax": "gcc program.c -o program\n./program",
-      "example": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello World!\");\n    return 0;\n}",
-      "output": "Hello World!",
-      "explanation": "1. Write your code in a file with .c extension\n2. Compile with a C compiler\n3. Run the executable\n4. See the output",
-      "notes": "Save the example as program.c. The commands shown use GCC in a Unix-like shell. In Windows PowerShell the executable is usually run as .\\program.exe."
+        "section": "Basic",
+        "icon": "rocket-launch",
+        "description": "To start programming in C, you'll need a C compiler installed on your computer. Popular compilers include GCC (GNU Compiler Collection), Clang, and Microsoft Visual C++.",
+        "syntax": "gcc program.c -o program\n./program",
+        "example": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello World!\");\n    return 0;\n}",
+        "output": "Hello World!",
+        "explanation": "1. Write your code in a file with .c extension\n2. Compile with a C compiler\n3. Run the executable\n4. See the output",
+        "notes": "Save the example as program.c. The commands shown use GCC in a Unix-like shell. In Windows PowerShell the executable is usually run as .\\program.exe.",
+        "quiz": {
+            "statement": "With GCC, the flag ___ specifies the output filename.",
+            "answer": "-o",
+            "distractors": [
+                "-c",
+                "-E"
+            ]
+        },
+        "question": "What steps turn program.c into a program you can run from the shell?",
+        "challenge": "Compile a C program that greets the world using GCC.",
+        "difficulty": "easy",
+        "prediction": "What appears in the terminal after compilation and execution?"
     },
     "C Syntax": {
-      "section": "Basic",
-      "icon": "code-braces",
-      "description": "A C source file can contain declarations, function definitions and directives such as #include. Braces group statements and a semicolon ends a statement such as a call to printf.",
-      "syntax": "#include <stdio.h>\n\nint main(void) {\n   // code goes here\n   return 0;\n}",
-      "example": "#include <stdio.h>\n\nint main(void) {\n   printf(\"Hello, World!\");\n   return 0;\n}",
-      "output": "Hello, World!",
-      "explanation": "The stdio.h header declares printf. In a hosted C program execution enters main, which writes a greeting. Returning zero signals successful completion to the calling environment.",
-      "notes": "Write int main(void) when main takes no arguments."
+        "section": "Basic",
+        "icon": "code-braces",
+        "description": "A C source file can contain declarations, function definitions and directives such as #include. Braces group statements and a semicolon ends a statement such as a call to printf.",
+        "syntax": "#include <stdio.h>\n\nint main(void) {\n   // code goes here\n   return 0;\n}",
+        "example": "#include <stdio.h>\n\nint main(void) {\n   printf(\"Hello, World!\");\n   return 0;\n}",
+        "output": "Hello, World!",
+        "explanation": "The stdio.h header declares printf. In a hosted C program execution enters main, which writes a greeting. Returning zero signals successful completion to the calling environment.",
+        "notes": "Write int main(void) when main takes no arguments.",
+        "quiz": {
+            "statement": "A call to printf used as a statement ends with ___.",
+            "answer": ";",
+            "distractors": [
+                ":",
+                ","
+            ]
+        },
+        "question": "Where does execution enter a hosted C program, and what does returning zero signal?",
+        "challenge": "Print a greeting from a main function that explicitly takes no arguments.",
+        "difficulty": "easy",
+        "prediction": "Which punctuation appears in the printed greeting?"
     },
     "C Output": {
-      "section": "Basic",
-      "icon": "console",
-      "description": "In C programming, output refers to data produced by the program and displayed to the user, typically on the screen. The standard output function in C is printf().",
-      "syntax": "printf(\"format string\", arguments);",
-      "example": "#include <stdio.h>\n\nint main() {\n    printf(\"Welcome to C programming!\");\n    return 0;\n}",
-      "output": "Welcome to C programming!",
-      "explanation": "1. printf() is declared in stdio.h\n2. It prints the formatted string to stdout\n3. Format specifiers like %d, %f, %c can be used to print variables\n4. \\n is used for new line",
-      "notes": "Always include stdio.h for input/output functions."
+        "section": "Basic",
+        "icon": "console",
+        "description": "In C programming, output refers to data produced by the program and displayed to the user, typically on the screen. The standard output function in C is printf().",
+        "syntax": "printf(\"format string\", arguments);",
+        "example": "#include <stdio.h>\n\nint main() {\n    printf(\"Welcome to C programming!\");\n    return 0;\n}",
+        "output": "Welcome to C programming!",
+        "explanation": "1. printf() is declared in stdio.h\n2. It prints the formatted string to stdout\n3. Format specifiers like %d, %f, %c can be used to print variables\n4. \\n is used for new line",
+        "notes": "Always include stdio.h for input/output functions.",
+        "quiz": {
+            "statement": "The printf conversion for a decimal int is ___.",
+            "answer": "%d",
+            "distractors": [
+                "%s",
+                "%f"
+            ]
+        },
+        "question": "How do you format integers and floating-point values in printf?",
+        "challenge": "Print a welcome message with printf.",
+        "difficulty": "easy",
+        "prediction": "What text does the program send to standard output?"
     },
     "C Comments": {
-      "section": "Basic",
-      "icon": "comment-text",
-      "description": "Comments in C are explanatory statements that you can include in the code to make it more readable. Comments are ignored by the compiler.",
-      "syntax": "// Single-line comment\n\n/* Multi-line\n   comment */",
-      "example": "#include <stdio.h>\n\n/* This is a multi-line\n   comment explaining the program */\nint main() {\n    // This is a single-line comment\n    printf(\"Hello World!\");\n    return 0;\n}",
-      "output": "Hello World!",
-      "explanation": "1. Single-line comments start with //\n2. Multi-line comments are between /* and */\n3. Comments are ignored during compilation\n4. Good for documenting code",
-      "notes": "Use comments to explain complex logic, but don't over-comment obvious code."
+        "section": "Basic",
+        "icon": "comment-text",
+        "description": "Comments in C are explanatory statements that you can include in the code to make it more readable. Comments are ignored by the compiler.",
+        "syntax": "// Single-line comment\n\n/* Multi-line\n   comment */",
+        "example": "#include <stdio.h>\n\n/* This is a multi-line\n   comment explaining the program */\nint main() {\n    // This is a single-line comment\n    printf(\"Hello World!\");\n    return 0;\n}",
+        "output": "Hello World!",
+        "explanation": "1. Single-line comments start with //\n2. Multi-line comments are between /* and */\n3. Comments are ignored during compilation\n4. Good for documenting code",
+        "notes": "Use comments to explain complex logic, but don't over-comment obvious code.",
+        "quiz": {
+            "statement": "A C block comment ends with ___.",
+            "answer": "*/",
+            "distractors": [
+                "//",
+                "-->"
+            ]
+        },
+        "question": "How do line comments and block comments affect compilation?",
+        "challenge": "Document a greeting program with both block and line comments.",
+        "difficulty": "easy",
+        "prediction": "Which parts of the source appear on screen?"
     },
     "C Variables": {
-      "section": "Basic",
-      "icon": "variable",
-      "description": "Variables are containers for storing data values. In C, there are different types of variables (defined with different keywords), for example: int, float, char, etc.",
-      "syntax": "type variableName = value;",
-      "example": "#include <stdio.h>\n\nint main(void) {\n    int myNum = 15;\n    float myFloat = 5.99f;\n    char myLetter = 'D';\n    printf(\"%d %.2f %c\\n\", myNum, myFloat, myLetter);\n    return 0;\n}",
-      "output": "15 5.99 D",
-      "explanation": "1. int stores integers (whole numbers)\n2. float stores floating point numbers (with decimals)\n3. char stores single characters\n\nVariables must be declared before use.",
-      "notes": "You can also declare a variable without assigning a value, and assign the value later."
+        "section": "Basic",
+        "icon": "variable",
+        "description": "Variables are containers for storing data values. In C, there are different types of variables (defined with different keywords), for example: int, float, char, etc.",
+        "syntax": "type variableName = value;",
+        "example": "#include <stdio.h>\n\nint main(void) {\n    int myNum = 15;\n    float myFloat = 5.99f;\n    char myLetter = 'D';\n    printf(\"%d %.2f %c\\n\", myNum, myFloat, myLetter);\n    return 0;\n}",
+        "output": "15 5.99 D",
+        "explanation": "1. int stores integers (whole numbers)\n2. float stores floating point numbers (with decimals)\n3. char stores single characters\n\nVariables must be declared before use.",
+        "notes": "You can also declare a variable without assigning a value, and assign the value later.",
+        "quiz": {
+            "statement": "In a declaration for a single character, the standard character type is ___.",
+            "answer": "char",
+            "distractors": [
+                "double",
+                "float"
+            ]
+        },
+        "question": "When must a variable be declared and how do you choose a type?",
+        "challenge": "Print an integer, a price with two decimal places and a letter on one line.",
+        "difficulty": "easy",
+        "prediction": "How are the three values formatted on the same line?"
     },
     "C Data Types": {
-      "section": "Basic",
-      "icon": "database",
-      "description": "Data types in C specify the type of data that a variable can store. The basic data types in C are int, float, double, and char.",
-      "syntax": "int myNum = 5;\nfloat myFloat = 5.99;\ndouble myDouble = 9.98;\nchar myLetter = 'D';",
-      "example": "#include <stdio.h>\n\nint main() {\n    int integer = 5;\n    float floating = 3.14;\n    char character = 'A';\n    \n    printf(\"%d\\n%f\\n%c\", integer, floating, character);\n    return 0;\n}",
-      "output": "5\n3.140000\nA",
-      "explanation": "Basic data types:\n1. int - whole numbers\n2. float - single precision floating point\n3. double - double precision floating point\n4. char - single character",
-      "notes": "The size of these types may vary depending on the system architecture."
+        "section": "Basic",
+        "icon": "database",
+        "description": "Data types in C specify the type of data that a variable can store. The basic data types in C are int, float, double, and char.",
+        "syntax": "int myNum = 5;\nfloat myFloat = 5.99;\ndouble myDouble = 9.98;\nchar myLetter = 'D';",
+        "example": "#include <stdio.h>\n\nint main() {\n    int integer = 5;\n    float floating = 3.14;\n    char character = 'A';\n    \n    printf(\"%d\\n%f\\n%c\", integer, floating, character);\n    return 0;\n}",
+        "output": "5\n3.140000\nA",
+        "explanation": "Basic data types:\n1. int - whole numbers\n2. float - single precision floating point\n3. double - double precision floating point\n4. char - single character",
+        "notes": "The size of these types may vary depending on the system architecture.",
+        "quiz": {
+            "statement": "The usual double-precision floating type is ___.",
+            "answer": "double",
+            "distractors": [
+                "float",
+                "long int"
+            ]
+        },
+        "question": "Which basic C types represent whole numbers, decimals and characters?",
+        "challenge": "Display a whole number, a decimal and a character on separate lines.",
+        "difficulty": "easy",
+        "prediction": "How many fractional digits appear in the middle line?"
     },
     "C Constants": {
-      "section": "Basic",
-      "icon": "lock",
-      "description": "A literal such as 7 spells out a value in source code. A const declaration gives a read-only object a type and a name. A macro defined with #define substitutes tokens before compilation.",
-      "syntax": "const type VARIABLE_NAME = value;\n#define CONSTANT_NAME value",
-      "example": "#include <stdio.h>\n#define PI 3.14159\n\nint main() {\n    const int DAYS = 7;\n    printf(\"Value of PI: %f\\n\", PI);\n    printf(\"Days in week: %d\", DAYS);\n    return 0;\n}",
-      "output": "Value of PI: 3.141590\nDays in week: 7",
-      "explanation": "1. const keyword creates read-only variables\n2. #define creates macro constants\n3. Constants cannot be changed after definition\n4. Conventionally written in uppercase",
-      "notes": "Use constants for values that shouldn't change, like mathematical constants or configuration values."
+        "section": "Basic",
+        "icon": "lock",
+        "description": "A literal such as 7 spells out a value in source code. A const declaration gives a read-only object a type and a name. A macro defined with #define substitutes tokens before compilation.",
+        "syntax": "const type VARIABLE_NAME = value;\n#define CONSTANT_NAME value",
+        "example": "#include <stdio.h>\n#define PI 3.14159\n\nint main() {\n    const int DAYS = 7;\n    printf(\"Value of PI: %f\\n\", PI);\n    printf(\"Days in week: %d\", DAYS);\n    return 0;\n}",
+        "output": "Value of PI: 3.141590\nDays in week: 7",
+        "explanation": "1. const keyword creates read-only variables\n2. #define creates macro constants\n3. Constants cannot be changed after definition\n4. Conventionally written in uppercase",
+        "notes": "Use constants for values that shouldn't change, like mathematical constants or configuration values.",
+        "quiz": {
+            "statement": "A preprocessor constant is introduced with ___.",
+            "answer": "#define",
+            "distractors": [
+                "#include",
+                "const int"
+            ]
+        },
+        "question": "How does a const object differ from a macro constant?",
+        "challenge": "Use a macro for pi and a read-only integer for the days in a week.",
+        "difficulty": "easy",
+        "prediction": "What values do the macro and the read-only object supply?"
+    },
+    "C Preprocessor and Macros": {
+        "section": "Basic",
+        "icon": "code-braces",
+        "description": "Preprocessor directives can define replacement text or choose which source lines reach the compiler. A line beginning with #define gives a name to a token sequence.",
+        "syntax": "#define NAME replacement\n#if condition\n/* included statements */\n#endif",
+        "example": "#include <stdio.h>\n\n#define SEATS 4\n#define SHOW_TOTAL 1\n\nint main(void) {\n#if SHOW_TOTAL\n    printf(\"%d seats\\n\", 3 * SEATS);\n#else\n    puts(\"No total requested\");\n#endif\n    return 0;\n}",
+        "output": "12 seats",
+        "explanation": "The preprocessor expands SHOW_TOTAL to 1, so it keeps the first branch and removes the other. Expanding SEATS makes the expression 3 * 4.",
+        "notes": "Use parentheses around arithmetic replacements, as in #define BLOCK (2 + 2), so a surrounding operator cannot change their grouping.",
+        "quiz": {
+            "statement": "The directive that defines an object-like macro is ___.",
+            "answer": "#define",
+            "distractors": [
+                "#include",
+                "#if"
+            ]
+        },
+        "question": "When does a #if directive choose which branch of source code to include?",
+        "challenge": "Define four seats per row and use a preprocessing switch to print the total for three rows.",
+        "difficulty": "medium",
+        "prediction": "What number of seats does the expanded expression produce?"
     },
     "C Operators": {
-      "section": "Basic",
-      "icon": "calculator-variant",
-      "description": "Operators in C are symbols that tell the compiler to perform specific mathematical or logical operations. C has a rich set of operators including arithmetic, relational, logical, bitwise, and more.",
-      "syntax": "result = operand1 operator operand2;",
-      "example": "#include <stdio.h>\n\nint main() {\n    int a = 10, b = 20;\n    printf(\"Sum: %d\\n\", a + b);\n    printf(\"Comparison: %d\", a > b);\n    return 0;\n}",
-      "output": "Sum: 30\nComparison: 0",
-      "explanation": "Main operator types:\n1. Arithmetic: +, -, *, /, %\n2. Relational: ==, !=, >, <, >=, <=\n3. Logical: &&, ||, !\n4. Assignment: =, +=, -=, etc.\n5. Bitwise: &, |, ^, ~, <<, >>",
-      "notes": "Precedence and associativity determine how an expression groups its operands. For example, a + b * c groups as a + (b * c). Operand evaluation order is a separate rule."
+        "section": "Basic",
+        "icon": "calculator-variant",
+        "description": "Operators in C are symbols that tell the compiler to perform specific mathematical or logical operations. C has a rich set of operators including arithmetic, relational, logical, bitwise, and more.",
+        "syntax": "result = operand1 operator operand2;",
+        "example": "#include <stdio.h>\n\nint main() {\n    int a = 10, b = 20;\n    printf(\"Sum: %d\\n\", a + b);\n    printf(\"Comparison: %d\", a > b);\n    return 0;\n}",
+        "output": "Sum: 30\nComparison: 0",
+        "explanation": "Main operator types:\n1. Arithmetic: +, -, *, /, %\n2. Relational: ==, !=, >, <, >=, <=\n3. Logical: &&, ||, !\n4. Assignment: =, +=, -=, etc.\n5. Bitwise: &, |, ^, ~, <<, >>",
+        "notes": "Precedence and associativity determine how an expression groups its operands. For example, a + b * c groups as a + (b * c). Operand evaluation order is a separate rule.",
+        "quiz": {
+            "statement": "With integer operands, 17 ___ 5 gives the remainder 2.",
+            "answer": "%",
+            "distractors": [
+                "/",
+                "*"
+            ]
+        },
+        "question": "How does precedence group the operands of a + b * c?",
+        "challenge": "Print the sum of 10 and 20, then the result of comparing the first with the second using greater-than.",
+        "difficulty": "easy",
+        "prediction": "What are the results of the addition and comparison?"
+    },
+    "C Type Conversion and Casting": {
+        "section": "Basic",
+        "icon": "swap-horizontal",
+        "description": "Arithmetic can convert operands implicitly. An explicit cast requests a conversion before an operation takes place.",
+        "syntax": "(double)numerator / denominator",
+        "example": "#include <stdio.h>\n\nint main(void) {\n    int pages = 7;\n    int days = 2;\n    printf(\"%d\\n\", pages / days);\n    printf(\"%.1f\\n\", (double)pages / days);\n    return 0;\n}",
+        "output": "3\n3.5",
+        "explanation": "The first division uses two integers and drops the fractional part. The cast in the second expression converts 7 to double, so days also converts to double before division.",
+        "notes": "Casting the result of integer division afterward would give 3.0. Check that a divisor is nonzero before dividing.",
+        "quiz": {
+            "statement": "When both operands are int, the C expression 7 / 2 evaluates to ___.",
+            "answer": "3",
+            "distractors": [
+                "3.5",
+                "4"
+            ]
+        },
+        "question": "Why does casting one operand before division give a different result from casting the quotient afterward?",
+        "challenge": "Divide seven pages over two days and print both the integer and fractional rates.",
+        "difficulty": "easy",
+        "prediction": "How do the two division results differ?"
+    },
+    "C Bitwise Operators and Flags": {
+        "section": "Basic",
+        "icon": "numeric",
+        "description": "Pack independent yes-or-no settings into separate bits of an unsigned integer. A mask selects the bit to inspect or change.",
+        "syntax": "flags |= mask;\nflags &= ~mask;\nflags ^= mask;\n(flags & mask) != 0",
+        "example": "#include <stdio.h>\n\nint main(void) {\n    const unsigned int bold = 1u << 0;\n    const unsigned int italic = 1u << 1;\n    unsigned int flags = 0u;\n    flags |= bold | italic;\n    flags &= ~bold;\n    printf(\"Bold %d\\n\", (flags & bold) != 0u);\n    printf(\"Italic %d\\n\", (flags & italic) != 0u);\n    return 0;\n}",
+        "output": "Bold 0\nItalic 1",
+        "explanation": "The two shifts select different bits. OR sets both. The complement of bold has every bit set except the first, so AND clears bold and preserves italic. A nonzero masked result means the option is on.",
+        "notes": "Use unsigned operands for masks. XOR with a mask toggles its bits. Keep the shift count below the width of the promoted left operand.",
+        "quiz": {
+            "statement": "For a nonzero unsigned mask, the operation ___ sets every selected bit and leaves the others unchanged.",
+            "answer": "flags |= mask",
+            "distractors": [
+                "flags ^= mask",
+                "flags &= ~mask"
+            ]
+        },
+        "question": "How can you clear a bit flag while preserving the other settings?",
+        "challenge": "Turn bold and italic on, clear bold and print each setting as 0 or 1.",
+        "difficulty": "medium",
+        "prediction": "Which of the two flags is still set at the end?"
     },
     "C Booleans": {
-      "section": "Basic",
-      "icon": "check-circle",
-      "description": "In C, boolean values are represented using integers, where 0 is false and any non-zero value is true. C99 introduced the _Bool type and stdbool.h header for true/false support.",
-      "syntax": "#include <stdbool.h>\nbool variable = true;",
-      "example": "#include <stdio.h>\n#include <stdbool.h>\n\nint main() {\n    bool isTrue = true;\n    bool isFalse = false;\n    \n    printf(\"%d %d\", isTrue, isFalse);\n    return 0;\n}",
-      "output": "1 0",
-      "explanation": "1. Before C99, integers were used (0 = false, non-zero = true)\n2. stdbool.h defines bool, true, and false\n3. Logical operators return boolean values\n4. Conditionals evaluate boolean expressions",
-      "notes": "For maximum compatibility, include stdbool.h when working with booleans."
+        "section": "Basic",
+        "icon": "check-circle",
+        "description": "In C, boolean values are represented using integers, where 0 is false and any non-zero value is true. C99 introduced the _Bool type and stdbool.h header for true/false support.",
+        "syntax": "#include <stdbool.h>\nbool variable = true;",
+        "example": "#include <stdio.h>\n#include <stdbool.h>\n\nint main() {\n    bool isTrue = true;\n    bool isFalse = false;\n    \n    printf(\"%d %d\", isTrue, isFalse);\n    return 0;\n}",
+        "output": "1 0",
+        "explanation": "1. Before C99, integers were used (0 = false, non-zero = true)\n2. stdbool.h defines bool, true, and false\n3. Logical operators return boolean values\n4. Conditionals evaluate boolean expressions",
+        "notes": "For maximum compatibility, include stdbool.h when working with booleans.",
+        "quiz": {
+            "statement": "In a C condition, the integer -1 counts as ___.",
+            "answer": "true",
+            "distractors": [
+                "false",
+                "a syntax error"
+            ]
+        },
+        "question": "Which integer values count as true in a C condition?",
+        "challenge": "Display the integer representations of true and false using stdbool.h.",
+        "difficulty": "easy",
+        "prediction": "Which integers represent the two boolean values?"
     },
     "C User Input": {
-      "section": "Basic",
-      "icon": "keyboard",
-      "description": "In C programming, scanf() is the standard function to get input from the user via keyboard. It reads formatted input from stdin (standard input).",
-      "syntax": "scanf(\"format string\", &variable);",
-      "example": "#include <stdio.h>\n\nint main() {\n    int age;\n    printf(\"Enter your age: \");\n    if (scanf(\"%d\", &age) != 1) return 1;\n    printf(\"You are %d years old.\", age);\n    return 0;\n}",
-      "output": "Enter your age: 25\nYou are 25 years old.",
-      "explanation": "The %d conversion expects a pointer to an int. Passing &age lets scanf store its result in age. The return value counts successful assignments, so this example stops if it cannot read a number.",
-      "notes": "When reading a word into char name[20], use scanf(\"%19s\", name) to leave space for the final null character."
+        "section": "Basic",
+        "icon": "keyboard",
+        "description": "In C programming, scanf() is the standard function to get input from the user via keyboard. It reads formatted input from stdin (standard input).",
+        "syntax": "scanf(\"format string\", &variable);",
+        "example": "#include <stdio.h>\n\nint main() {\n    int age;\n    printf(\"Enter your age: \");\n    if (scanf(\"%d\", &age) != 1) return 1;\n    printf(\"You are %d years old.\", age);\n    return 0;\n}",
+        "output": "Enter your age: 25\nYou are 25 years old.",
+        "explanation": "The %d conversion expects a pointer to an int. Passing &age lets scanf store its result in age. The return value counts successful assignments, so this example stops if it cannot read a number.",
+        "notes": "When reading a word into char name[20], use scanf(\"%19s\", name) to leave space for the final null character.",
+        "quiz": {
+            "statement": "Reading an int age with scanf and %d requires the argument ___.",
+            "answer": "&age",
+            "distractors": [
+                "age",
+                "*age"
+            ]
+        },
+        "question": "Why should you check the value returned by scanf before using the input?",
+        "challenge": "Read an age, reject invalid input and print a sentence. Try entering 25.",
+        "difficulty": "easy",
+        "prediction": "What happens when the user types 25 and presses Enter?"
     },
     "C Memory Address": {
-      "section": "Basic",
-      "icon": "memory",
-      "description": "In C, each variable is stored at a unique memory address. The address-of operator (&) can be used to get the memory address of a variable, which is essential for pointers.",
-      "syntax": "&variable",
-      "example": "#include <stdio.h>\n\nint main() {\n    int num = 42;\n    printf(\"Value: %d\\n\", num);\n    printf(\"Memory address: %p\", (void *)&num);\n    return 0;\n}",
-      "output": "Value: 42\nMemory address: 0x7ffd4f3a5a4c",
-      "explanation": "1. Every variable has a memory address\n2. & operator returns the address\n3. %p is the format specifier for pointers/addresses\n4. Addresses are typically in hexadecimal",
-      "notes": "Pass a void pointer to printf for %p. The address shown here is only an example and may change between runs."
+        "section": "Basic",
+        "icon": "memory",
+        "description": "For an addressable object such as the local integer below, the address-of operator (&) produces a pointer to that object.",
+        "syntax": "&variable",
+        "example": "#include <stdio.h>\n\nint main() {\n    int num = 42;\n    printf(\"Value: %d\\n\", num);\n    printf(\"Memory address: %p\", (void *)&num);\n    return 0;\n}",
+        "output": "Value: 42\nMemory address: <address varies by run>",
+        "explanation": "Use &num for the address and convert it to void * for the %p conversion. The displayed form depends on the implementation.",
+        "notes": "Pass a void pointer to printf for %p. The address shown here is only an example and may change between runs.",
+        "quiz": {
+            "statement": "A printf conversion for a void pointer uses ___.",
+            "answer": "%p",
+            "distractors": [
+                "%u",
+                "%d"
+            ]
+        },
+        "question": "How do you obtain and print an object address portably?",
+        "challenge": "Display 42 and its memory address. The exact address varies.",
+        "difficulty": "easy",
+        "prediction": "Which part of the output can change between runs?"
     },
     "C If...Else": {
-      "section": "Control Flow",
+        "section": "Control Flow",
         "icon": "code-braces",
         "description": "The if...else statement in C is used to perform conditional operations based on whether an expression evaluates to true or false.",
         "syntax": "if (condition) {\n    // code if condition is true\n} else {\n    // code if condition is false\n}",
         "example": "#include <stdio.h>\n\nint main() {\n    int num = 10;\n    if (num > 0) {\n        printf(\"Positive number\");\n    } else {\n        printf(\"Non-positive number\");\n    }\n    return 0;\n}",
         "output": "Positive number",
         "explanation": "1. if checks the condition\n2. If condition is true, executes first block\n3. else executes if condition is false\n4. You can add else if for multiple conditions",
-        "notes": "Always use braces {} to clearly define the blocks, even for single-line statements."
-      },
-      "C Switch": {
-      "section": "Control Flow",
+        "notes": "Always use braces {} to clearly define the blocks, even for single-line statements.",
+        "quiz": {
+            "statement": "When an if condition is zero, control takes the ___ branch if present.",
+            "answer": "else",
+            "distractors": [
+                "then",
+                "case"
+            ]
+        },
+        "question": "How does an if statement choose a block?",
+        "challenge": "Classify 10 as positive or non-positive with an if statement.",
+        "difficulty": "easy",
+        "prediction": "Which branch runs for the given value?"
+    },
+    "C Switch": {
+        "section": "Control Flow",
         "icon": "swap-vertical",
         "description": "The switch statement in C is used to execute one block of code among many options, based on the value of an expression.",
         "syntax": "switch(expression) {\n    case value1:\n        // code\n        break;\n    case value2:\n        // code\n        break;\n    default:\n        // default code\n}",
         "example": "#include <stdio.h>\n\nint main() {\n    int day = 3;\n    switch (day) {\n        case 1:\n            printf(\"Monday\");\n            break;\n        case 2:\n            printf(\"Tuesday\");\n            break;\n        case 3:\n            printf(\"Wednesday\");\n            break;\n        default:\n            printf(\"Another day\");\n    }\n    return 0;\n}",
         "output": "Wednesday",
         "explanation": "1. switch evaluates the expression\n2. case matches a constant value\n3. break stops the execution\n4. default executes if no case matches",
-        "notes": "Always use break to avoid fall-through unless intentional."
-      },
-      "C While Loop": {
-      "section": "Control Flow",
+        "notes": "Always use break to avoid fall-through unless intentional.",
+        "quiz": {
+            "statement": "When no case matches, switch can jump to ___.",
+            "answer": "default",
+            "distractors": [
+                "continue",
+                "otherwise"
+            ]
+        },
+        "question": "How do default and break affect execution in a switch?",
+        "challenge": "Translate 1, 2 and 3 to weekday names with a fallback. Try 3.",
+        "difficulty": "easy",
+        "prediction": "Which weekday does the selected case print?"
+    },
+    "C While Loop": {
+        "section": "Control Flow",
         "icon": "reload",
         "description": "The while loop in C is used to repeat a block of code as long as a specified condition is true.",
         "syntax": "while (condition) {\n    // code to execute\n}",
         "example": "#include <stdio.h>\n\nint main() {\n    int i = 1;\n    while (i <= 5) {\n        printf(\"%d\\n\", i);\n        i++;\n    }\n    return 0;\n}",
         "output": "1\n2\n3\n4\n5",
         "explanation": "1. Checks condition before each iteration\n2. Executes code block if true\n3. Loop ends when condition becomes false",
-        "notes": "Ensure the loop updates the condition to prevent infinite loops."
-      },
-      "C For Loop": {
-      "section": "Control Flow",
+        "notes": "Ensure the loop updates the condition to prevent infinite loops.",
+        "quiz": {
+            "statement": "A while loop with an initially false condition executes its body ___ times.",
+            "answer": "zero",
+            "distractors": [
+                "one",
+                "infinitely many"
+            ]
+        },
+        "question": "Why can a while loop run forever or never run at all?",
+        "challenge": "Use a while loop to print 1 through 5.",
+        "difficulty": "easy",
+        "prediction": "Which values does this while loop print?"
+    },
+    "C Do While Loop": {
+        "section": "Control Flow",
+        "icon": "repeat",
+        "description": "A do-while loop checks its condition after the body, so it always performs one iteration before deciding whether to repeat.",
+        "syntax": "do {\n    /* work */\n} while (condition);",
+        "example": "#include <stdio.h>\n\nint main(void) {\n    int tickets = 7;\n    do {\n        int batch = tickets > 3 ? 3 : tickets;\n        printf(\"Issued %d\\n\", batch);\n        tickets -= batch;\n    } while (tickets > 0);\n    return 0;\n}",
+        "output": "Issued 3\nIssued 3\nIssued 1",
+        "explanation": "Each iteration takes up to three tickets. The final iteration issues one and reduces the remaining count to zero. The condition then becomes false.",
+        "notes": "Include the semicolon after the closing parenthesis. Prefer a while loop when an empty starting batch should do no work.",
+        "quiz": {
+            "statement": "With a false condition and no jump statements, a do-while body executes ___.",
+            "answer": "once",
+            "distractors": [
+                "zero times",
+                "twice"
+            ]
+        },
+        "question": "When does a do-while loop evaluate its condition relative to its body?",
+        "challenge": "Issue seven tickets in batches of up to three using a loop that checks the remaining count after each batch.",
+        "difficulty": "easy",
+        "prediction": "How many items are issued on each pass?"
+    },
+    "C For Loop": {
+        "section": "Control Flow",
         "icon": "repeat-once",
         "description": "The for loop in C provides a concise way of writing the loop structure, with initialization, condition, and increment in one line.",
         "syntax": "for (initialization; condition; increment) {\n    // code to execute\n}",
         "example": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}",
         "output": "1\n2\n3\n4\n5",
         "explanation": "1. Initialization: sets loop counter\n2. Condition: checked before each iteration\n3. Increment: updates loop counter\n4. Code block runs as long as condition is true",
-        "notes": "Use for loop when the number of iterations is known beforehand."
-      },
-      "C Break/Continue": {
-      "section": "Control Flow",
+        "notes": "Use for loop when the number of iterations is known beforehand.",
+        "quiz": {
+            "statement": "In for (int i = 0; i < 4; ++i), the last value printed by printf(\"%d\", i) in the body is ___.",
+            "answer": "3",
+            "distractors": [
+                "4",
+                "5"
+            ]
+        },
+        "question": "When are the three parts of a for header evaluated?",
+        "challenge": "Count from 1 through 5 with a for loop.",
+        "difficulty": "easy",
+        "prediction": "What are the first and last values printed?"
+    },
+    "C Break/Continue": {
+        "section": "Control Flow",
         "icon": "exit-run",
         "description": "The break and continue statements are used to alter the flow of loops. break exits the loop, while continue skips the current iteration.",
         "syntax": "break;\ncontinue;",
         "example": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 3) continue;\n        if (i == 5) break;\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}",
         "output": "1\n2\n4",
         "explanation": "1. break exits the loop entirely\n2. continue skips the rest of current loop and goes to next iteration\n3. Useful for loop control based on conditions",
-        "notes": "Avoid overusing break/continue as it can make loops harder to understand."
-      },
-      "C Arrays": {
-      "section": "Data Structures",
-    "icon": "code-array",
-    "description": "Arrays in C are used to store multiple values of the same type in a single variable. Instead of declaring separate variables for each value, you can use an array to group related data.",
-    "syntax": "type arrayName[size];",
-    "example": "#include <stdio.h>\n\nint main() {\n    int numbers[5] = {1, 2, 3, 4, 5};\n    printf(\"First element: %d\", numbers[0]);\n    return 0;\n}",
-    "output": "First element: 1",
-    "explanation": "1. Arrays hold elements of the same data type\n2. Indexing starts from 0 (e.g., first element is array[0])\n3. Fixed size defined at declaration\n4. Access elements using indices",
-    "notes": "An array of length n has valid indices from 0 through n - 1. At block scope some C compilers also support variable-length arrays whose length is chosen at run time."
-  },
-  "C Strings": {
-      "section": "Data Structures",
-    "icon": "format-letter-case",
-    "description": "Strings in C are arrays of characters terminated by a null character ('\\0'). They are used to store and manipulate text.",
-    "syntax": "char stringName[] = \"Text\";",
-    "example": "#include <stdio.h>\n\nint main() {\n    char greeting[] = \"Hello\";\n    printf(\"%s\", greeting);\n    return 0;\n}",
-    "output": "Hello",
-    "explanation": "1. Strings are character arrays ending with '\\0'\n2. %s is used in printf to print strings\n3. Strings can be declared as arrays or with pointers\n4. String manipulation functions are in string.h",
-    "notes": "Always ensure the string has enough space to hold the null terminator."
-  },
-  "C Pointers": {
-      "section": "Data Structures",
-    "icon": "cursor-pointer",
-    "description": "Pointers in C are variables that store memory addresses. They are powerful tools for memory management and are widely used in dynamic memory allocation, arrays, functions, and structures.",
-    "syntax": "type *pointerName;",
-    "example": "#include <stdio.h>\n\nint main() {\n    int num = 10;\n    int *ptr = &num;\n    printf(\"Value: %d\\n\", *ptr);\n    return 0;\n}",
-    "output": "Value: 10",
-    "explanation": "1. * is the dereference operator (access value at address)\n2. & is the address-of operator (get memory address)\n3. Pointers allow indirect access to variables\n4. Pointers are essential in dynamic memory and function parameters",
-    "notes": "Always initialize pointers before use. Uninitialized pointers can lead to undefined behavior."
-  },
-  "C Functions": {
-      "section": "Functions",
-    "icon": "function",
-    "description": "Functions in C are blocks of code that perform a specific task. They help make programs modular, reusable, and easier to manage.",
-    "syntax": "returnType functionName(parameters) {\n    // code\n}",
-    "example": "#include <stdio.h>\n\nvoid greet() {\n    printf(\"Hello from function!\");\n}\n\nint main() {\n    greet();\n    return 0;\n}",
-    "output": "Hello from function!",
-    "explanation": "1. Functions can be defined once and called multiple times\n2. Improves modularity and code reuse\n3. Syntax includes return type, function name, and parameters\n4. Must be declared before use or defined earlier",
-    "notes": "Use functions to separate concerns and improve readability."
-  },
-  "C Function Parameters": {
-      "section": "Functions",
-    "icon": "code-parentheses",
-    "description": "C passes arguments by value. Each parameter receives a copy. Passing a pointer copies the address, so a function can use it to update the original object.",
-    "syntax": "void functionName(int param1, float param2) {\n    // code\n}",
-    "example": "#include <stdio.h>\n\nvoid displayAge(int age) {\n    printf(\"Age: %d\", age);\n}\n\nint main() {\n    displayAge(25);\n    return 0;\n}",
-    "output": "Age: 25",
-    "explanation": "1. Parameters provide input to functions\n2. Pass-by-value copies the value\n3. Use pointers for pass-by-reference behavior\n4. Function signatures define parameter types and order",
-    "notes": "Always ensure correct parameter types and order in function calls."
-  },
-  "C Scope": {
-      "section": "Functions",
-    "icon": "eye-circle",
-    "description": "Scope determines where a name is visible in source code. Storage duration determines how long an object exists. A static local variable, for instance, keeps its value between calls even though its name is local to a block.",
-    "syntax": "{\n    int a = 5; // block scope\n}",
-    "example": "#include <stdio.h>\n\nint global = 10;\n\nint main() {\n    int local = 20;\n    printf(\"%d %d\", global, local);\n    return 0;\n}",
-    "output": "10 20",
-    "explanation": "The file-scope name global is visible in main. The name local is available only within its block. Both are visible at the printf call.",
-    "notes": "Minimize global scope to avoid unintended side effects."
-  },
-  "C Function Declaration": {
-      "section": "Functions",
-    "icon": "script-text",
-    "description": "A function declaration (or prototype) tells the compiler about a function’s name, return type, and parameters before its actual definition.",
-    "syntax": "returnType functionName(parameterTypes);",
-    "example": "#include <stdio.h>\n\nvoid greet(void); // function declaration\n\nint main() {\n    greet();\n    return 0;\n}\n\nvoid greet(void) {\n    printf(\"Hi!\");\n}",
-    "output": "Hi!",
-    "explanation": "1. Declarations allow function usage before definition\n2. Placed at the top or in a header file\n3. Must match the actual function definition\n4. Helps avoid compilation errors",
-    "notes": "Always declare functions if they are defined after the main function."
-  },
-  "C Recursion": {
-      "section": "Functions",
-    "icon": "repeat-variant",
-    "description": "Recursion in C is when a function calls itself to solve smaller instances of the same problem, typically used in mathematical and divide-and-conquer algorithms.",
-    "syntax": "returnType functionName() {\n    if (base_condition)\n        return result;\n    else\n        return functionName();\n}",
-    "example": "#include <stdio.h>\n\nint factorial(int n) {\n    if (n == 0) return 1;\n    else return n * factorial(n - 1);\n}\n\nint main() {\n    printf(\"%d\", factorial(5));\n    return 0;\n}",
-    "output": "120",
-    "explanation": "1. Recursive functions call themselves\n2. Must have a base condition to avoid infinite loops\n3. Stack memory is used for each function call\n4. Useful in problems like factorial, Fibonacci, etc.",
-    "notes": "Use recursion with care—deep recursion can lead to stack overflow."
-  },
-  "C Math Functions": {
-      "section": "Functions",
-    "icon": "calculator",
-    "description": "C provides standard math functions in the math.h library for performing common mathematical operations like square root, power, trigonometry, etc.",
-    "syntax": "#include <math.h>\nresult = function(argument);",
-    "example": "#include <stdio.h>\n#include <math.h>\n\nint main() {\n    double result = sqrt(25);\n    printf(\"Square root: %.2f\", result);\n    return 0;\n}",
-    "output": "Square root: 5.00",
-    "explanation": "The math.h header declares sqrt, pow, sin and cos. sqrt takes a double. The integer argument 25 is converted automatically. The %.2f format prints two digits after the decimal point.",
-    "notes": "Some systems require a separate math library. With GCC use gcc program.c -o program -lm when needed."
-  },
-  "C Create Files": {
-      "section": "File Handling",
-    "icon": "file-plus",
-    "description": "In C, files can be created using the `fopen()` function in write (`w`), append (`a`), or binary (`wb`, `ab`) modes.",
-    "syntax": "FILE *fptr = fopen(\"filename.txt\", \"w\");",
-    "example": "#include <stdio.h>\n\nint main() {\n    FILE *fptr = fopen(\"file.txt\", \"w\");\n    if (fptr == NULL) {\n        printf(\"Error creating file.\");\n        return 1;\n    }\n    int failed = fprintf(fptr, \"Hello, File!\") < 0;\n    if (fclose(fptr) != 0 || failed) return 1;\n    return 0;\n}",
-    "output": "",
-    "explanation": "1. `fopen()` opens or creates a file\n2. `w` mode creates the file if it doesn't exist\n3. `fprintf()` writes formatted output to file\n4. Always `fclose()` to release resources",
-    "notes": "Always check if `fopen()` returns NULL before performing file operations."
-  },
-  "C Write To Files": {
-      "section": "File Handling",
-    "icon": "file-edit",
-    "description": "C uses functions like `fprintf()` and `fputs()` to write data to files.",
-    "syntax": "fprintf(filePointer, \"formatted text\", variables);",
-    "example": "#include <stdio.h>\n\nint main() {\n    FILE *fptr = fopen(\"data.txt\", \"w\");\n    if (!fptr) return 1;\n    int failed = fprintf(fptr, \"Name: John\\nAge: 30\") < 0;\n    if (fclose(fptr) != 0 || failed) return 1;\n    return 0;\n}",
-    "output": "",
-    "explanation": "1. `fprintf()` writes formatted strings\n2. `fputs()` writes plain strings\n3. Data is written to file not the console",
-    "notes": "Opening a file in `w` mode overwrites its contents if it already exists."
-  },
-  "C Read Files": {
-      "section": "File Handling",
-    "icon": "file-document",
-    "description": "In C, `fscanf()` and `fgets()` are used to read data from files.",
-    "syntax": "fscanf(filePointer, \"format\", &variables);",
-    "example": "#include <stdio.h>\n\nint main() {\n    FILE *fptr = fopen(\"data.txt\", \"r\");\n    if (!fptr) return 1;\n    char line[100];\n    while (fgets(line, sizeof(line), fptr)) {\n        printf(\"%s\", line);\n    }\n    int failed = ferror(fptr);\n    if (fclose(fptr) != 0 || failed) return 1;\n    return 0;\n}",
-    "output": "Name: John\nAge: 30",
-    "explanation": "1. `fscanf()` reads formatted data\n2. `fgets()` reads a line at a time\n3. Always check file pointer before reading",
-    "notes": "Run the previous example first to create data.txt. Let fgets control the loop. When it returns NULL, check ferror to distinguish an error from normal end of file."
-  },
-  "C Structures": {
-      "section": "Advanced Topics",
-    "icon": "code-brackets",
-    "description": "Structures in C are user-defined data types that group related variables of different types under one name.",
-    "syntax": "struct StructName {\n    type member1;\n    type member2;\n};",
-    "example": "#include <stdio.h>\n\nstruct Person {\n    char name[50];\n    int age;\n};\n\nint main() {\n    struct Person p1 = {\"Alice\", 25};\n    printf(\"%s is %d years old.\", p1.name, p1.age);\n    return 0;\n}",
-    "output": "Alice is 25 years old.",
-    "explanation": "1. Structures allow combining variables\n2. Useful for grouping related data\n3. Access members using dot operator",
-    "notes": "Use `typedef` with `struct` to simplify structure usage."
-  },
-  "C Enums": {
-      "section": "Advanced Topics",
-    "icon": "numeric",
-    "description": "An enum in C is a user-defined type consisting of a set of named integer constants.",
-    "syntax": "enum Day {SUNDAY, MONDAY, TUESDAY};",
-    "example": "#include <stdio.h>\n\nenum Day {SUNDAY, MONDAY, TUESDAY};\n\nint main() {\n    enum Day today = MONDAY;\n    printf(\"Day: %d\", today);\n    return 0;\n}",
-    "output": "Day: 1",
-    "explanation": "1. Enum values start from 0 by default\n2. Can assign specific values\n3. Improves code readability",
-    "notes": "Use enums to represent limited sets of related values."
-  },
-  "C Memory Management": {
-      "section": "Advanced Topics",
-    "icon": "memory",
-    "description": "C provides dynamic memory management using malloc(), calloc(), realloc(), and free().",
-    "syntax": "int *ptr = malloc(count * sizeof *ptr);",
-    "example": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *arr = malloc(5 * sizeof *arr);\n    if (!arr) return 1;\n    for (int i = 0; i < 5; i++) arr[i] = i * 2;\n    for (int i = 0; i < 5; i++) printf(\"%d \", arr[i]);\n    free(arr);\n    return 0;\n}",
-    "output": "0 2 4 6 8",
-    "explanation": "1. malloc() allocates memory\n2. free() deallocates memory\n3. Always free memory to avoid leaks",
-    "notes": "Check for NULL after memory allocation to avoid segmentation faults."
-  },
-  "C Reference": {
-      "section": "References",
-    "icon": "book-open",
-    "description": "C reference materials include keywords, standard libraries, functions, and syntax rules essential for programming.",
-    "syntax": "",
-    "example": "",
-    "output": "",
-    "explanation": "1. Refer to documentation for function details\n2. Standard libraries provide many utilities\n3. Use man pages or online docs",
-    "notes": "Consult the appropriate ISO C standard or a language reference such as cppreference. Check the standard version and any compiler-specific extensions."
-  },
-  "C Keywords": {
-      "section": "References",
-    "icon": "key-variant",
-    "description": "Keywords in C are reserved words that have special meaning to the compiler and cannot be used as identifiers.",
-    "syntax": "int, return, void, if, else, while, for, break, continue, etc.",
-    "example": "int main() {\n    int a = 10;\n    if (a > 5) return 1;\n    return 0;\n}",
-    "output": "",
-    "explanation": "The available keywords depend on the C standard version. In the example int declares an integer, if selects a branch, and return sets the exit status of the program.",
-    "notes": "Avoid using keywords as variable or function names."
-  },
-  "C <stdio.h>": {
-      "section": "References",
-    "icon": "file-code",
-    "description": "`<stdio.h>` is the standard input/output library in C. It provides functions like printf(), scanf(), fopen(), etc.",
-    "syntax": "#include <stdio.h>",
-    "example": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello, World!\");\n    return 0;\n}",
-    "output": "Hello, World!",
-    "explanation": "1. Includes functions for input/output\n2. Required for printf, scanf, etc.",
-    "notes": "Always include stdio.h when using I/O functions."
-  },
-  "C <stdlib.h>": {
-      "section": "References",
-    "icon": "file-code",
-    "description": "`<stdlib.h>` provides general utility functions including memory allocation, process control, and conversions.",
-    "syntax": "#include <stdlib.h>",
-    "example": "#include <stdlib.h>\n\nint main() {\n    int *ptr = malloc(10 * sizeof *ptr);\n    if (!ptr) return EXIT_FAILURE;\n    free(ptr);\n    return 0;\n}",
-    "output": "",
-    "explanation": "1. Includes malloc(), free(), atoi(), exit(), etc.",
-    "notes": "Use when performing dynamic memory operations or conversions."
-  },
-  "C <string.h>": {
-      "section": "References",
-    "icon": "file-code",
-    "description": "`<string.h>` contains functions for manipulating C strings and arrays.",
-    "syntax": "#include <string.h>",
-    "example": "#include <string.h>\n#include <stdio.h>\n\nint main() {\n    char str[20] = \"Hello\";\n    strcat(str, \" World\");\n    printf(\"%s\", str);\n    return 0;\n}",
-    "output": "Hello World",
-    "explanation": "1. Functions: strcpy(), strlen(), strcat(), strcmp(), etc.",
-    "notes": "Ensure destination arrays are large enough to hold results."
-  },
-  "C <math.h>": {
-      "section": "References",
-    "icon": "file-code",
-    "description": "`<math.h>` provides mathematical functions such as sqrt(), pow(), sin(), cos(), etc.",
-    "syntax": "#include <math.h>",
-    "example": "#include <math.h>\n#include <stdio.h>\n\nint main() {\n    printf(\"Square root of 16 is %.1f\", sqrt(16));\n    return 0;\n}",
-    "output": "Square root of 16 is 4.0",
-    "explanation": "1. Requires linking with -lm (on some systems)\n2. Returns double values",
-    "notes": "Include math.h and use -lm when compiling with GCC."
-  },
-  "C <ctype.h>": {
-      "section": "References",
-    "icon": "file-code",
-    "description": "`<ctype.h>` contains functions for character classification and conversion.",
-    "syntax": "#include <ctype.h>",
-    "example": "#include <ctype.h>\n#include <stdio.h>\n\nint main() {\n    char c = 'a';\n    printf(\"%c to upper: %c\", c, toupper(c));\n    return 0;\n}",
-    "output": "a to upper: A",
-    "explanation": "1. Functions: isalpha(), isdigit(), toupper(), tolower(), etc.",
-    "notes": "Use these functions to validate or convert characters easily."
-  }
-  }
-  
+        "notes": "Avoid overusing break/continue as it can make loops harder to understand.",
+        "quiz": {
+            "statement": "To skip the rest of the current iteration and keep looping, use ___.",
+            "answer": "continue",
+            "distractors": [
+                "break",
+                "return"
+            ]
+        },
+        "question": "How can a loop skip an item without stopping altogether?",
+        "challenge": "Count up from 1, skip 3 and stop before printing 5.",
+        "difficulty": "easy",
+        "prediction": "Which numbers survive both control statements?"
+    },
+    "C Arrays": {
+        "section": "Data Structures",
+        "icon": "code-array",
+        "description": "Arrays in C are used to store multiple values of the same type in a single variable. Instead of declaring separate variables for each value, you can use an array to group related data.",
+        "syntax": "type arrayName[size];",
+        "example": "#include <stdio.h>\n\nint main() {\n    int numbers[5] = {1, 2, 3, 4, 5};\n    printf(\"First element: %d\", numbers[0]);\n    return 0;\n}",
+        "output": "First element: 1",
+        "explanation": "1. Arrays hold elements of the same data type\n2. Indexing starts from 0 (e.g., first element is array[0])\n3. Fixed size defined at declaration\n4. Access elements using indices",
+        "notes": "An array of length n has valid indices from 0 through n - 1. At block scope some C compilers also support variable-length arrays whose length is chosen at run time.",
+        "quiz": {
+            "statement": "The last valid subscript of int a[8] is ___.",
+            "answer": "7",
+            "distractors": [
+                "8",
+                "9"
+            ]
+        },
+        "question": "Which subscripts are valid in an array of length n?",
+        "challenge": "Initialize five integers and print the first one.",
+        "difficulty": "medium",
+        "prediction": "Which array element is printed?"
+    },
+    "C Multidimensional Arrays": {
+        "section": "Data Structures",
+        "icon": "table",
+        "description": "A two-dimensional array consists of rows that are themselves arrays. Use two subscripts to select a cell.",
+        "syntax": "int table[rows][columns];\ntable[row][column] = value;",
+        "example": "#include <stdio.h>\n\nint main(void) {\n    int seats[2][3] = {{1, 0, 1}, {1, 1, 1}};\n    for (int row = 0; row < 2; ++row) {\n        int taken = 0;\n        for (int col = 0; col < 3; ++col) {\n            taken += seats[row][col];\n        }\n        printf(\"Row %d: %d\\n\", row + 1, taken);\n    }\n    return 0;\n}",
+        "output": "Row 1: 2\nRow 2: 3",
+        "explanation": "The first subscript chooses one of two rows. The inner loop visits the three columns of that row and sums occupied seats. Resetting taken inside the outer loop gives each row its own count.",
+        "notes": "C stores consecutive elements of each row together. Stay within the bounds of each dimension separately, even when another row follows in memory.",
+        "quiz": {
+            "statement": "In int seats[2][3], the last valid cell is ___.",
+            "answer": "seats[1][2]",
+            "distractors": [
+                "seats[2][3]",
+                "seats[1][3]"
+            ]
+        },
+        "question": "How do the two subscripts of a matrix select a value, and where should a row total be reset?",
+        "challenge": "Count occupied seats in each row of a two-by-three seating chart using nested loops.",
+        "difficulty": "medium",
+        "prediction": "What count is calculated for each row?"
+    },
+    "C Strings": {
+        "section": "Data Structures",
+        "icon": "format-letter-case",
+        "description": "Strings in C are arrays of characters terminated by a null character ('\\0'). They are used to store and manipulate text.",
+        "syntax": "char stringName[] = \"Text\";",
+        "example": "#include <stdio.h>\n\nint main() {\n    char greeting[] = \"Hello\";\n    printf(\"%s\", greeting);\n    return 0;\n}",
+        "output": "Hello",
+        "explanation": "1. Strings are character arrays ending with '\\0'\n2. %s is used in printf to print strings\n3. Strings can be declared as arrays or with pointers\n4. String manipulation functions are in string.h",
+        "notes": "Always ensure the string has enough space to hold the null terminator.",
+        "quiz": {
+            "statement": "The minimum size of a char array holding the C string \"cat\" is ___ bytes.",
+            "answer": "4",
+            "distractors": [
+                "3",
+                "2"
+            ]
+        },
+        "question": "Why does a C string need space beyond its visible text?",
+        "challenge": "Store Hello in a character array and display it as a string.",
+        "difficulty": "medium",
+        "prediction": "What appears before the string terminator?"
+    },
+    "C Pointers": {
+        "section": "Data Structures",
+        "icon": "cursor-pointer",
+        "description": "Pointers in C are variables that store memory addresses. They are powerful tools for memory management and are widely used in dynamic memory allocation, arrays, functions, and structures.",
+        "syntax": "type *pointerName;",
+        "example": "#include <stdio.h>\n\nint main() {\n    int num = 10;\n    int *ptr = &num;\n    printf(\"Value: %d\\n\", *ptr);\n    return 0;\n}",
+        "output": "Value: 10",
+        "explanation": "1. * is the dereference operator (access value at address)\n2. & is the address-of operator (get memory address)\n3. Pointers allow indirect access to variables\n4. Pointers are essential in dynamic memory and function parameters",
+        "notes": "Always initialize pointers before use. Uninitialized pointers can lead to undefined behavior.",
+        "quiz": {
+            "statement": "If p points to an int, the expression ___ reads that integer.",
+            "answer": "*p",
+            "distractors": [
+                "&p",
+                "p"
+            ]
+        },
+        "question": "How do address-of and dereference work together?",
+        "challenge": "Read the integer 10 indirectly through an initialized pointer.",
+        "difficulty": "hard",
+        "prediction": "Which value is reached by dereferencing the pointer?"
+    },
+    "C Functions": {
+        "section": "Functions",
+        "icon": "function",
+        "description": "Functions in C are blocks of code that perform a specific task. They help make programs modular, reusable, and easier to manage.",
+        "syntax": "returnType functionName(parameters) {\n    // code\n}",
+        "example": "#include <stdio.h>\n\nvoid greet() {\n    printf(\"Hello from function!\");\n}\n\nint main() {\n    greet();\n    return 0;\n}",
+        "output": "Hello from function!",
+        "explanation": "1. Functions can be defined once and called multiple times\n2. Improves modularity and code reuse\n3. Syntax includes return type, function name, and parameters\n4. Must be declared before use or defined earlier",
+        "notes": "Use functions to separate concerns and improve readability.",
+        "quiz": {
+            "statement": "A function that returns no value has return type ___.",
+            "answer": "void",
+            "distractors": [
+                "int",
+                "null"
+            ]
+        },
+        "question": "What belongs in a function signature and why split work into functions?",
+        "challenge": "Define a separate greeting function and call it from main.",
+        "difficulty": "medium",
+        "prediction": "What does calling greet add to the output?"
+    },
+    "C Function Parameters": {
+        "section": "Functions",
+        "icon": "code-parentheses",
+        "description": "C passes arguments by value. Each parameter receives a copy. Passing a pointer copies the address, so a function can use it to update the original object.",
+        "syntax": "void functionName(int param1, float param2) {\n    // code\n}",
+        "example": "#include <stdio.h>\n\nvoid displayAge(int age) {\n    printf(\"Age: %d\", age);\n}\n\nint main() {\n    displayAge(25);\n    return 0;\n}",
+        "output": "Age: 25",
+        "explanation": "1. Parameters provide input to functions\n2. Pass-by-value copies the value\n3. Use pointers for pass-by-reference behavior\n4. Function signatures define parameter types and order",
+        "notes": "Always ensure correct parameter types and order in function calls.",
+        "quiz": {
+            "statement": "Passing an int to a function gives the parameter ___ of that value.",
+            "answer": "a copy",
+            "distractors": [
+                "ownership",
+                "the address"
+            ]
+        },
+        "question": "How can a function modify an object belonging to its caller?",
+        "challenge": "Send 25 to a function that displays an age.",
+        "difficulty": "medium",
+        "prediction": "What value reaches the parameter when the call runs?"
+    },
+    "C Scope": {
+        "section": "Functions",
+        "icon": "eye-circle",
+        "description": "Scope determines where a name is visible in source code. Storage duration determines how long an object exists. A static local variable, for instance, keeps its value between calls even though its name is local to a block.",
+        "syntax": "{\n    int a = 5; // block scope\n}",
+        "example": "#include <stdio.h>\n\nint global = 10;\n\nint main() {\n    int local = 20;\n    printf(\"%d %d\", global, local);\n    return 0;\n}",
+        "output": "10 20",
+        "explanation": "The file-scope name global is visible in main. The name local is available only within its block. Both are visible at the printf call.",
+        "notes": "Minimize global scope to avoid unintended side effects.",
+        "quiz": {
+            "statement": "A block variable that retains its value between calls can be declared ___.",
+            "answer": "static",
+            "distractors": [
+                "auto",
+                "register"
+            ]
+        },
+        "question": "How does scope differ from storage duration?",
+        "challenge": "Print a file-scope variable and a local variable from the same block.",
+        "difficulty": "medium",
+        "prediction": "Which numbers are visible to printf?"
+    },
+    "C Static Local Variables": {
+        "section": "Functions",
+        "icon": "counter",
+        "description": "A local variable declared static keeps its value between calls. The name remains visible only within its block, while the object lasts for the program’s execution.",
+        "syntax": "static int counter = 0;",
+        "example": "#include <stdio.h>\n\nint next_ticket(void) {\n    static int number = 100;\n    return ++number;\n}\n\nint main(void) {\n    for (int i = 0; i < 3; ++i) {\n        printf(\"%d\\n\", next_ticket());\n    }\n    return 0;\n}",
+        "output": "101\n102\n103",
+        "explanation": "The stored number starts at 100 once. Each call increments the same object before returning it. An ordinary automatic variable initialized to 100 in that position would restart on every call.",
+        "notes": "A local static object without an explicit initializer starts at zero for arithmetic types. Multiple callers share its state.",
+        "quiz": {
+            "statement": "The storage duration of a local variable declared static is ___.",
+            "answer": "static",
+            "distractors": [
+                "automatic",
+                "allocated"
+            ]
+        },
+        "question": "Why can a private counter retain its previous value between function calls?",
+        "challenge": "Write a ticket function that keeps its counter local and returns 101, 102 and 103 on successive calls.",
+        "difficulty": "medium",
+        "prediction": "What sequence do three calls produce?"
+    },
+    "C Function Declaration": {
+        "section": "Functions",
+        "icon": "script-text",
+        "description": "A function declaration (or prototype) tells the compiler about a function’s name, return type, and parameters before its actual definition.",
+        "syntax": "void greet(void);",
+        "example": "#include <stdio.h>\n\nvoid greet(void); // function declaration\n\nint main() {\n    greet();\n    return 0;\n}\n\nvoid greet(void) {\n    printf(\"Hi!\");\n}",
+        "output": "Hi!",
+        "explanation": "1. Declarations allow function usage before definition\n2. Placed at the top or in a header file\n3. Must match the actual function definition\n4. Helps avoid compilation errors",
+        "notes": "Always declare functions if they are defined after the main function.",
+        "quiz": {
+            "statement": "A function prototype ends with ___ instead of a function body.",
+            "answer": ";",
+            "distractors": [
+                ":",
+                "="
+            ]
+        },
+        "question": "How can a program call a function defined later in the file?",
+        "challenge": "Declare greet before main, call it there and define it afterwards.",
+        "difficulty": "medium",
+        "prediction": "Which message does the function defined after main print?"
+    },
+    "C Recursion": {
+        "section": "Functions",
+        "icon": "repeat-variant",
+        "description": "Recursion in C is when a function calls itself to solve smaller instances of the same problem, typically used in mathematical and divide-and-conquer algorithms.",
+        "syntax": "returnType functionName() {\n    if (base_condition)\n        return result;\n    else\n        return functionName();\n}",
+        "example": "#include <stdio.h>\n\nint factorial(int n) {\n    if (n == 0) return 1;\n    else return n * factorial(n - 1);\n}\n\nint main() {\n    printf(\"%d\", factorial(5));\n    return 0;\n}",
+        "output": "120",
+        "explanation": "1. Recursive functions call themselves\n2. Must have a base condition to avoid infinite loops\n3. Stack memory is used for each function call\n4. Useful in problems like factorial, Fibonacci, etc.",
+        "notes": "Use recursion with care—deep recursion can lead to stack overflow.",
+        "quiz": {
+            "statement": "The condition that stops recursive calls is the ___.",
+            "answer": "base case",
+            "distractors": [
+                "loop update",
+                "function prototype"
+            ]
+        },
+        "question": "What keeps a recursive computation from calling itself indefinitely?",
+        "challenge": "Compute five factorial with a recursive function.",
+        "difficulty": "hard",
+        "prediction": "What value returns from the outermost factorial call?"
+    },
+    "C Function Pointers": {
+        "section": "Functions",
+        "icon": "function",
+        "description": "A pointer to a function can pass an operation as an argument. The function receiving it calls the chosen operation through the pointer.",
+        "syntax": "int (*operation)(int, int);",
+        "example": "#include <stdio.h>\n\nint larger(int a, int b) {\n    return a > b ? a : b;\n}\n\nint choose(int x, int y, int (*operation)(int, int)) {\n    return operation(x, y);\n}\n\nint main(void) {\n    printf(\"%d\\n\", choose(8, 13, larger));\n    return 0;\n}",
+        "output": "13",
+        "explanation": "The parameter operation points to a function taking two ints and returning int. Passing larger supplies that function’s address. Invoking operation compares the two arguments and returns 13.",
+        "notes": "The parentheses around *operation matter. Without them, int *operation(int, int) declares a function returning an int pointer. Call only a valid pointer with a compatible function type.",
+        "quiz": {
+            "statement": "The declaration int (*op)(int, int) makes op a ___.",
+            "answer": "pointer to a function",
+            "distractors": [
+                "function returning a pointer",
+                "pointer to an integer array"
+            ]
+        },
+        "question": "How do parentheses distinguish a pointer to a function from a function returning a pointer?",
+        "challenge": "Pass a larger-of-two function into a chooser and use it to select between 8 and 13.",
+        "difficulty": "hard",
+        "prediction": "What result does the selected callback produce?"
+    },
+    "C Math Functions": {
+        "section": "Functions",
+        "icon": "calculator",
+        "description": "C provides standard math functions in the math.h library for performing common mathematical operations like square root, power, trigonometry, etc.",
+        "syntax": "#include <math.h>\nresult = function(argument);",
+        "example": "#include <stdio.h>\n#include <math.h>\n\nint main() {\n    double result = sqrt(25);\n    printf(\"Square root: %.2f\", result);\n    return 0;\n}",
+        "output": "Square root: 5.00",
+        "explanation": "The math.h header declares sqrt, pow, sin and cos. sqrt takes a double. The integer argument 25 is converted automatically. The %.2f format prints two digits after the decimal point.",
+        "notes": "Some systems require a separate math library. With GCC use gcc program.c -o program -lm when needed.",
+        "quiz": {
+            "statement": "The function that returns a square root is ___.",
+            "answer": "sqrt",
+            "distractors": [
+                "pow",
+                "ceil"
+            ]
+        },
+        "question": "How can an integer argument be used with sqrt and the result printed to two places?",
+        "challenge": "Display the square root of 25 to two decimal places.",
+        "difficulty": "medium",
+        "prediction": "How is the square root rounded for display?"
+    },
+    "C Command Line Arguments": {
+        "section": "Functions",
+        "icon": "console",
+        "description": "In a hosted C program, main can accept an argument count and an array of argument strings. Check the count before accessing an optional argument.",
+        "syntax": "int main(int argc, char *argv[]) {\n    /* use argv when argc permits */\n}",
+        "example": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    const char *name = argc > 1 ? argv[1] : \"reader\";\n    printf(\"Hello, %s!\\n\", name);\n    return 0;\n}",
+        "output": "Hello, reader!",
+        "explanation": "With no extra argument the program selects the fallback. When the program name is followed by an argument, argv[1] points to that first supplied string. Running ./greet Mira prints Hello, Mira!",
+        "notes": "The output shown uses no extra arguments. When argc is positive, argv[0] represents the program name or an empty string. The pointer argv[argc] is null.",
+        "quiz": {
+            "statement": "When argc is 2, the first argument after the program name is ___.",
+            "answer": "argv[1]",
+            "distractors": [
+                "argv[0]",
+                "argv[2]"
+            ]
+        },
+        "question": "Why check argc before attempting to print argv[1] as a string?",
+        "challenge": "Greet the first supplied name, defaulting to reader when the program is launched without one.",
+        "difficulty": "medium",
+        "prediction": "What greeting appears with no extra command-line arguments?"
+    },
+    "C Create Files": {
+        "section": "File Handling",
+        "icon": "file-plus",
+        "description": "In C, files can be created using the `fopen()` function in write (`w`), append (`a`), or binary (`wb`, `ab`) modes.",
+        "syntax": "FILE *fptr = fopen(\"filename.txt\", \"w\");",
+        "example": "#include <stdio.h>\n\nint main() {\n    FILE *fptr = fopen(\"file.txt\", \"w\");\n    if (fptr == NULL) {\n        printf(\"Error creating file.\");\n        return 1;\n    }\n    int failed = fprintf(fptr, \"Hello, File!\") < 0;\n    if (fclose(fptr) != 0 || failed) return 1;\n    return 0;\n}",
+        "output": "On success, file.txt contains Hello, File! and the console stays empty.",
+        "explanation": "1. `fopen()` opens or creates a file\n2. `w` mode creates the file if it doesn't exist\n3. `fprintf()` writes formatted output to file\n4. Always `fclose()` to release resources",
+        "notes": "Always check if `fopen()` returns NULL before performing file operations.",
+        "quiz": {
+            "statement": "On failure, fopen returns ___.",
+            "answer": "NULL",
+            "distractors": [
+                "EOF",
+                "a valid stream"
+            ]
+        },
+        "question": "What should happen after fopen and before leaving the function?",
+        "challenge": "Create file.txt and write a greeting. Check for open, write and close failures.",
+        "difficulty": "medium",
+        "prediction": "What is written to file.txt and what appears in the terminal on success?"
+    },
+    "C Write To Files": {
+        "section": "File Handling",
+        "icon": "file-edit",
+        "description": "C uses functions like `fprintf()` and `fputs()` to write data to files.",
+        "syntax": "fprintf(filePointer, \"formatted text\", variables);",
+        "example": "#include <stdio.h>\n\nint main() {\n    FILE *fptr = fopen(\"data.txt\", \"w\");\n    if (!fptr) return 1;\n    int failed = fprintf(fptr, \"Name: John\\nAge: 30\") < 0;\n    if (fclose(fptr) != 0 || failed) return 1;\n    return 0;\n}",
+        "output": "Contents of data.txt\nName: John\nAge: 30",
+        "explanation": "1. `fprintf()` writes formatted strings\n2. `fputs()` writes plain strings\n3. Data is written to file not the console",
+        "notes": "Opening a file in `w` mode overwrites its contents if it already exists.",
+        "quiz": {
+            "statement": "Opening an existing ordinary file with mode \"w\" ___ its contents on success.",
+            "answer": "truncates",
+            "distractors": [
+                "preserves",
+                "prints"
+            ]
+        },
+        "question": "How can you write formatted text to a file instead of the console?",
+        "challenge": "Write a name and age to separate lines of data.txt.",
+        "difficulty": "medium",
+        "prediction": "What are the two lines in data.txt after a successful run?"
+    },
+    "C Read Files": {
+        "section": "File Handling",
+        "icon": "file-document",
+        "description": "In C, `fscanf()` and `fgets()` are used to read data from files.",
+        "syntax": "while (fgets(line, sizeof line, file)) {\n    // Process this part of the line\n}",
+        "example": "#include <stdio.h>\n\nint main() {\n    FILE *fptr = fopen(\"data.txt\", \"r\");\n    if (!fptr) return 1;\n    char line[100];\n    while (fgets(line, sizeof(line), fptr)) {\n        printf(\"%s\", line);\n    }\n    int failed = ferror(fptr);\n    if (fclose(fptr) != 0 || failed) return 1;\n    return 0;\n}",
+        "output": "Name: John\nAge: 30",
+        "explanation": "1. `fscanf()` reads formatted data\n2. `fgets()` reads a line at a time\n3. Always check file pointer before reading",
+        "notes": "Run the previous example first to create data.txt. Let fgets control the loop. When it returns NULL, check ferror to distinguish an error from normal end of file.",
+        "quiz": {
+            "statement": "After fgets returns NULL, ___ can check for a stream error.",
+            "answer": "ferror",
+            "distractors": [
+                "fprintf",
+                "rewind"
+            ]
+        },
+        "question": "How do you distinguish a read failure from normal end of file?",
+        "challenge": "Read data.txt from the preceding lesson and echo each line.",
+        "difficulty": "hard",
+        "prediction": "What is printed if data.txt contains Name: John and Age: 30 on separate lines?"
+    },
+    "C Structures": {
+        "section": "Advanced Topics",
+        "icon": "code-brackets",
+        "description": "Structures in C are user-defined data types that group related variables of different types under one name.",
+        "syntax": "struct StructName {\n    type member1;\n    type member2;\n};",
+        "example": "#include <stdio.h>\n\nstruct Person {\n    char name[50];\n    int age;\n};\n\nint main() {\n    struct Person p1 = {\"Alice\", 25};\n    printf(\"%s is %d years old.\", p1.name, p1.age);\n    return 0;\n}",
+        "output": "Alice is 25 years old.",
+        "explanation": "1. Structures allow combining variables\n2. Useful for grouping related data\n3. Access members using dot operator",
+        "notes": "Use `typedef` with `struct` to simplify structure usage.",
+        "quiz": {
+            "statement": "For a struct variable p, access its age field with ___.",
+            "answer": "p.age",
+            "distractors": [
+                "p->age",
+                "p::age"
+            ]
+        },
+        "question": "How can one record store fields of different types?",
+        "challenge": "Represent Alice and her age of 25 in one record and print both fields.",
+        "difficulty": "hard",
+        "prediction": "Which sentence is formed from the record?"
+    },
+    "C Typedef and Type Aliases": {
+        "section": "Advanced Topics",
+        "icon": "tag-outline",
+        "description": "A typedef declaration gives an existing type a new name. A common use is to name a structure so later declarations can use a short, readable type name.",
+        "syntax": "typedef existing_type Alias;\ntypedef struct { int x; int y; } Point;",
+        "example": "#include <stdio.h>\n\ntypedef struct {\n    int x;\n    int y;\n} Point;\n\nint main(void) {\n    Point start = {2, 3};\n    Point end = {7, 9};\n    printf(\"%d %d\\n\", end.x - start.x, end.y - start.y);\n    return 0;\n}",
+        "output": "5 6",
+        "explanation": "The typedef introduces Point as the name of the structure type. The declarations of start and end create the actual objects. Their coordinate differences give the displacement.",
+        "notes": "A typedef alias has the same type as the original. Aliasing a pointer can make its indirection less obvious, so choose names carefully.",
+        "quiz": {
+            "statement": "In typedef unsigned int Count, the name Count is a ___.",
+            "answer": "type alias",
+            "distractors": [
+                "storage location",
+                "macro"
+            ]
+        },
+        "question": "What does a typedef declaration create and when does storage for a Point object appear?",
+        "challenge": "Name a two-coordinate structure Point and calculate the displacement from (2, 3) to (7, 9).",
+        "difficulty": "medium",
+        "prediction": "Which pair of coordinates appears after the operation?"
+    },
+    "C Enums": {
+        "section": "Advanced Topics",
+        "icon": "numeric",
+        "description": "An enum in C is a user-defined type consisting of a set of named integer constants.",
+        "syntax": "enum Day {SUNDAY, MONDAY, TUESDAY};",
+        "example": "#include <stdio.h>\n\nenum Day {SUNDAY, MONDAY, TUESDAY};\n\nint main() {\n    enum Day today = MONDAY;\n    printf(\"Day: %d\", today);\n    return 0;\n}",
+        "output": "Day: 1",
+        "explanation": "1. Enum values start from 0 by default\n2. Can assign specific values\n3. Improves code readability",
+        "notes": "Use enums to represent limited sets of related values.",
+        "quiz": {
+            "statement": "Without explicit initializers the first enumerator has value ___.",
+            "answer": "0",
+            "distractors": [
+                "1",
+                "-1"
+            ]
+        },
+        "question": "How are the integer values of enumerators chosen?",
+        "challenge": "Define three named days starting with Sunday and print the value for Monday.",
+        "difficulty": "hard",
+        "prediction": "What integer is assigned to Monday?"
+    },
+    "C Unions and Tagged Values": {
+        "section": "Advanced Topics",
+        "icon": "code-brackets",
+        "description": "Members of a union share storage. Pairing a union with an enum gives the program a way to track which member currently holds the intended value.",
+        "syntax": "union Value {\n    int count;\n    double price;\n};",
+        "example": "#include <stdio.h>\n\nenum Kind { COUNT, PRICE };\n\nstruct Reading {\n    enum Kind kind;\n    union {\n        int count;\n        double price;\n    } value;\n};\n\nint main(void) {\n    struct Reading item = {PRICE, {.price = 4.25}};\n    if (item.kind == PRICE) {\n        printf(\"Price %.2f\\n\", item.value.price);\n    } else {\n        printf(\"Count %d\\n\", item.value.count);\n    }\n    return 0;\n}",
+        "output": "Price 4.25",
+        "explanation": "The outer structure holds a tag and a union. The designated initializer selects price, and the matching tag directs the program to read it as a double. Storing count would reuse that same storage.",
+        "notes": "Update the tag whenever you change which union member is stored. The union has room for its largest member and may also include padding.",
+        "quiz": {
+            "statement": "The members of a union occupy ___ storage.",
+            "answer": "overlapping",
+            "distractors": [
+                "separate non-overlapping",
+                "independently allocated"
+            ]
+        },
+        "question": "Why pair an enum tag with a union when a reading can be a quantity or a price?",
+        "challenge": "Represent either an integer count or a decimal price using a tagged union. Initialize a price of 4.25 and print the correct member.",
+        "difficulty": "hard",
+        "prediction": "Which member does the tag select and how is it printed?"
+    },
+    "C Memory Management": {
+        "section": "Advanced Topics",
+        "icon": "memory",
+        "description": "C provides dynamic memory management using malloc(), calloc(), realloc(), and free().",
+        "syntax": "int *ptr = malloc(count * sizeof *ptr);",
+        "example": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *arr = malloc(5 * sizeof *arr);\n    if (!arr) return 1;\n    for (int i = 0; i < 5; i++) arr[i] = i * 2;\n    for (int i = 0; i < 5; i++) printf(\"%d \", arr[i]);\n    free(arr);\n    return 0;\n}",
+        "output": "0 2 4 6 8",
+        "explanation": "1. malloc() allocates memory\n2. free() deallocates memory\n3. Always free memory to avoid leaks",
+        "notes": "Check for NULL after memory allocation to avoid segmentation faults.",
+        "quiz": {
+            "statement": "A block obtained with malloc can be released using ___.",
+            "answer": "free",
+            "distractors": [
+                "delete",
+                "remove"
+            ]
+        },
+        "question": "What must you check and release when using malloc?",
+        "challenge": "Allocate space for five integers, store consecutive even numbers starting at zero, print and release them.",
+        "difficulty": "hard",
+        "prediction": "Which five numbers are stored and then displayed if allocation succeeds?"
+    },
+    "C Resizing Dynamic Arrays": {
+        "section": "Advanced Topics",
+        "icon": "memory",
+        "description": "Use realloc to request a new size for a dynamically allocated block. On success it preserves the original contents up to the smaller of the two sizes.",
+        "syntax": "int *next = realloc(data, count * sizeof *data);\nif (next != NULL) {\n    data = next;\n}",
+        "example": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *data = malloc(2 * sizeof *data);\n    if (!data) {\n        return EXIT_FAILURE;\n    }\n    data[0] = 4;\n    data[1] = 7;\n    int *next = realloc(data, 3 * sizeof *data);\n    if (!next) {\n        free(data);\n        return EXIT_FAILURE;\n    }\n    data = next;\n    data[2] = 9;\n    printf(\"%d %d %d\\n\", data[0], data[1], data[2]);\n    free(data);\n    return 0;\n}",
+        "output": "4 7 9",
+        "explanation": "The temporary pointer protects the original allocation if resizing fails. On success the block may have moved, so the code switches to the returned pointer and writes the extra slot before reading it.",
+        "notes": "This example uses fixed small sizes. For a computed count, guard against overflow in count * sizeof *data and handle an empty array separately.",
+        "quiz": {
+            "statement": "If realloc fails for a positive requested size, the original allocation ___.",
+            "answer": "remains valid",
+            "distractors": [
+                "is automatically freed",
+                "is replaced with a zero-length block"
+            ]
+        },
+        "question": "Why store the result of realloc in a temporary pointer before replacing the original?",
+        "challenge": "Grow a two-integer allocation to three, preserve 4 and 7, append 9 and release memory on every exit path.",
+        "difficulty": "hard",
+        "prediction": "Which values remain after successful resizing and insertion?"
+    },
+    "C Linked Lists": {
+        "section": "Data Structures and Algorithms",
+        "icon": "link",
+        "description": "A singly linked list connects nodes through next pointers. Each node stores its own data and the address of the following node, or a null pointer at the end.",
+        "syntax": "struct Node {\n    int value;\n    struct Node *next;\n};",
+        "example": "#include <stdio.h>\n\nstruct Node {\n    int value;\n    struct Node *next;\n};\n\nint main(void) {\n    struct Node tail = {8, NULL};\n    struct Node middle = {5, &tail};\n    struct Node head = {3, &middle};\n    int sum = 0;\n    for (struct Node *p = &head; p != NULL; p = p->next) {\n        sum += p->value;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+        "output": "16",
+        "explanation": "The loop begins at head and follows next through the nodes holding 3, 5 and 8. After the last node it reaches NULL and stops before dereferencing it. Traversal takes linear time.",
+        "notes": "These nodes are local objects that stay alive for the whole traversal. For a heap-allocated list, save the next pointer before freeing each node.",
+        "quiz": {
+            "statement": "In a null-terminated singly linked list, the final node’s next pointer is ___.",
+            "answer": "NULL",
+            "distractors": [
+                "the head address",
+                "its own address"
+            ]
+        },
+        "question": "How does a singly linked list traversal know when to stop?",
+        "challenge": "Connect three local nodes containing 3, 5 and 8, then traverse the links to sum their values.",
+        "difficulty": "hard",
+        "prediction": "What total is obtained by walking the nodes?"
+    },
+    "C Stacks": {
+        "section": "Data Structures and Algorithms",
+        "icon": "layers-outline",
+        "description": "A stack removes the most recently pushed element first. An array and a count can implement constant-time push and pop operations within a fixed capacity.",
+        "syntax": "items[count++] = value;\nvalue = items[--count];",
+        "example": "#include <stdio.h>\n\nenum { CAPACITY = 3 };\nstruct Stack {\n    int items[CAPACITY];\n    int count;\n};\n\nint push(struct Stack *s, int value) {\n    if (s->count == CAPACITY) return 0;\n    s->items[s->count++] = value;\n    return 1;\n}\n\nint pop(struct Stack *s, int *value) {\n    if (s->count == 0) return 0;\n    *value = s->items[--s->count];\n    return 1;\n}\n\nint main(void) {\n    struct Stack s = {0};\n    int value;\n    if (!push(&s, 10) || !push(&s, 20)) return 1;\n    while (pop(&s, &value)) {\n        printf(\"%d\\n\", value);\n    }\n    return 0;\n}",
+        "output": "20\n10",
+        "explanation": "The count marks the next free position. Push writes there and increments the count. Pop decrements first so the index refers to the last occupied slot. An empty stack returns zero without reading any value.",
+        "notes": "Check for a full stack before every push and an empty one before every pop. A separate success flag lets zero remain a valid stored value.",
+        "quiz": {
+            "statement": "After pushing 10 and then 20 onto an empty stack, the first pop returns ___.",
+            "answer": "20",
+            "distractors": [
+                "10",
+                "2"
+            ]
+        },
+        "question": "Why does a stack decrement the count before reading the item during pop?",
+        "challenge": "Implement a bounded stack with guarded push and pop. Push 10 and 20 and print the values in removal order.",
+        "difficulty": "hard",
+        "prediction": "In which order are the two items removed?"
+    },
+    "C Circular Queues": {
+        "section": "Data Structures and Algorithms",
+        "icon": "repeat",
+        "description": "A queue removes items in arrival order. A circular array reuses freed positions by wrapping an index to the start.",
+        "syntax": "int tail = (front + count) % CAPACITY;\nfront = (front + 1) % CAPACITY;",
+        "example": "#include <stdio.h>\n\nenum { CAPACITY = 2 };\nstruct Queue {\n    int data[CAPACITY];\n    int front, count;\n};\n\nint offer(struct Queue *q, int value) {\n    if (q->count == CAPACITY) return 0;\n    int tail = (q->front + q->count) % CAPACITY;\n    q->data[tail] = value;\n    ++q->count;\n    return 1;\n}\n\nint take(struct Queue *q, int *value) {\n    if (q->count == 0) return 0;\n    *value = q->data[q->front];\n    q->front = (q->front + 1) % CAPACITY;\n    --q->count;\n    return 1;\n}\n\nint main(void) {\n    struct Queue q = {0};\n    int value;\n    if (!offer(&q, 7) || !offer(&q, 8)) return 1;\n    if (!take(&q, &value) || !offer(&q, 9)) return 1;\n    while (take(&q, &value)) {\n        printf(\"%d\\n\", value);\n    }\n    return 0;\n}",
+        "output": "8\n9",
+        "explanation": "After removing 7, the front index is 1 and one item remains. The next insertion index is (1 + 1) % 2, so 9 occupies slot zero. The removal order stays 8 then 9.",
+        "notes": "A separate count distinguishes a full queue from an empty one even when insertion and removal indices coincide. Both operations take constant time.",
+        "quiz": {
+            "statement": "In a circular queue with capacity 2, the index immediately after slot 1 wraps to ___.",
+            "answer": "0",
+            "distractors": [
+                "2",
+                "-1"
+            ]
+        },
+        "question": "How does a circular queue reuse slots while preserving first-in, first-out order?",
+        "challenge": "Fill a two-slot queue with 7 and 8, remove 7, enqueue 9 and print the remaining items in arrival order.",
+        "difficulty": "hard",
+        "prediction": "Which two values come out of the queue?"
+    },
+    "C Binary Search": {
+        "section": "Data Structures and Algorithms",
+        "icon": "magnify",
+        "description": "Binary search halves the remaining search interval at each comparison in an ordered array. A linear search can instead scan unsorted values one by one.",
+        "syntax": "int mid = low + (high - low) / 2;",
+        "example": "#include <stdio.h>\n\nint find(const int a[], int n, int key) {\n    int low = 0, high = n;\n    while (low < high) {\n        int mid = low + (high - low) / 2;\n        if (a[mid] == key) return mid;\n        if (a[mid] < key) {\n            low = mid + 1;\n        } else {\n            high = mid;\n        }\n    }\n    return -1;\n}\n\nint main(void) {\n    int values[] = {2, 5, 9, 12, 18};\n    printf(\"%d\\n\", find(values, 5, 12));\n    printf(\"%d\\n\", find(values, 5, 7));\n    return 0;\n}",
+        "output": "3\n-1",
+        "explanation": "The lower bound is included and the upper bound is excluded. Sorted order lets a comparison discard one half safely. The search finds 12 at index 3, while the empty interval for 7 signals a miss.",
+        "notes": "With nonnegative int bounds, low + (high - low) / 2 avoids adding two large indices directly. Binary search takes logarithmic time and may return any matching duplicate.",
+        "quiz": {
+            "statement": "The half-open search interval [low, high) with low <= high is empty precisely when ___.",
+            "answer": "low equals high",
+            "distractors": [
+                "high equals low + 1",
+                "low is less than high"
+            ]
+        },
+        "question": "Why can binary search discard half the remaining items after one comparison?",
+        "challenge": "Search the sorted values 2, 5, 9, 12 and 18 for 12 and 7. Print a zero-based index or -1 for each search.",
+        "difficulty": "hard",
+        "prediction": "Which index and missing-value signal are returned?"
+    },
+    "C Insertion Sort": {
+        "section": "Data Structures and Algorithms",
+        "icon": "sort",
+        "description": "Insertion sort builds an ordered prefix one element at a time. Save the next value, shift larger neighbors to the right and fill the gap.",
+        "syntax": "while (j > 0 && a[j - 1] > key) {\n    a[j] = a[j - 1];\n    --j;\n}\na[j] = key;",
+        "example": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {6, 3, 5, 2};\n    int n = sizeof a / sizeof a[0];\n    for (int i = 1; i < n; ++i) {\n        int key = a[i];\n        int j = i;\n        while (j > 0 && a[j - 1] > key) {\n            a[j] = a[j - 1];\n            --j;\n        }\n        a[j] = key;\n    }\n    for (int i = 0; i < n; ++i) {\n        printf(\"%d%c\", a[i], i + 1 == n ? '\\n' : ' ');\n    }\n    return 0;\n}",
+        "output": "2 3 5 6",
+        "explanation": "The first pass shifts 6 to insert 3. Each later pass preserves the sorted prefix. Checking j > 0 first prevents an invalid subscript, and moving only strictly larger elements keeps equal items in their original order.",
+        "notes": "This in-place algorithm uses constant extra space. It does linear work for already sorted input and quadratic work in the worst case.",
+        "quiz": {
+            "statement": "A stable ascending insertion sort shifts earlier elements when their values are ___ the saved key.",
+            "answer": "strictly greater than",
+            "distractors": [
+                "less than",
+                "equal to"
+            ]
+        },
+        "question": "What keeps insertion sort stable when two elements have equal keys?",
+        "challenge": "Sort 6, 3, 5 and 2 in ascending order by inserting each new value into a sorted prefix.",
+        "difficulty": "hard",
+        "prediction": "What is the final sequence after insertion sort?"
+    },
+    "C Reference": {
+        "section": "References",
+        "icon": "book-open",
+        "description": "C reference materials include keywords, standard libraries, functions, and syntax rules essential for programming.",
+        "syntax": "sizeof(type)",
+        "example": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%zu\\n\", sizeof(char));\n    return 0;\n}",
+        "output": "1",
+        "explanation": "The C standard defines sizeof(char) as one byte, even on systems where a byte has more than eight bits. Print the size_t result using %zu in C99 or later.",
+        "notes": "Consult the appropriate ISO C standard or a language reference such as cppreference. Check the standard version and any compiler-specific extensions.",
+        "quiz": {
+            "statement": "The operator that reports the size of an object in bytes is ___.",
+            "answer": "sizeof",
+            "distractors": [
+                "strlen",
+                "size"
+            ]
+        },
+        "question": "How do you distinguish a standard library feature from a compiler extension?",
+        "challenge": "Look up sizeof and print the size of a char in C bytes.",
+        "difficulty": "medium",
+        "prediction": "What size does C report for one char?"
+    },
+    "C Keywords": {
+        "section": "References",
+        "icon": "key-variant",
+        "description": "Keywords in C are reserved words that have special meaning to the compiler and cannot be used as identifiers.",
+        "syntax": "int, return, void, if, else, while, for, break, continue, etc.",
+        "example": "int main() {\n    int a = 10;\n    if (a > 5) return 1;\n    return 0;\n}",
+        "output": "No console output. The program returns 1.",
+        "explanation": "The available keywords depend on the C standard version. In the example int declares an integer, if selects a branch, and return sets the exit status of the program.",
+        "notes": "Avoid using keywords as variable or function names.",
+        "quiz": {
+            "statement": "The token ___ is reserved and cannot name a local variable.",
+            "answer": "return",
+            "distractors": [
+                "value",
+                "result"
+            ]
+        },
+        "question": "Why can a name that worked in one C standard become invalid in another?",
+        "challenge": "Exit with status 1 if a value is greater than five. Try 10.",
+        "difficulty": "medium",
+        "prediction": "What is the exit status and is anything printed?"
+    },
+    "C <stdio.h>": {
+        "section": "References",
+        "icon": "file-code",
+        "description": "`<stdio.h>` is the standard input/output library in C. It provides functions like printf(), scanf(), fopen(), etc.",
+        "syntax": "#include <stdio.h>",
+        "example": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello, World!\");\n    return 0;\n}",
+        "output": "Hello, World!",
+        "explanation": "1. Includes functions for input/output\n2. Required for printf, scanf, etc.",
+        "notes": "Always include stdio.h when using I/O functions.",
+        "quiz": {
+            "statement": "The header declaring printf is ___.",
+            "answer": "stdio.h",
+            "distractors": [
+                "ctype.h",
+                "math.h"
+            ]
+        },
+        "question": "Which header provides formatted input and output functions?",
+        "challenge": "Use the standard I/O header to display Hello, World!",
+        "difficulty": "medium",
+        "prediction": "Which greeting reaches standard output?"
+    },
+    "C <stdlib.h>": {
+        "section": "References",
+        "icon": "file-code",
+        "description": "`<stdlib.h>` provides general utility functions including memory allocation, process control, and conversions.",
+        "syntax": "#include <stdlib.h>",
+        "example": "#include <stdlib.h>\n\nint main() {\n    int *ptr = malloc(10 * sizeof *ptr);\n    if (!ptr) return EXIT_FAILURE;\n    free(ptr);\n    return 0;\n}",
+        "output": "No console output. Returns 0 on success and EXIT_FAILURE on allocation failure.",
+        "explanation": "1. Includes malloc(), free(), atoi(), exit(), etc.",
+        "notes": "Use when performing dynamic memory operations or conversions.",
+        "quiz": {
+            "statement": "The header declaring malloc is ___.",
+            "answer": "stdlib.h",
+            "distractors": [
+                "string.h",
+                "stdio.h"
+            ]
+        },
+        "question": "Which general utilities does stdlib.h provide?",
+        "challenge": "Allocate room for ten integers and release it without printing anything.",
+        "difficulty": "medium",
+        "prediction": "What happens on allocation success and on failure?"
+    },
+    "C <string.h>": {
+        "section": "References",
+        "icon": "file-code",
+        "description": "`<string.h>` contains functions for manipulating C strings and arrays.",
+        "syntax": "#include <string.h>",
+        "example": "#include <string.h>\n#include <stdio.h>\n\nint main() {\n    char str[20] = \"Hello\";\n    strcat(str, \" World\");\n    printf(\"%s\", str);\n    return 0;\n}",
+        "output": "Hello World",
+        "explanation": "1. Functions: strcpy(), strlen(), strcat(), strcmp(), etc.",
+        "notes": "Allow space for both strings and one terminating null byte. The source and destination must not overlap.",
+        "quiz": {
+            "statement": "The function that appends one C string to another is ___.",
+            "answer": "strcat",
+            "distractors": [
+                "strcmp",
+                "strlen"
+            ]
+        },
+        "question": "What capacity does a destination array need before concatenation?",
+        "challenge": "Append a space and World to a mutable Hello buffer.",
+        "difficulty": "medium",
+        "prediction": "What does the buffer contain after concatenation?"
+    },
+    "C <math.h>": {
+        "section": "References",
+        "icon": "file-code",
+        "description": "`<math.h>` provides mathematical functions such as sqrt(), pow(), sin(), cos(), etc.",
+        "syntax": "#include <math.h>",
+        "example": "#include <math.h>\n#include <stdio.h>\n\nint main() {\n    printf(\"Square root of 16 is %.1f\", sqrt(16));\n    return 0;\n}",
+        "output": "Square root of 16 is 4.0",
+        "explanation": "1. Requires linking with -lm (on some systems)\n2. Returns double values",
+        "notes": "Include math.h and use -lm when compiling with GCC.",
+        "quiz": {
+            "statement": "Some GCC toolchains require the linker option ___ for math functions.",
+            "answer": "-lm",
+            "distractors": [
+                "-c",
+                "-E"
+            ]
+        },
+        "question": "Which build option may be necessary when using math.h functions?",
+        "challenge": "Print the square root of 16 with one fractional digit.",
+        "difficulty": "medium",
+        "prediction": "How many decimal places does the result show?"
+    },
+    "C <ctype.h>": {
+        "section": "References",
+        "icon": "file-code",
+        "description": "`<ctype.h>` contains functions for character classification and conversion.",
+        "syntax": "#include <ctype.h>",
+        "example": "#include <ctype.h>\n#include <stdio.h>\n\nint main() {\n    char c = 'a';\n    printf(\"%c to upper: %c\", c, toupper(c));\n    return 0;\n}",
+        "output": "a to upper: A",
+        "explanation": "1. Functions: isalpha(), isdigit(), toupper(), tolower(), etc.",
+        "notes": "Use these functions to validate or convert characters easily.",
+        "quiz": {
+            "statement": "The function that converts a lowercase letter to uppercase is ___.",
+            "answer": "toupper",
+            "distractors": [
+                "isupper",
+                "tolower"
+            ]
+        },
+        "question": "Which header supports both character classification and case conversion?",
+        "challenge": "Convert the letter a to uppercase and show both forms.",
+        "difficulty": "medium",
+        "prediction": "Which two characters appear in the conversion message?"
+    }
+}

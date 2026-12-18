@@ -16,7 +16,13 @@ export default function TutorialContentView({
   const data = course.lessons.filter(
     lesson =>
       (!stlOrOop || lesson.stlOrOop) &&
-      matches(query, lesson.section, lesson.title),
+      matches(
+        query,
+        lesson.section,
+        lesson.title,
+        lesson.description,
+        lesson.syntax,
+      ),
   );
   return (
     <Page title={stlOrOop ? 'STL & OOP Concepts' : course.name + ' lessons'}>

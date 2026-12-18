@@ -30,14 +30,14 @@ export default function CourseView({courseId}: CourseProps) {
     },
     {
       label: 'Practice Programs',
-      detail: course.problems.length + ' exercises with solutions',
+      detail: course.problems.length + ' exercises and quizzes',
       icon: 'code-tags',
       color: '#068167',
       open: () => nav.practice(courseId),
     },
     {
       label: 'Interview Questions',
-      detail: 'Tap a question to check your answer',
+      detail: 'Concepts, interviews and code predictions',
       icon: 'chat-question-outline',
       color: '#BE415E',
       open: () => nav.interview(courseId),

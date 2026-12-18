@@ -88,5 +88,221 @@
     "category": "interaction",
     "solution": ".join {\n  color: white;\n  background-color: navy;\n  padding: 0.8rem 1.2rem;\n}\n.join:focus-visible {\n  outline: 3px solid navy;\n  outline-offset: 4px;\n}\n@media (hover: hover) and (prefers-reduced-motion: no-preference) {\n  .join { transition: transform 150ms ease; }\n  .join:hover { transform: translateY(-2px); }\n}",
     "explanation": "The focus rule is independent of the media query. The transition and the translation require both hover support and permission for motion."
+  },
+  {
+    "id": 11,
+    "title": "Repair a Class Rule",
+    "description": "Make elements with class alert use a maroon foreground and an ivory background.",
+    "difficulty": "easy",
+    "category": "syntax",
+    "solution": ".alert {\n  color: maroon;\n  background-color: ivory;\n}",
+    "explanation": "A class selector begins with a dot. Each declaration needs a colon between property and value and a separator before the next declaration.",
+    "kind": "Debug",
+    "starter": "alert {\n  color = maroon\n  background-color: ivory;\n}"
+  },
+  {
+    "id": 12,
+    "title": "Style PDF Downloads",
+    "description": "Give links ending in .pdf a dashed underline without affecting other links.",
+    "difficulty": "easy",
+    "category": "selectors",
+    "solution": "a[href$=\".pdf\"] { text-decoration: underline dashed; }",
+    "explanation": "The suffix condition checks the end of the href value. A link with extra query text after .pdf would need a different match."
+  },
+  {
+    "id": 13,
+    "title": "Fix a Missing Divider",
+    "description": "Show a solid gray 2px bottom border on every .entry.",
+    "difficulty": "easy",
+    "category": "borders",
+    "solution": ".entry { border-bottom: 2px solid gray; }",
+    "explanation": "The shorthand must supply a visible border style. A width and color alone leave the style at none.",
+    "kind": "Debug",
+    "starter": ".entry { border-bottom: 2px gray; }"
+  },
+  {
+    "id": 14,
+    "title": "Highlight a Lead Paragraph",
+    "description": "Italicize only the first paragraph immediately following each h3 in a .chapter.",
+    "difficulty": "easy",
+    "category": "selectors",
+    "solution": ".chapter h3 + p { font-style: italic; }",
+    "explanation": "The adjacent sibling combinator targets a paragraph only when the heading immediately precedes it under the same parent."
+  },
+  {
+    "id": 15,
+    "title": "Correct Badge Spacing",
+    "description": "Give a .pill 4px above and below its text and 12px on both sides. Keep the entire space inside the colored area.",
+    "difficulty": "easy",
+    "category": "box model",
+    "solution": ".pill {\n  background: lavender;\n  padding: 4px 12px;\n}",
+    "explanation": "Padding lies inside the background. The first shorthand value covers the vertical axis and the second covers the horizontal axis.",
+    "kind": "Debug",
+    "starter": ".pill {\n  background: lavender;\n  margin: 12px 4px;\n}"
+  },
+  {
+    "id": 16,
+    "title": "Use Inherited Fonts",
+    "description": "Make form buttons and text areas match the surrounding font and text color.",
+    "difficulty": "easy",
+    "category": "typography",
+    "solution": "form button,\nform textarea {\n  font: inherit;\n  color: inherit;\n}",
+    "explanation": "Explicit inheritance replaces browser font and color choices on these controls with values from each parent."
+  },
+  {
+    "id": 17,
+    "title": "Style a Disabled Control",
+    "description": "Give disabled buttons a gray background and a not-allowed cursor. Keep other buttons unchanged.",
+    "difficulty": "easy",
+    "category": "interaction",
+    "solution": "button:disabled {\n  background-color: #ddd;\n  cursor: not-allowed;\n}",
+    "explanation": "The pseudo-class matches controls already disabled in the document. The cursor alone cannot disable an action."
+  },
+  {
+    "id": 18,
+    "title": "Fix Quote Sizing",
+    "description": "Size a blockquote at 1.25 times the root font and add left padding equal to its own font size.",
+    "difficulty": "easy",
+    "category": "units",
+    "solution": "blockquote { font-size: 1.25rem; padding-left: 1em; }",
+    "explanation": "Rem uses the root font, while em on padding follows the resulting quote font size.",
+    "kind": "Debug",
+    "starter": "blockquote { font-size: 1.25em; padding-left: 1rem; }"
+  },
+  {
+    "id": 19,
+    "title": "Crop Portraits into Circles",
+    "description": "Render .avatar images as 72px circles with no stretching and preserve the upper center of a portrait.",
+    "difficulty": "medium",
+    "category": "images",
+    "solution": ".avatar {\n  width: 72px;\n  height: 72px;\n  border-radius: 50%;\n  object-fit: cover;\n  object-position: center top;\n}",
+    "explanation": "Equal dimensions and a 50% radius form a circle. Cover crops without distorting the original image."
+  },
+  {
+    "id": 20,
+    "title": "Repair a Fading Notice",
+    "description": "Keep text and icons fully opaque while reducing only the white background of .toast to 75% opacity.",
+    "difficulty": "medium",
+    "category": "colors",
+    "solution": ".toast { background: rgb(255 255 255 / 75%); }",
+    "explanation": "Color alpha changes only the background paint. Element opacity would also fade descendants.",
+    "kind": "Debug",
+    "starter": ".toast { background: white; opacity: 0.75; }"
+  },
+  {
+    "id": 21,
+    "title": "Wrap Text Around a Stamp",
+    "description": "Float .stamp to the right in .post and leave 1rem on its left. Ensure the post contains the image even when the text is short.",
+    "difficulty": "medium",
+    "category": "floats",
+    "solution": ".post { display: flow-root; }\n.post .stamp { float: right; margin-left: 1rem; }",
+    "explanation": "Creating a block formatting context includes floated children in the automatic height. Text flows to the left of the stamp."
+  },
+  {
+    "id": 22,
+    "title": "Fix a Sticky Section Title",
+    "description": "Make .group h3 stick at the top of its 15rem-tall scrolling parent with an opaque background.",
+    "difficulty": "medium",
+    "category": "positioning",
+    "solution": ".group { max-height: 15rem; overflow-y: auto; }\n.group h3 { position: sticky; top: 0; background: white; }",
+    "explanation": "Sticky positioning requires an inset for the intended axis. The opaque background keeps scrolling content from showing through.",
+    "kind": "Debug",
+    "starter": ".group { max-height: 15rem; overflow-y: auto; }\n.group h3 { position: sticky; background: white; }"
+  },
+  {
+    "id": 23,
+    "title": "Style a Bilingual Quote",
+    "description": "Add a 3px purple accent, 1rem of inner space on the reading-start side and 2rem of block margins for quotes in English or Arabic.",
+    "difficulty": "medium",
+    "category": "logical properties",
+    "solution": "blockquote {\n  border-inline-start: 3px solid purple;\n  padding-inline-start: 1rem;\n  margin-block: 2rem;\n}",
+    "explanation": "Logical inline properties follow the direction set in the HTML. The block margins separate the quote from surrounding paragraphs."
+  },
+  {
+    "id": 24,
+    "title": "Design a Print Receipt",
+    "description": "In print only, hide .actions and .menu, use black text on white and ask the browser to keep .receipt-total together.",
+    "difficulty": "medium",
+    "category": "print",
+    "solution": "@media print {\n  .actions, .menu { display: none; }\n  body { color: black; background: white; }\n  .receipt-total { break-inside: avoid; }\n}",
+    "explanation": "The media query limits these changes to printed output. Break avoidance works when the total can fit on a page."
+  },
+  {
+    "id": 25,
+    "title": "Keep a Toolbar Title Readable",
+    "description": "A .bar contains a long single-line .name and a .save button. Fix overflow by truncating the title with an ellipsis and preserving the button width.",
+    "difficulty": "medium",
+    "category": "flexbox",
+    "solution": ".bar { display: flex; gap: 1rem; }\n.name {\n  flex: 1;\n  min-width: 0;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.save { flex: none; }",
+    "explanation": "The zero minimum allows shrinking below the text’s natural width. Clipping, no wrapping and text-overflow produce the ellipsis. The button keeps its intrinsic width.",
+    "kind": "Debug",
+    "starter": ".bar { display: flex; gap: 1rem; }\n.name { flex: 1; white-space: nowrap; text-overflow: ellipsis; }\n.save { flex: 1; }"
+  },
+  {
+    "id": 26,
+    "title": "Mark the First Three Finishers",
+    "description": "In an ordered list with class finishers, bold the first three items and color only the first item’s marker gold.",
+    "difficulty": "medium",
+    "category": "pseudo-classes",
+    "solution": ".finishers > li:nth-child(-n + 3) { font-weight: bold; }\n.finishers > li:first-child::marker { color: #946600; }",
+    "explanation": "The expression selects positions three, two and one. The marker pseudo-element restricts the gold color to the winner’s number."
+  },
+  {
+    "id": 27,
+    "title": "Resolve a Cascade Conflict",
+    "description": "Keep the existing selectors but use cascade layers to ensure the primary button in #tools is teal. Avoid important declarations.",
+    "difficulty": "hard",
+    "category": "cascade",
+    "solution": "@layer base, actions;\n@layer base {\n  #tools button { background: silver; }\n}\n@layer actions {\n  .primary { background: teal; }\n}",
+    "explanation": "For normal declarations, layer priority takes effect before selector specificity. The later actions layer wins over the id rule.",
+    "kind": "Debug",
+    "starter": "#tools button { background: silver; }\n.primary { background: teal; }"
+  },
+  {
+    "id": 28,
+    "title": "Build a Container-Aware Ticket",
+    "description": "Stack .summary and .fare inside .ticket until the surrounding .slot reaches 24rem, then put the fare beside the summary. Let long text wrap.",
+    "difficulty": "hard",
+    "category": "container queries",
+    "solution": ".slot { container-type: inline-size; }\n.ticket { display: grid; gap: 0.75rem; }\n.summary { overflow-wrap: anywhere; }\n@container (min-width: 24rem) {\n  .ticket { grid-template-columns: minmax(0, 1fr) auto; }\n}",
+    "explanation": "The containing slot supplies the query width. The flexible track can shrink to zero, while the auto track reserves room for the fare."
+  },
+  {
+    "id": 29,
+    "title": "Build a Responsive Dashboard",
+    "description": "Place header, sidebar, main and footer children of .dash in one column below 50rem. Above that width, keep the header and footer full width and use a 14rem sidebar.",
+    "difficulty": "hard",
+    "category": "grid",
+    "solution": ".dash {\n  display: grid;\n  grid-template-areas: \"head\" \"side\" \"body\" \"foot\";\n  gap: 1rem;\n}\n.dash > header { grid-area: head; }\n.dash > aside { grid-area: side; }\n.dash > main { grid-area: body; min-width: 0; }\n.dash > footer { grid-area: foot; }\n@media (min-width: 50rem) {\n  .dash {\n    grid-template-columns: 14rem minmax(0, 1fr);\n    grid-template-areas: \"head head\" \"side body\" \"foot foot\";\n  }\n}",
+    "explanation": "The same named areas serve both layouts. Repeating head and foot across both cells makes them span the two columns."
+  },
+  {
+    "id": 30,
+    "title": "Fix an Overlapped Menu",
+    "description": "A positioned .header with a child .dropdown sits behind sibling .content. Keep the header and its dropdown above the content without changing the dropdown rule.",
+    "difficulty": "hard",
+    "category": "stacking",
+    "solution": ".header { position: relative; z-index: 3; }\n.dropdown { position: absolute; z-index: 100; }\n.content { position: relative; z-index: 2; }",
+    "explanation": "The sibling stacking contexts control the result. Raising the header context above content lifts its whole group, including the menu.",
+    "kind": "Debug",
+    "starter": ".header { position: relative; z-index: 1; }\n.dropdown { position: absolute; z-index: 100; }\n.content { position: relative; z-index: 2; }"
+  },
+  {
+    "id": 31,
+    "title": "Animate a Success Icon",
+    "description": "Give .success a single 300ms scale pulse with a midpoint of 1.2 only if motion is welcome. Preserve its normal size afterward.",
+    "difficulty": "hard",
+    "category": "animation",
+    "solution": "@keyframes pulse {\n  0%, 100% { transform: scale(1); }\n  50% { transform: scale(1.2); }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .success { display: inline-block; animation: pulse 300ms ease-in-out; }\n}",
+    "explanation": "The midpoint enlarges the icon and the final frame restores its size. A default single iteration avoids repeated movement."
+  },
+  {
+    "id": 32,
+    "title": "Adapt a Selected Plan",
+    "description": "Give every .plan a light outline. Where :has is supported, show a navy outline on plans containing a checked radio. Add an independent visible keyboard focus ring to the radio.",
+    "difficulty": "hard",
+    "category": "relational selectors",
+    "solution": ".plan { outline: 1px solid #aaa; }\n@supports selector(:has(*)) {\n  .plan:has(input[type=\"radio\"]:checked) {\n    outline: 3px solid navy;\n  }\n}\n.plan input:focus-visible {\n  outline: 2px solid teal;\n  outline-offset: 3px;\n}",
+    "explanation": "The baseline remains useful without the relational selector. Selection highlights the parent, while focus follows the interactive control itself."
   }
 ]

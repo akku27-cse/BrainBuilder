@@ -3,153 +3,1034 @@
     "section": "Basics",
     "icon": "information",
     "description": "SQL stands for Structured Query Language. It lets you describe which data to store, retrieve or change in a relational database.",
+    "syntax": "SELECT expression AS column_name;",
     "example": "SELECT 12 * 3 AS total;",
     "output": "total\n36",
     "explanation": "SELECT can evaluate an expression even when there is no table. AS gives the result column a readable heading.",
-    "notes": "These examples use SQLite syntax. To follow along, start with a fresh practice database and run Database Concepts, then SQL Syntax."
+    "notes": "These examples use SQLite syntax. To follow along, start with a fresh practice database and run Database Concepts, then SQL Syntax.",
+    "question": "How can SELECT evaluate and name an expression without reading a table?",
+    "challenge": "Multiply 12 by 3 and name the resulting column total.",
+    "quiz": {
+      "statement": "A SQL statement that evaluates 2 + 3 and returns a row can begin with ___.",
+      "answer": "SELECT",
+      "distractors": [
+        "INSERT",
+        "DROP"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What column heading and single value appear?"
   },
   "Database Concepts": {
     "section": "Basics",
     "icon": "database",
     "description": "A table stores rows with named columns. A primary key identifies a row even when several people have the same name.",
+    "syntax": "CREATE TABLE table_name (\n  id INTEGER PRIMARY KEY,\n  column_name TEXT NOT NULL\n);",
     "example": "CREATE TABLE users (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  age INTEGER CHECK (age >= 0),\n  country TEXT NOT NULL\n);\n\nINSERT INTO users (id, name, age, country)\nVALUES\n  (1, 'Aya', 24, 'IN'),\n  (2, 'Bo', 17, 'IN'),\n  (3, 'Cy', 32, 'GB'),\n  (4, 'Di', NULL, 'GB');\n\nSELECT id, name FROM users ORDER BY id;",
     "output": "id  name\n1   Aya\n2   Bo\n3   Cy\n4   Di",
     "explanation": "CREATE TABLE defines the structure. INSERT adds four rows. A missing age is allowed because only name and country are explicitly marked NOT NULL and the age check permits NULL.",
-    "notes": "Run this setup once. Keep the same database open for the remaining lessons."
+    "notes": "Run this setup once. Keep the same database open for the remaining lessons.",
+    "question": "Why can a user have a missing age when age has a nonnegative check?",
+    "challenge": "Create the users table with a primary key, required name and country, and optional nonnegative age. Add Aya, Bo, Cy and Di.",
+    "quiz": {
+      "statement": "The constraint used to identify a table’s rows uniquely is a ___.",
+      "answer": "PRIMARY KEY",
+      "distractors": [
+        "DEFAULT",
+        "CHECK (1)"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which IDs and names are returned after the inserts?"
   },
   "SQL Syntax": {
     "section": "Basics",
     "icon": "code-braces",
     "description": "SQL statements combine keywords, identifiers and values. Add a second table to track each order and its owner.",
+    "syntax": "CREATE TABLE child (\n  id INTEGER PRIMARY KEY,\n  parent_id INTEGER NOT NULL REFERENCES parent(id)\n);",
     "example": "PRAGMA foreign_keys = ON;\n\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  user_id INTEGER NOT NULL REFERENCES users(id),\n  amount INTEGER NOT NULL CHECK (amount > 0)\n);\n\nINSERT INTO orders (id, user_id, amount)\nVALUES\n  (101, 1, 40),\n  (102, 3, 60),\n  (103, 1, 20),\n  (104, 2, 80),\n  (105, 3, 30);\n\nSELECT COUNT(*) AS orders_placed FROM orders;",
     "output": "orders_placed\n5",
     "explanation": "The foreign key links user_id to users.id. More than one order can belong to the same user. Amounts here use whole units. Semicolons separate complete statements.",
-    "notes": "Run this step once after Database Concepts. In SQLite, enable foreign keys for each connection before starting a transaction."
+    "notes": "Run this step once after Database Concepts. In SQLite, enable foreign keys for each connection before starting a transaction.",
+    "question": "When should SQLite foreign key enforcement be enabled?",
+    "challenge": "Create orders linked to users with positive amounts, insert five orders and count them.",
+    "quiz": {
+      "statement": "In SQLite the connection setting for enforcing foreign keys is PRAGMA ___ = ON.",
+      "answer": "foreign_keys",
+      "distractors": [
+        "references",
+        "key_check"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How many order records are counted after setup?"
+  },
+  "SQL Data Types": {
+    "section": "Basics",
+    "icon": "format-list-bulleted",
+    "description": "SQLite stores values as NULL, INTEGER, REAL, TEXT or BLOB. Column declarations influence how values are converted when stored.",
+    "syntax": "SELECT typeof(column_name) FROM table_name;",
+    "example": "SELECT typeof(id) AS key_type,\n       typeof(name) AS name_type,\n       typeof(age) AS age_type\nFROM users\nWHERE id = 4;",
+    "output": "key_type  name_type  age_type\ninteger   text       null",
+    "explanation": "The typeof function reports the storage class of each value. The missing age has the null storage class even though age is declared INTEGER.",
+    "notes": "Other database engines can enforce stricter column types. Prefer integer minor units for exact currency amounts in SQLite.",
+    "question": "Why might typeof report null for a column declared INTEGER?",
+    "challenge": "Inspect the storage classes of id, name and age for user 4.",
+    "quiz": {
+      "statement": "In SQLite, typeof(12.5) returns ___.",
+      "answer": "real",
+      "distractors": [
+        "integer",
+        "decimal"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which storage classes are reported for the key, name and missing age?"
+  },
+  "Constraints and Defaults": {
+    "section": "Basics",
+    "icon": "check-circle-outline",
+    "description": "Use constraints to protect valid values. A default fills in a column omitted from an insert.",
+    "syntax": "CREATE TABLE table_name (\n  id INTEGER PRIMARY KEY,\n  code TEXT NOT NULL UNIQUE,\n  quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0)\n);",
+    "example": "BEGIN;\nCREATE TABLE products (\n  id INTEGER PRIMARY KEY,\n  sku TEXT NOT NULL UNIQUE,\n  stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0)\n);\nINSERT INTO products (sku) VALUES ('P10');\nSELECT sku, stock FROM products;\nROLLBACK;",
+    "output": "sku  stock\nP10  0",
+    "explanation": "The insert omits stock, so SQLite supplies zero. UNIQUE prevents a duplicate SKU. NOT NULL rejects a missing stock value and CHECK rejects negative stock.",
+    "notes": "An explicit NULL does not request a default. The example rolls back the temporary change so you can repeat it.",
+    "question": "How does omitting a column differ from inserting an explicit NULL into a required field with a default?",
+    "challenge": "Create a scratch products table with unique SKUs and nonnegative stock. Insert P10 using the stock default.",
+    "quiz": {
+      "statement": "A column value used when an INSERT omits that column is defined with ___.",
+      "answer": "DEFAULT",
+      "distractors": [
+        "CHECK",
+        "UNIQUE"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What stock value does the new SKU receive?"
+  },
+  "Normalization and Relationships": {
+    "section": "Basics",
+    "icon": "relation-many-to-many",
+    "description": "Separate repeated facts into tables. A linking table represents a many-to-many relationship by referring to the keys on both sides.",
+    "syntax": "CREATE TABLE links (\n  left_id INTEGER REFERENCES a(id),\n  right_id INTEGER REFERENCES b(id),\n  PRIMARY KEY (left_id, right_id)\n);",
+    "example": "BEGIN;\nCREATE TABLE groups_list (\n  id INTEGER PRIMARY KEY,\n  title TEXT NOT NULL\n);\nCREATE TABLE members (\n  user_id INTEGER NOT NULL REFERENCES users(id),\n  group_id INTEGER NOT NULL REFERENCES groups_list(id),\n  PRIMARY KEY (user_id, group_id)\n);\nINSERT INTO groups_list VALUES (1, 'Books'), (2, 'Music');\nINSERT INTO members VALUES (1, 1), (1, 2), (2, 1);\nSELECT user_id, group_id FROM members\nORDER BY user_id, group_id;\nROLLBACK;",
+    "output": "user_id  group_id\n1        1\n1        2\n2        1",
+    "explanation": "The group title lives in one row even if many people join. Each column in members can repeat, while the composite primary key prevents the same membership from appearing twice.",
+    "notes": "In SQLite, declare both key columns NOT NULL explicitly. Keep foreign key enforcement enabled on the connection.",
+    "question": "How does a composite key prevent duplicate memberships without limiting a person to one group?",
+    "challenge": "Model group membership so Aya belongs to Books and Music while Bo belongs to Books.",
+    "quiz": {
+      "statement": "A relationship from one order to its customer can be enforced with a ___.",
+      "answer": "foreign key",
+      "distractors": [
+        "sort order",
+        "column alias"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which user belongs to more than one group?"
+  },
+  "ALTER TABLE and DROP TABLE": {
+    "section": "Basics",
+    "icon": "table-edit",
+    "description": "Change a table definition with ALTER TABLE. Remove a table and its data with DROP TABLE.",
+    "syntax": "ALTER TABLE table_name ADD COLUMN column_name TEXT;\nDROP TABLE table_name;",
+    "example": "BEGIN;\nCREATE TEMP TABLE drafts (title TEXT);\nINSERT INTO drafts VALUES ('Orders');\nALTER TABLE drafts ADD COLUMN\n  version INTEGER NOT NULL DEFAULT 1;\nSELECT title, version FROM drafts;\nDROP TABLE temp.drafts;\nROLLBACK;",
+    "output": "title   version\nOrders  1",
+    "explanation": "The existing draft reads the default value for its new version column. DROP removes the whole scratch table, including its definition.",
+    "notes": "Keep schema experiments in a practice database. To remove selected rows and preserve the table, use DELETE with a condition.",
+    "question": "When would you choose DROP TABLE instead of DELETE?",
+    "challenge": "Create a temporary drafts table, add a version column defaulting to 1, display the existing draft and remove the table.",
+    "quiz": {
+      "statement": "To add a column to an existing SQLite table use ___ users ADD COLUMN nick TEXT.",
+      "answer": "ALTER TABLE",
+      "distractors": [
+        "UPDATE",
+        "DROP TABLE"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which column value is supplied to the existing row?"
   },
   "SELECT Statement": {
     "section": "Querying rows",
     "icon": "magnify",
     "description": "List the columns to return after SELECT and name the source table after FROM.",
+    "syntax": "SELECT column_name, expression AS alias\nFROM table_name;",
     "example": "SELECT name, country AS region\nFROM users\nORDER BY id;",
     "output": "name  region\nAya   IN\nBo    IN\nCy    GB\nDi    GB",
     "explanation": "The result has two columns. Renaming country in the result leaves its stored name unchanged.",
-    "notes": "SELECT * retrieves every column. An explicit column list makes the result shape easier to maintain."
+    "notes": "SELECT * retrieves every column. An explicit column list makes the result shape easier to maintain.",
+    "question": "Does a column alias rename the column in storage?",
+    "challenge": "Return each user’s name and country in id order, labeling country as region.",
+    "quiz": {
+      "statement": "In SELECT age AS years FROM users, the result column label is ___.",
+      "answer": "years",
+      "distractors": [
+        "age",
+        "users"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What are the column labels and which rows appear?"
+  },
+  "DISTINCT": {
+    "section": "Querying rows",
+    "icon": "filter-variant",
+    "description": "Use DISTINCT to keep one result row for each unique combination of selected values.",
+    "syntax": "SELECT DISTINCT column1, column2\nFROM table_name;",
+    "example": "SELECT DISTINCT country\nFROM users\nORDER BY country;",
+    "output": "country\nGB\nIN",
+    "explanation": "There are four users but only two recorded countries. Including the unique id would make every selected combination distinct.",
+    "notes": "Use ORDER BY explicitly when the order matters, even if the output already appears sorted.",
+    "question": "How can adding a unique id change a DISTINCT result?",
+    "challenge": "List the different user countries in alphabetical order.",
+    "quiz": {
+      "statement": "To eliminate duplicate rows from a query result write SELECT ___.",
+      "answer": "DISTINCT",
+      "distractors": [
+        "UNIQUE KEY",
+        "ALL"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which country codes remain after removing duplicates?"
   },
   "WHERE Clause": {
     "section": "Querying rows",
     "icon": "filter",
     "description": "WHERE keeps rows for which the condition is true. Combine conditions with AND, OR and parentheses.",
+    "syntax": "SELECT column_name FROM table_name\nWHERE condition1 AND (condition2 OR condition3);",
     "example": "SELECT name, age\nFROM users\nWHERE age > 18 AND country = 'IN'\nORDER BY id;",
     "output": "name  age\nAya   24",
     "explanation": "Aya meets both conditions. Bo is younger than 19, and Cy and Di live in a different country.",
-    "notes": "Use single quotes around text literals. Supply user-entered values through parameter binding in your database client."
+    "notes": "Use single quotes around text literals. Supply user-entered values through parameter binding in your database client.",
+    "question": "Which users qualify when both an age condition and a country condition must hold?",
+    "challenge": "Return names and ages of users older than 18 in IN, ordered by id.",
+    "quiz": {
+      "statement": "The clause that filters individual rows before aggregation is ___.",
+      "answer": "WHERE",
+      "distractors": [
+        "HAVING",
+        "ORDER BY"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which names and ages meet both conditions?"
   },
-  "ORDER BY": {
+  "IN and BETWEEN": {
     "section": "Querying rows",
-    "icon": "sort",
-    "description": "ORDER BY sorts a result. ASC sorts in ascending order and DESC reverses it. LIMIT returns a small portion of the sorted rows.",
-    "example": "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC\nLIMIT 3;",
-    "output": "id   amount\n104  80\n102  60\n101  40",
-    "explanation": "Sorting puts the largest orders first. If two amounts match, the lower id comes first. LIMIT then keeps the first three rows.",
-    "notes": "Without ORDER BY, row order is unspecified. For stable pagination, include a unique tie breaker."
+    "icon": "filter-outline",
+    "description": "Compare a value with a list using IN or a closed range using BETWEEN.",
+    "syntax": "WHERE column_name IN (value1, value2)\n  AND amount BETWEEN low AND high",
+    "example": "SELECT id, amount FROM orders\nWHERE user_id IN (1, 3)\n  AND amount BETWEEN 30 AND 60\nORDER BY id;",
+    "output": "id   amount\n101  40\n102  60\n105  30",
+    "explanation": "Both 30 and 60 pass because BETWEEN includes its endpoints. IN accepts either buyer while AND requires the amount check to pass too.",
+    "notes": "For timestamps covering one day, a lower bound with >= and an exclusive next-day bound with < avoids guessing the last fraction of a second.",
+    "question": "Are the limits included in a BETWEEN comparison?",
+    "challenge": "List orders from buyers 1 or 3 worth between 30 and 60, including both endpoints.",
+    "quiz": {
+      "statement": "The SQL condition 7 BETWEEN 3 AND 7 evaluates to ___.",
+      "answer": "true",
+      "distractors": [
+        "false",
+        "NULL"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which order IDs and amounts pass the two filters?"
+  },
+  "LIKE and Wildcards": {
+    "section": "Querying rows",
+    "icon": "text-search",
+    "description": "Match text against a simple pattern. A percent sign matches zero or more characters and an underscore matches exactly one.",
+    "syntax": "WHERE column_name LIKE 'prefix%'\nWHERE column_name LIKE '_x'",
+    "example": "SELECT name FROM users\nWHERE name LIKE '_y%'\nORDER BY name;",
+    "output": "name\nAya\nCy",
+    "explanation": "The underscore consumes the first character. The next must match y. The final percent sign accepts the remaining a in Aya or no extra letters in Cy.",
+    "notes": "Use an ESCAPE clause to search for literal wildcard characters. Case matching depends on the engine and its configuration.",
+    "question": "How many characters do the two LIKE wildcard symbols match?",
+    "challenge": "Find names whose second letter is y and sort them alphabetically.",
+    "quiz": {
+      "statement": "In a LIKE pattern, a single underscore matches ___ character.",
+      "answer": "exactly one",
+      "distractors": [
+        "zero or one",
+        "a literal percent"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which names match the supplied patterns?"
   },
   "NULL Values": {
     "section": "Querying rows",
     "icon": "help-circle-outline",
     "description": "NULL represents missing or unknown information. Use IS NULL or IS NOT NULL to check for it.",
+    "syntax": "SELECT COALESCE(column_name, fallback)\nFROM table_name\nWHERE column_name IS NULL;",
     "example": "SELECT name, COALESCE(age, 'Unknown') AS age\nFROM users\nWHERE age IS NULL;",
     "output": "name  age\nDi    Unknown",
     "explanation": "Di has no recorded age. COALESCE returns the first non-null argument, so the query displays a label without changing the row.",
-    "notes": "A comparison such as age = NULL evaluates to unknown and cannot satisfy a WHERE filter."
+    "notes": "A comparison such as age = NULL evaluates to unknown and cannot satisfy a WHERE filter.",
+    "question": "What does COALESCE do for display when an age is missing?",
+    "challenge": "Find users with missing ages and show Unknown in place of each missing value.",
+    "quiz": {
+      "statement": "The predicate for an unknown age is ___.",
+      "answer": "age IS NULL",
+      "distractors": [
+        "age = NULL",
+        "age <> NULL"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which row survives and what replaces its missing age?"
+  },
+  "ORDER BY": {
+    "section": "Querying rows",
+    "icon": "sort",
+    "description": "ORDER BY sorts a result. ASC sorts in ascending order and DESC reverses it. LIMIT returns a small portion of the sorted rows.",
+    "syntax": "ORDER BY first_column DESC, unique_column ASC\nLIMIT count",
+    "example": "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC\nLIMIT 3;",
+    "output": "id   amount\n104  80\n102  60\n101  40",
+    "explanation": "Sorting puts the largest orders first. If two amounts match, the lower id comes first. LIMIT then keeps the first three rows.",
+    "notes": "Without ORDER BY, row order is unspecified. For stable pagination, include a unique tie breaker.",
+    "question": "Why include a unique tie breaker when ordering a limited result?",
+    "challenge": "Return the three largest orders with lower ids first on ties.",
+    "quiz": {
+      "statement": "To put the largest amounts first use ORDER BY amount ___.",
+      "answer": "DESC",
+      "distractors": [
+        "ASC",
+        "FIRST"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which three orders appear first and in what order?"
+  },
+  "Pagination with LIMIT and OFFSET": {
+    "section": "Querying rows",
+    "icon": "page-next-outline",
+    "description": "Split a sorted result into pages by limiting the rows returned and specifying how many to skip.",
+    "syntax": "ORDER BY sort_key, unique_key\nLIMIT page_size OFFSET skipped_rows",
+    "example": "SELECT id, amount FROM orders\nORDER BY amount DESC, id ASC\nLIMIT 2 OFFSET 2;",
+    "output": "id   amount\n101  40\n105  30",
+    "explanation": "The ordering puts 80 and 60 first. Offset skips those rows. Limit takes the next two amounts, 40 and 30. The id gives equal amounts a stable order.",
+    "notes": "Offsets can shift if new records arrive. For large changing tables, consider continuing from the last seen sort key and id.",
+    "question": "Which rows does LIMIT 2 OFFSET 2 select from an ordered result?",
+    "challenge": "Show page two of orders sorted by descending amount and ascending id, two per page.",
+    "quiz": {
+      "statement": "LIMIT 5 OFFSET 10 skips ___ rows before returning a page.",
+      "answer": "10",
+      "distractors": [
+        "5",
+        "15"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which two records appear on this page?"
+  },
+  "CASE Expressions": {
+    "section": "Querying rows",
+    "icon": "source-branch",
+    "description": "Return a different value for each condition with a CASE expression. Conditions are considered in order.",
+    "syntax": "CASE\n  WHEN condition THEN value\n  ELSE fallback\nEND AS label",
+    "example": "SELECT name,\n  CASE\n    WHEN age IS NULL THEN 'Unknown'\n    WHEN age < 18 THEN 'Under 18'\n    ELSE '18+'\n  END AS age_group\nFROM users ORDER BY id;",
+    "output": "name  age_group\nAya   18+\nBo    Under 18\nCy    18+\nDi    Unknown",
+    "explanation": "The first true condition supplies the label. The explicit NULL branch prevents the missing age from reaching the 18+ fallback.",
+    "notes": "If no condition matches and ELSE is absent, CASE returns NULL.",
+    "question": "Why check for NULL before classifying ages with CASE?",
+    "challenge": "Label each age as Unknown, Under 18 or 18+ in user id order.",
+    "quiz": {
+      "statement": "The fallback result of a CASE expression when no WHEN matches is given by ___.",
+      "answer": "ELSE",
+      "distractors": [
+        "THEN",
+        "DEFAULT"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How does each person get classified, including the missing age?"
+  },
+  "SQL Functions": {
+    "section": "Functions and aggregation",
+    "icon": "function",
+    "description": "Aggregate functions summarize multiple rows. Scalar functions such as UPPER or LENGTH operate on individual values.",
+    "syntax": "SELECT COUNT(*), COUNT(column_name),\n       MIN(column_name), MAX(column_name)\nFROM table_name;",
+    "example": "SELECT COUNT(*) AS people,\n       COUNT(age) AS known_ages,\n       MIN(age) AS youngest,\n       MAX(age) AS oldest\nFROM users;",
+    "output": "people  known_ages  youngest  oldest\n4       3           17        32",
+    "explanation": "COUNT(age) counts only rows with an age. MIN and MAX also skip NULL, so Di does not affect the age range.",
+    "notes": "SUM and AVG generally return NULL if there are no non-null input values. Use COALESCE if a zero is appropriate.",
+    "question": "How do missing values affect MIN, MAX and counts of known ages?",
+    "challenge": "Count users and known ages, then find the youngest and oldest recorded ages.",
+    "quiz": {
+      "statement": "The aggregate that counts all rows including rows with missing ages is ___.",
+      "answer": "COUNT(*)",
+      "distractors": [
+        "COUNT(age)",
+        "COUNT(DISTINCT age)"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How do the two counts compare and what are the age limits?"
+  },
+  "Text Functions": {
+    "section": "Functions and aggregation",
+    "icon": "format-letter-case",
+    "description": "Build display labels by trimming whitespace, changing case and concatenating text in SQLite.",
+    "syntax": "SELECT upper(trim(column_name)) || suffix\nFROM table_name;",
+    "example": "SELECT upper(substr(name, 1, 1)) ||\n       '-' || lower(country) AS label\nFROM users ORDER BY id;",
+    "output": "label\nA-in\nB-in\nC-gb\nD-gb",
+    "explanation": "The substr call starts at character one and takes one character. Upper and lower adjust case, and the double pipe joins the parts.",
+    "notes": "SQLite’s built-in upper and lower functions handle ASCII case by default. Do not assume all writing systems follow the same conversion rules.",
+    "question": "How can SQLite combine a first initial and a lowercase country code into one label?",
+    "challenge": "Build labels from an uppercase first initial, a hyphen and a lowercase country code.",
+    "quiz": {
+      "statement": "The SQLite expression length('book') returns ___.",
+      "answer": "4",
+      "distractors": [
+        "5",
+        "3"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which labels are assembled from the names and country codes?"
+  },
+  "Numeric Functions and CAST": {
+    "section": "Functions and aggregation",
+    "icon": "calculator",
+    "description": "Control arithmetic by converting a value before division. Use ROUND to choose how many decimal places to retain.",
+    "syntax": "SELECT round(CAST(numerator AS REAL) / denominator, places);",
+    "example": "SELECT 7 / 2 AS whole,\n       CAST(7 AS REAL) / 2 AS precise,\n       round(10.0 / 3, 2) AS rounded;",
+    "output": "whole  precise  rounded\n3      3.5      3.33",
+    "explanation": "SQLite truncates the fractional part of integer division. Casting an operand to REAL first keeps a fractional result. Rounding 10 divided by 3 gives 3.33 at two decimal places.",
+    "notes": "Casting the result after integer division cannot recover the lost fraction.",
+    "question": "Why should you cast an operand before integer division?",
+    "challenge": "Compare integer and real division of 7 by 2, then round 10 divided by 3 to two decimal places.",
+    "quiz": {
+      "statement": "In SQLite, CAST(9.8 AS INTEGER) returns ___.",
+      "answer": "9",
+      "distractors": [
+        "10",
+        "9.8"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How do the integer, floating and rounded results differ?"
+  },
+  "Dates and Times": {
+    "section": "Functions and aggregation",
+    "icon": "calendar-outline",
+    "description": "Use SQLite date functions to calculate a due date, format a timestamp or measure elapsed days.",
+    "syntax": "SELECT date(date_value, '+7 days'),\n       strftime('%Y-%m', date_value);",
+    "example": "SELECT date('2026-02-22', '+10 days') AS due,\n       strftime('%Y-%m', '2026-02-22') AS period,\n       julianday('2026-03-04') -\n       julianday('2026-02-22') AS days;",
+    "output": "due         period   days\n2026-03-04  2026-02  10.0",
+    "explanation": "The date modifier crosses the February boundary. Strftime formats the year and month. Subtracting the two Julian day values gives ten elapsed days.",
+    "notes": "Keep timestamps in one consistent representation and time zone before comparing them.",
+    "question": "How can SQLite calculate elapsed days between two dates?",
+    "challenge": "Add ten days to 22 February 2026, format its start month and confirm the elapsed days to 4 March.",
+    "quiz": {
+      "statement": "The SQLite date function modifier that advances a date by one day is ___.",
+      "answer": "'+1 day'",
+      "distractors": [
+        "'-1 day'",
+        "'start of month'"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What due date, month and day interval are calculated?"
+  },
+  "Group By": {
+    "section": "Functions and aggregation",
+    "icon": "format-list-group",
+    "description": "GROUP BY collects rows with the same grouping key into one result row per group.",
+    "syntax": "SELECT grouping_column, COUNT(*)\nFROM table_name\nGROUP BY grouping_column;",
+    "example": "SELECT country, COUNT(*) AS people\nFROM users\nGROUP BY country\nORDER BY country;",
+    "output": "country  people\nGB       2\nIN       2",
+    "explanation": "Cy and Di form one group. Aya and Bo form the other. COUNT(*) counts all rows, including the row with no recorded age.",
+    "notes": "For portable queries, include each selected non-aggregate expression in the grouping keys.",
+    "question": "Does a missing age affect a country’s COUNT(*) total?",
+    "challenge": "Count people in each country and order the country totals alphabetically.",
+    "quiz": {
+      "statement": "To calculate one total per country, add ___.",
+      "answer": "GROUP BY country",
+      "distractors": [
+        "ORDER BY country",
+        "LIMIT 1"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How many people are counted in each country?"
+  },
+  "HAVING": {
+    "section": "Functions and aggregation",
+    "icon": "filter-outline",
+    "description": "WHERE filters input rows before grouping. HAVING filters groups after aggregate values have been computed.",
+    "syntax": "SELECT group_key, SUM(value)\nFROM table_name\nWHERE row_condition\nGROUP BY group_key\nHAVING SUM(value) >= threshold;",
+    "example": "SELECT user_id, SUM(amount) AS total\nFROM orders\nWHERE amount >= 30\nGROUP BY user_id\nHAVING SUM(amount) >= 70\nORDER BY user_id;",
+    "output": "user_id  total\n2        80\n3        90",
+    "explanation": "The 20-unit order is removed before grouping. User 1 then has only 40 units, so the HAVING clause excludes that group.",
+    "notes": "Use WHERE for conditions on individual orders so fewer rows need to be grouped.",
+    "question": "How does excluding the 20-unit order affect the first buyer’s grouped total?",
+    "challenge": "Ignore orders below 30 and keep buyers whose remaining orders total at least 70.",
+    "quiz": {
+      "statement": "A group-level condition on COUNT(*) belongs in ___.",
+      "answer": "HAVING",
+      "distractors": [
+        "WHERE",
+        "FROM"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which user totals survive the group filter?"
+  },
+  "Conditional Aggregation": {
+    "section": "Functions and aggregation",
+    "icon": "chart-bar",
+    "description": "Compute several measures in one grouped result by placing a CASE expression inside an aggregate.",
+    "syntax": "SUM(CASE WHEN condition THEN 1 ELSE 0 END)",
+    "example": "SELECT user_id, COUNT(*) AS orders_count,\n  SUM(CASE WHEN amount >= 40 THEN 1 ELSE 0 END) AS large_count\nFROM orders\nGROUP BY user_id\nORDER BY user_id;",
+    "output": "user_id  orders_count  large_count\n1        2             1\n2        1             1\n3        2             1",
+    "explanation": "Each qualifying row contributes one to the sum. All rows still count toward orders_count, so users with small orders keep their full total.",
+    "notes": "A WHERE condition on amount would discard small orders before both aggregates run.",
+    "question": "How can you count qualifying orders without discarding smaller orders from a buyer’s total count?",
+    "challenge": "For each buyer count all orders and separately count those worth at least 40.",
+    "quiz": {
+      "statement": "To count only paid rows with SUM, use SUM(CASE WHEN paid = 1 THEN 1 ELSE ___ END).",
+      "answer": "0",
+      "distractors": [
+        "1",
+        "-1"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How do the total and qualifying counts differ for each user?"
   },
   "Joins": {
     "section": "Combining data",
     "icon": "link",
     "description": "A join combines rows according to a condition. A LEFT JOIN also returns each left-side row with no match.",
+    "syntax": "SELECT a.column_name, b.column_name\nFROM table_a AS a\nLEFT JOIN table_b AS b ON b.a_id = a.id;",
     "example": "SELECT u.name, o.amount\nFROM users AS u\nLEFT JOIN orders AS o ON o.user_id = u.id\nORDER BY u.id, o.id;",
     "output": "name  amount\nAya   40\nAya   20\nBo    80\nCy    60\nCy    30\nDi    NULL",
     "explanation": "Each order produces a matching row. Di has no order, so the columns from orders are NULL on that row. An inner join would omit Di.",
-    "notes": "Put filters on the right-hand table in ON when unmatched left rows should still appear."
+    "notes": "Put filters on the right-hand table in ON when unmatched left rows should still appear.",
+    "question": "Where should a right-table filter go when unmatched left rows must remain?",
+    "challenge": "Show each person and all their order amounts, including people without orders.",
+    "quiz": {
+      "statement": "A LEFT JOIN preserves unmatched rows from ___ input.",
+      "answer": "the left",
+      "distractors": [
+        "only the right",
+        "neither"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What appears for the person without an order?"
   },
-  "Group By": {
+  "Inner Joins": {
     "section": "Combining data",
-    "icon": "format-list-group",
-    "description": "GROUP BY collects rows with the same grouping key into one result row per group.",
-    "example": "SELECT country, COUNT(*) AS people\nFROM users\nGROUP BY country\nORDER BY country;",
-    "output": "country  people\nGB       2\nIN       2",
-    "explanation": "Cy and Di form one group. Aya and Bo form the other. COUNT(*) counts all rows, including the row with no recorded age.",
-    "notes": "For portable queries, include each selected non-aggregate expression in the grouping keys."
+    "icon": "link-variant",
+    "description": "An INNER JOIN keeps only matching pairs. Aggregate those pairs to summarize orders by buyer.",
+    "syntax": "FROM a INNER JOIN b ON b.a_id = a.id",
+    "example": "SELECT u.name, SUM(o.amount) AS spent\nFROM users AS u\nINNER JOIN orders AS o ON o.user_id = u.id\nGROUP BY u.id, u.name\nORDER BY u.id;",
+    "output": "name  spent\nAya   60\nBo    80\nCy    90",
+    "explanation": "The join finds five matching pairs. Di has no orders and produces no pair. Grouping by user id and name gives one total per buyer even when names coincide.",
+    "notes": "JOIN without a modifier also means an inner join in SQLite. Compare with LEFT JOIN when all users must appear.",
+    "question": "Why group order totals by user id as well as name?",
+    "challenge": "Calculate each buyer’s spending, excluding users with no orders.",
+    "quiz": {
+      "statement": "An INNER JOIN returns pairs for which the join condition is ___.",
+      "answer": "true",
+      "distractors": [
+        "false",
+        "NULL"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which people and spending totals appear?"
   },
-  "HAVING": {
+  "Cross Joins": {
     "section": "Combining data",
-    "icon": "filter-outline",
-    "description": "WHERE filters input rows before grouping. HAVING filters groups after aggregate values have been computed.",
-    "example": "SELECT user_id, SUM(amount) AS total\nFROM orders\nWHERE amount >= 30\nGROUP BY user_id\nHAVING SUM(amount) >= 70\nORDER BY user_id;",
-    "output": "user_id  total\n2        80\n3        90",
-    "explanation": "The 20-unit order is removed before grouping. User 1 then has only 40 units, so the HAVING clause excludes that group.",
-    "notes": "Use WHERE for conditions on individual orders so fewer rows need to be grouped."
+    "icon": "grid",
+    "description": "Build every combination of two sets with a CROSS JOIN.",
+    "syntax": "SELECT a.value, b.value FROM a CROSS JOIN b;",
+    "example": "SELECT u.name, slots.slot\nFROM users AS u\nCROSS JOIN (\n  SELECT 'AM' AS slot UNION ALL SELECT 'PM'\n) AS slots\nWHERE u.id <= 2\nORDER BY u.id, slots.slot;",
+    "output": "name  slot\nAya   AM\nAya   PM\nBo    AM\nBo    PM",
+    "explanation": "Two selected people each combine with two slots to make four rows. No key comparison removes a pair.",
+    "notes": "Estimate the product of the input sizes before combining large sets. A missing join condition can produce many unintended pairs.",
+    "question": "How many rows does a cross join of two people and two time slots produce?",
+    "challenge": "Generate all AM and PM options for the first two users.",
+    "quiz": {
+      "statement": "A cross join between three and four rows produces ___ rows.",
+      "answer": "12",
+      "distractors": [
+        "7",
+        "4"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which name and time slot pairs are produced?"
+  },
+  "Self Joins": {
+    "section": "Combining data",
+    "icon": "account-multiple-outline",
+    "description": "Join a table to itself with different aliases to compare two rows from the same collection.",
+    "syntax": "FROM table_name AS a\nJOIN table_name AS b ON a.group_id = b.group_id\n  AND a.id < b.id",
+    "example": "SELECT a.name AS first_name, b.name AS second_name\nFROM users AS a\nJOIN users AS b ON a.country = b.country\n  AND a.id < b.id\nORDER BY a.id;",
+    "output": "first_name  second_name\nAya         Bo\nCy          Di",
+    "explanation": "The country comparison finds people in the same group. Requiring the first id to be smaller eliminates self-pairs and prevents each pair from appearing in both directions.",
+    "notes": "For hierarchical records, the two aliases can represent a child and the parent identified by its parent_id.",
+    "question": "How can a self join avoid pairing a user with themselves or listing the same pair twice?",
+    "challenge": "Find each unique pair of people in the same country.",
+    "quiz": {
+      "statement": "When joining a table to itself, distinguish the two instances with ___.",
+      "answer": "different table aliases",
+      "distractors": [
+        "equal row counts",
+        "duplicate output headings"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which pairs share a country without repeating a person?"
+  },
+  "UNION and UNION ALL": {
+    "section": "Combining data",
+    "icon": "set-all",
+    "description": "Combine compatible result sets vertically. UNION removes duplicate rows and UNION ALL preserves them.",
+    "syntax": "SELECT value FROM table_a\nUNION ALL\nSELECT value FROM table_b;",
+    "example": "SELECT country FROM users WHERE id <= 2\nUNION\nSELECT country FROM users WHERE id > 2\nORDER BY country;",
+    "output": "country\nGB\nIN",
+    "explanation": "Each half contains a repeated country. UNION returns one copy of each country across the combined result. UNION ALL would return four rows.",
+    "notes": "Each SELECT must supply the same number of columns in corresponding positions. Use one final ORDER BY for the combined set.",
+    "question": "How does UNION ALL handle a country that appears in multiple rows?",
+    "challenge": "Combine the countries of the first two users and the remaining users into one distinct ordered list.",
+    "quiz": {
+      "statement": "To combine two compatible SELECT results while retaining duplicates use ___.",
+      "answer": "UNION ALL",
+      "distractors": [
+        "UNION",
+        "INTERSECT"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which country codes remain when the results are combined?"
+  },
+  "INTERSECT and EXCEPT": {
+    "section": "Combining data",
+    "icon": "set-center",
+    "description": "Use INTERSECT for values present in both result sets. EXCEPT returns distinct rows found only on the left.",
+    "syntax": "SELECT value FROM a\nEXCEPT\nSELECT value FROM b;",
+    "example": "SELECT id FROM users\nEXCEPT\nSELECT user_id FROM orders\nORDER BY id;",
+    "output": "id\n4",
+    "explanation": "All user ids form the left set. Removing buyer ids 1, 2 and 3 leaves id 4. INTERSECT on the same inputs would keep 1, 2 and 3.",
+    "notes": "Swapping the operands changes the meaning of EXCEPT. Align the selected columns in both statements.",
+    "question": "How does operand order affect EXCEPT?",
+    "challenge": "Subtract all buyer ids from all user ids to identify nonbuyers.",
+    "quiz": {
+      "statement": "To keep distinct rows found in the first query but absent from the second use ___.",
+      "answer": "EXCEPT",
+      "distractors": [
+        "INTERSECT",
+        "UNION"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which ID is left after the set operation?"
   },
   "Subqueries": {
     "section": "Combining data",
     "icon": "subdirectory-arrow-right",
     "description": "A subquery is a query nested inside another statement. A scalar subquery provides one value for a comparison.",
+    "syntax": "WHERE column_name > (SELECT AVG(column_name) FROM table_name)",
     "example": "SELECT id, amount\nFROM orders\nWHERE amount > (SELECT AVG(amount) FROM orders)\nORDER BY id;",
     "output": "id   amount\n102  60\n104  80",
     "explanation": "The five orders total 230 units, so the average is 46. The outer query keeps the two amounts above that average.",
-    "notes": "For a membership check, IN can compare a value with a single column returned by a subquery."
+    "notes": "For a membership check, IN can compare a value with a single column returned by a subquery.",
+    "question": "How can a scalar subquery supply a comparison threshold?",
+    "challenge": "List orders whose amounts exceed the average of all orders.",
+    "quiz": {
+      "statement": "A subquery intended to supply one value is called a ___ subquery.",
+      "answer": "scalar",
+      "distractors": [
+        "cross",
+        "recursive join"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which orders exceed the calculated threshold?"
   },
-  "SQL Functions": {
-    "section": "Working with data",
-    "icon": "function",
-    "description": "Aggregate functions summarize multiple rows. Scalar functions such as UPPER or LENGTH operate on individual values.",
-    "example": "SELECT COUNT(*) AS people,\n       COUNT(age) AS known_ages,\n       MIN(age) AS youngest,\n       MAX(age) AS oldest\nFROM users;",
-    "output": "people  known_ages  youngest  oldest\n4       3           17        32",
-    "explanation": "COUNT(age) counts only rows with an age. MIN and MAX also skip NULL, so Di does not affect the age range.",
-    "notes": "SUM and AVG generally return NULL if there are no non-null input values. Use COALESCE if a zero is appropriate."
+  "Correlated Subqueries and EXISTS": {
+    "section": "Combining data",
+    "icon": "database-search",
+    "description": "A correlated subquery refers to the current outer row. EXISTS asks whether it finds any matching row.",
+    "syntax": "WHERE EXISTS (\n  SELECT 1 FROM b WHERE b.a_id = a.id\n)",
+    "example": "SELECT u.name FROM users AS u\nWHERE EXISTS (\n  SELECT 1 FROM orders AS o\n  WHERE o.user_id = u.id AND o.amount >= 50\n)\nORDER BY u.id;",
+    "output": "name\nBo\nCy",
+    "explanation": "For each user, the inner condition looks for their orders worth at least 50. One qualifying match is sufficient, so multiple matches never multiply the outer row.",
+    "notes": "NOT EXISTS finds rows without a match and avoids surprises from NULL values returned by a NOT IN subquery.",
+    "question": "Why does EXISTS return a person only once even with several matching orders?",
+    "challenge": "List people with at least one order worth 50 or more using a correlated subquery.",
+    "quiz": {
+      "statement": "EXISTS is true when its subquery returns ___.",
+      "answer": "at least one row",
+      "distractors": [
+        "no rows",
+        "only non-NULL columns"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which users have a matching order?"
   },
-  "SQL Data Types": {
-    "section": "Working with data",
-    "icon": "format-list-bulleted",
-    "description": "SQLite stores values as NULL, INTEGER, REAL, TEXT or BLOB. Column declarations influence how values are converted when stored.",
-    "example": "SELECT typeof(id) AS key_type,\n       typeof(name) AS name_type,\n       typeof(age) AS age_type\nFROM users\nWHERE id = 4;",
-    "output": "key_type  name_type  age_type\ninteger   text       null",
-    "explanation": "The typeof function reports the storage class of each value. The missing age has the null storage class even though age is declared INTEGER.",
-    "notes": "Other database engines can enforce stricter column types. Prefer integer minor units for exact currency amounts in SQLite."
+  "Views": {
+    "section": "Combining data",
+    "icon": "eye-outline",
+    "description": "Give a query a reusable name and select from it as you would from a table.",
+    "syntax": "CREATE VIEW view_name AS SELECT ...;\nSELECT * FROM view_name;",
+    "example": "BEGIN;\nCREATE TEMP VIEW large_orders AS\nSELECT id, user_id, amount FROM orders WHERE amount >= 50;\nSELECT id, amount FROM large_orders ORDER BY id;\nROLLBACK;",
+    "output": "id   amount\n102  60\n104  80",
+    "explanation": "The view stores a query definition, so selections reflect underlying table data. This temporary view belongs to the connection and disappears on rollback here.",
+    "notes": "SQLite views are read-only by default. Use DROP VIEW to remove a view definition without deleting base rows.",
+    "question": "How does a view reflect changes to its source table?",
+    "challenge": "Create a temporary view for orders of 50 or more, select their ids and amounts and undo the view creation.",
+    "quiz": {
+      "statement": "A named stored query can be defined using ___.",
+      "answer": "CREATE VIEW",
+      "distractors": [
+        "CREATE INDEX",
+        "CREATE TRIGGER"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which rows are read through the new view?"
   },
   "Transactions": {
-    "section": "Working with data",
+    "section": "Changing data",
     "icon": "undo",
     "description": "A transaction groups changes into a single unit. COMMIT keeps the changes and ROLLBACK discards them.",
+    "syntax": "BEGIN;\n-- related changes\nCOMMIT;\n-- Use ROLLBACK instead to discard the changes.",
     "example": "BEGIN;\nUPDATE orders\nSET amount = amount + 5\nWHERE id = 101;\n\nSELECT amount FROM orders WHERE id = 101;\nROLLBACK;\nSELECT amount FROM orders WHERE id = 101;",
     "output": "Before ROLLBACK: 45\nAfter ROLLBACK: 40",
     "explanation": "The first SELECT sees the pending update on this connection. ROLLBACK restores the original amount for the remaining lessons.",
-    "notes": "Use a WHERE clause to restrict an UPDATE or DELETE to its intended rows. Review the matching rows before making permanent changes."
+    "notes": "Use a WHERE clause to restrict an UPDATE or DELETE to its intended rows. Review the matching rows before making permanent changes.",
+    "question": "What does the same connection see before and after a transaction rollback?",
+    "challenge": "Increase order 101 by five, show the pending result, roll back and show the original amount.",
+    "quiz": {
+      "statement": "To discard all uncommitted changes in the current transaction, use ___.",
+      "answer": "ROLLBACK",
+      "distractors": [
+        "COMMIT",
+        "BEGIN"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How does the selected amount compare before and after rollback?"
+  },
+  "INSERT INTO": {
+    "section": "Changing data",
+    "icon": "database-plus-outline",
+    "description": "Add rows with an explicit column list so every value maps to the intended field.",
+    "syntax": "INSERT INTO table_name (column1, column2)\nVALUES (value1, value2), (value3, value4);",
+    "example": "BEGIN;\nINSERT INTO users (id, name, country)\nVALUES (5, 'Eli', 'US'), (6, 'Fay', 'IN');\nSELECT id, name, age FROM users WHERE id > 4 ORDER BY id;\nROLLBACK;",
+    "output": "id  name  age\n5   Eli   NULL\n6   Fay   NULL",
+    "explanation": "Both rows supply an id, name and country. Age is nullable and has no explicit default, so both new ages are NULL.",
+    "notes": "Use INSERT INTO destination (columns) SELECT ... to copy rows from another query. The rollback keeps this practice dataset unchanged.",
+    "question": "What happens when an insert omits a nullable age without an explicit default?",
+    "challenge": "Add Eli and Fay in one statement without ages, inspect both records and roll back.",
+    "quiz": {
+      "statement": "To add a user, start the statement with ___ users (id, name, country) VALUES (9, 'Li', 'IN').",
+      "answer": "INSERT INTO",
+      "distractors": [
+        "UPDATE",
+        "ALTER TABLE"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which names and ages are visible inside the transaction?"
+  },
+  "UPDATE": {
+    "section": "Changing data",
+    "icon": "database-edit-outline",
+    "description": "Change existing rows using SET expressions and restrict the change with WHERE.",
+    "syntax": "UPDATE table_name SET column_name = expression\nWHERE condition;",
+    "example": "BEGIN;\nUPDATE users SET age = 28 WHERE id = 4;\nSELECT name, age FROM users WHERE id = 4;\nROLLBACK;",
+    "output": "name  age\nDi    28",
+    "explanation": "Only the row with id 4 is selected for updating. The query reads the new value before rollback restores the missing age.",
+    "notes": "Preview the same WHERE condition with SELECT. An UPDATE without a WHERE clause targets every row.",
+    "question": "How does a primary-key filter limit the scope of an update?",
+    "challenge": "Temporarily set Di’s age to 28, read the new value and restore the original row.",
+    "quiz": {
+      "statement": "The clause assigning new values in an UPDATE is ___.",
+      "answer": "SET",
+      "distractors": [
+        "VALUES",
+        "AS"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Whose age changes and what value does the query return?"
+  },
+  "DELETE": {
+    "section": "Changing data",
+    "icon": "database-minus-outline",
+    "description": "Remove matching records while keeping the table and its schema.",
+    "syntax": "DELETE FROM table_name WHERE condition;",
+    "example": "BEGIN;\nSELECT id FROM orders WHERE amount < 30;\nDELETE FROM orders WHERE amount < 30;\nSELECT COUNT(*) AS remaining FROM orders;\nROLLBACK;",
+    "output": "id\n103\n\nremaining\n4",
+    "explanation": "Order 103 is the only row below 30. Removing it leaves four orders until the rollback restores it.",
+    "notes": "Use the same filter for preview and deletion. A DELETE without WHERE targets all rows, and foreign key rules can restrict or propagate deletions.",
+    "question": "Why preview a deletion with the same WHERE condition?",
+    "challenge": "Find orders below 30, temporarily delete them, count the remaining orders and restore the original data.",
+    "quiz": {
+      "statement": "Removing rows while retaining a table definition uses ___.",
+      "answer": "DELETE FROM",
+      "distractors": [
+        "DROP TABLE",
+        "DROP VIEW"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which order is removed and how many remain before rollback?"
+  },
+  "UPSERT": {
+    "section": "Changing data",
+    "icon": "database-sync-outline",
+    "description": "Handle a uniqueness conflict by updating the matching record instead of failing an insert.",
+    "syntax": "INSERT INTO t (id, value) VALUES (?, ?)\nON CONFLICT(id) DO UPDATE SET value = excluded.value;",
+    "example": "BEGIN;\nINSERT INTO users (id, name, age, country)\nVALUES (2, 'Bo', 18, 'IN')\nON CONFLICT(id) DO UPDATE SET age = excluded.age;\nSELECT id, name, age FROM users WHERE id = 2;\nROLLBACK;",
+    "output": "id  name  age\n2   Bo    18",
+    "explanation": "The primary key already contains 2. The conflict handler reads the proposed age through excluded.age and updates only that column on the existing row.",
+    "notes": "Use DO NOTHING if an existing key should keep all its original values. An UPSERT does not handle every kind of constraint failure.",
+    "question": "What value does excluded.age represent in an UPSERT?",
+    "challenge": "Attempt to insert user 2 and update only the age to 18 if that key exists. Inspect and undo the change.",
+    "quiz": {
+      "statement": "In SQLite an INSERT that updates on a unique key conflict can use ON CONFLICT(id) ___.",
+      "answer": "DO UPDATE SET name = excluded.name",
+      "distractors": [
+        "DO NOTHING",
+        "ROLLBACK TO id"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which existing record is updated and what is its age?"
+  },
+  "Savepoints": {
+    "section": "Changing data",
+    "icon": "bookmark-outline",
+    "description": "Mark an intermediate point so you can undo part of a transaction while retaining earlier changes.",
+    "syntax": "SAVEPOINT checkpoint;\nROLLBACK TO checkpoint;\nRELEASE checkpoint;",
+    "example": "BEGIN;\nUPDATE orders SET amount = 41 WHERE id = 101;\nSAVEPOINT revised;\nUPDATE orders SET amount = 50 WHERE id = 101;\nROLLBACK TO revised;\nRELEASE revised;\nSELECT amount FROM orders WHERE id = 101;\nROLLBACK;",
+    "output": "amount\n41",
+    "explanation": "ROLLBACK TO undoes the change to 50 and keeps the earlier 41. RELEASE removes the marker. The outer rollback returns the stored amount to 40.",
+    "notes": "Releasing an inner savepoint does not commit the surrounding transaction.",
+    "question": "How can you undo only the most recent edit within a larger transaction?",
+    "challenge": "Change order 101 to 41 and then 50. Undo the second edit, read the amount and roll everything back.",
+    "quiz": {
+      "statement": "To undo changes made after a savepoint named s without ending the transaction use ___.",
+      "answer": "ROLLBACK TO s",
+      "distractors": [
+        "RELEASE s",
+        "COMMIT"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which amount survives rollback to the savepoint?"
+  },
+  "Parameter Binding": {
+    "section": "Changing data",
+    "icon": "code-tags",
+    "description": "Keep SQL text and supplied values separate by binding parameters through the database client.",
+    "syntax": "SELECT name FROM users WHERE country = ? AND age >= ?;",
+    "example": "-- Bind ?1 to 'IN' and ?2 to 18 in the SQLite client.\nSELECT name FROM users\nWHERE country = ?1 AND age >= ?2\nORDER BY id;",
+    "output": "With the specified bindings:\nname\nAya",
+    "explanation": "The client sends the query and values separately. A bound country is treated as data even if it contains punctuation. The minimum age excludes Bo.",
+    "notes": "In a client without a binding interface, unbound SQLite parameters behave as NULL. Parameters represent values. Choose column names or sort directions from a fixed list in application code.",
+    "question": "Why should client applications send filter values separately from SQL text?",
+    "challenge": "Use two bound parameters for country IN and minimum age 18, then return matching names in id order.",
+    "quiz": {
+      "statement": "A positional parameter placeholder supported by SQLite is ___.",
+      "answer": "?",
+      "distractors": [
+        "'?'",
+        "'%s'"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which name is returned with the specified parameter bindings?"
   },
   "Common Table Expressions": {
     "section": "Advanced topics",
     "icon": "table",
     "description": "WITH gives a temporary name to a query result for use within one SQL statement.",
+    "syntax": "WITH name AS (SELECT ...)\nSELECT ... FROM name;",
     "example": "WITH totals AS (\n  SELECT user_id, SUM(amount) AS spent\n  FROM orders\n  GROUP BY user_id\n)\nSELECT u.name, t.spent\nFROM totals AS t\nJOIN users AS u ON u.id = t.user_id\nORDER BY t.spent DESC, u.id;",
     "output": "name  spent\nCy    90\nBo    80\nAya   60",
     "explanation": "The common table expression first calculates one total per buyer. The outer query joins each total to the corresponding name. Di has no total.",
-    "notes": "This approach separates aggregation from formatting and sorting without creating a permanent table."
+    "notes": "This approach separates aggregation from formatting and sorting without creating a permanent table.",
+    "question": "How long does a name introduced by WITH stay available?",
+    "challenge": "Build a one-statement spending summary and join it to buyer names, highest total first.",
+    "quiz": {
+      "statement": "A nonrecursive common table expression begins with ___.",
+      "answer": "WITH",
+      "distractors": [
+        "OVER",
+        "USING"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "In what order are names and spending totals returned?"
+  },
+  "Recursive Queries": {
+    "section": "Advanced topics",
+    "icon": "file-tree-outline",
+    "description": "Build a sequence or traverse a hierarchy using a starting result and a recursive step.",
+    "syntax": "WITH RECURSIVE sequence(n) AS (\n  SELECT start_value\n  UNION ALL\n  SELECT n + 1 FROM sequence WHERE n < end_value\n)\nSELECT n FROM sequence;",
+    "example": "WITH RECURSIVE weeks(n) AS (\n  SELECT 1\n  UNION ALL\n  SELECT n + 1 FROM weeks WHERE n < 3\n)\nSELECT n AS week FROM weeks ORDER BY n;",
+    "output": "week\n1\n2\n3",
+    "explanation": "The first SELECT supplies 1. The recursive step produces 2 and 3. After 3 the condition fails and no new rows are produced.",
+    "notes": "Always identify the stopping condition. Hierarchies with cycles may also need a visited-path check.",
+    "question": "What keeps a recursive sequence from continuing indefinitely?",
+    "challenge": "Generate week numbers 1 through 3 using a recursive query.",
+    "quiz": {
+      "statement": "The initial rows in a recursive CTE are supplied by its ___ term.",
+      "answer": "anchor",
+      "distractors": [
+        "recursive",
+        "order-by"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Where does the generated week sequence stop?"
   },
   "Window Functions": {
     "section": "Advanced topics",
     "icon": "view-list-outline",
     "description": "A window function computes a value across related rows while keeping one result row per input row.",
+    "syntax": "SUM(value) OVER (\n  PARTITION BY group_key ORDER BY sort_key\n  ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n)",
     "example": "SELECT user_id, id, amount,\n       SUM(amount) OVER (\n         PARTITION BY user_id\n         ORDER BY id\n         ROWS BETWEEN UNBOUNDED PRECEDING\n                  AND CURRENT ROW\n       ) AS running\nFROM orders\nORDER BY user_id, id;",
     "output": "user_id  id   amount  running\n1        101  40      40\n1        103  20      60\n2        104  80      80\n3        102  60      60\n3        105  30      90",
     "explanation": "PARTITION BY starts a new total for each buyer. The frame includes all earlier rows in the partition and the current row.",
-    "notes": "The ordering inside OVER controls the calculation. The final ORDER BY controls the display order."
+    "notes": "The ordering inside OVER controls the calculation. The final ORDER BY controls the display order.",
+    "question": "What roles do the ordering inside OVER and the final ORDER BY play?",
+    "challenge": "Show a running order amount for each buyer in order id sequence.",
+    "quiz": {
+      "statement": "The clause that distinguishes a window calculation such as SUM(amount) OVER (...) is ___.",
+      "answer": "OVER",
+      "distractors": [
+        "HAVING",
+        "LIMIT"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How does the running sum restart for each user?"
+  },
+  "Ranking Rows": {
+    "section": "Advanced topics",
+    "icon": "podium",
+    "description": "Assign a position to each row and choose how equal values should affect the rank of the next row.",
+    "syntax": "ROW_NUMBER() OVER (ORDER BY key)\nRANK() OVER (ORDER BY key)\nDENSE_RANK() OVER (ORDER BY key)",
+    "example": "WITH scores(points) AS (VALUES (9), (9), (6))\nSELECT points,\n  RANK() OVER (ORDER BY points DESC) AS place,\n  DENSE_RANK() OVER (ORDER BY points DESC) AS dense_place\nFROM scores ORDER BY points DESC;",
+    "output": "points  place  dense_place\n9       1      1\n9       1      1\n6       3      2",
+    "explanation": "Both 9s share first place. RANK skips the occupied second position, whereas DENSE_RANK counts distinct scores and gives 6 second place.",
+    "notes": "Use ROW_NUMBER when every row needs a unique position, adding a unique tie breaker for reproducible numbering.",
+    "question": "Why do RANK and DENSE_RANK disagree after tied scores?",
+    "challenge": "Compare ordinary and dense rankings for the scores 9, 9 and 6.",
+    "quiz": {
+      "statement": "The ranking function that assigns equal ranks to ties without gaps is ___.",
+      "answer": "DENSE_RANK()",
+      "distractors": [
+        "ROW_NUMBER()",
+        "RANK()"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which rank values follow the tie under the two ranking methods?"
+  },
+  "LAG and LEAD": {
+    "section": "Advanced topics",
+    "icon": "swap-vertical",
+    "description": "Read values from a previous or following row without joining a table to itself.",
+    "syntax": "LAG(value) OVER (PARTITION BY group_key ORDER BY key)\nLEAD(value) OVER (PARTITION BY group_key ORDER BY key)",
+    "example": "SELECT id, amount,\n  LAG(amount) OVER (ORDER BY id) AS previous,\n  LEAD(amount) OVER (ORDER BY id) AS following\nFROM orders ORDER BY id;",
+    "output": "id   amount  previous  following\n101  40      NULL      60\n102  60      40        20\n103  20      60        80\n104  80      20        30\n105  30      80        NULL",
+    "explanation": "The first order has no previous row and the last has no following row. The default for a missing neighbor is NULL.",
+    "notes": "Add PARTITION BY user_id to restart the comparison for each buyer. Use a unique ordering to make the neighbors predictable.",
+    "question": "What do LAG and LEAD return when a neighboring row is missing?",
+    "challenge": "Show each order’s amount alongside the previous and following amounts by id.",
+    "quiz": {
+      "statement": "To fetch a previous row’s value in a defined window order use ___.",
+      "answer": "LAG",
+      "distractors": [
+        "LEAD",
+        "COUNT"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What do the first and last rows show for missing neighbors?"
   },
   "Indexes": {
     "section": "Advanced topics",
     "icon": "database-search",
     "description": "An index stores search keys in a structure the database can use to find rows efficiently.",
+    "syntax": "CREATE INDEX IF NOT EXISTS index_name\nON table_name (first_column, second_column);",
     "example": "CREATE INDEX IF NOT EXISTS orders_by_user_amount\nON orders(user_id, amount);\n\nSELECT id, amount\nFROM orders\nWHERE user_id = 1 AND amount >= 30\nORDER BY amount;",
     "output": "id   amount\n101  40",
     "explanation": "The index groups entries by user and orders them by amount within each user. This matches the equality condition followed by the range condition.",
-    "notes": "An index takes storage and adds write work. Prefix the SELECT with EXPLAIN QUERY PLAN to see whether SQLite chooses it. Small tables may be faster to scan."
+    "notes": "An index takes storage and adds write work. Prefix the SELECT with EXPLAIN QUERY PLAN to see whether SQLite chooses it. Small tables may be faster to scan.",
+    "question": "What costs should you consider before adding an index?",
+    "challenge": "Create an index on buyer and amount, then find buyer 1’s orders worth at least 30.",
+    "quiz": {
+      "statement": "An extra index on a table generally requires maintenance when rows are ___.",
+      "answer": "inserted",
+      "distractors": [
+        "selected for display",
+        "counted without modification"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which order and amount match the indexed lookup?"
+  },
+  "Query Plans": {
+    "section": "Advanced topics",
+    "icon": "database-search",
+    "description": "Inspect how SQLite proposes to find rows before deciding whether an index will help.",
+    "syntax": "EXPLAIN QUERY PLAN SELECT ... FROM table_name WHERE condition;",
+    "example": "EXPLAIN QUERY PLAN\nSELECT id, amount FROM orders\nWHERE user_id = 3 AND amount >= 50\nORDER BY amount;",
+    "output": "A plan describing a search or scan. With the previous index, a possible detail is SEARCH orders USING COVERING INDEX orders_by_user_amount (user_id=? AND amount>?).",
+    "explanation": "SEARCH indicates that SQLite narrows access to a subset. SCAN indicates a traversal. A covering index supplies every column needed by this query, including the rowid used by the integer primary key.",
+    "notes": "The plan can change with table size, statistics and SQLite version. Compare the plan with actual timing on representative data.",
+    "question": "How do SEARCH, SCAN and a covering index differ in a SQLite query plan?",
+    "challenge": "Inspect the plan for finding buyer 3’s orders worth at least 50 in amount order.",
+    "quiz": {
+      "statement": "The SQLite command prefix that summarizes a query access strategy is ___.",
+      "answer": "EXPLAIN QUERY PLAN",
+      "distractors": [
+        "SHOW PLAN",
+        "DESCRIBE TABLE"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What kind of access does the plan describe for the lookup?"
+  },
+  "Triggers": {
+    "section": "Advanced topics",
+    "icon": "lightning-bolt-outline",
+    "description": "Run a database action automatically when a row is inserted, updated or deleted.",
+    "syntax": "CREATE TRIGGER trigger_name AFTER UPDATE OF column_name ON table_name\nBEGIN\n  -- statement using OLD and NEW\nEND;",
+    "example": "BEGIN;\nCREATE TEMP TABLE changes_log (\n  order_id INTEGER, before_amount INTEGER, after_amount INTEGER\n);\nCREATE TEMP TRIGGER record_amount\nAFTER UPDATE OF amount ON main.orders\nWHEN OLD.amount <> NEW.amount\nBEGIN\n  INSERT INTO changes_log\n  VALUES (NEW.id, OLD.amount, NEW.amount);\nEND;\nUPDATE orders SET amount = 55 WHERE id = 101;\nSELECT * FROM changes_log;\nROLLBACK;",
+    "output": "order_id  before_amount  after_amount\n101       40             55",
+    "explanation": "The trigger compares the old and new amounts for each affected row. It logs a real change once. Rolling back the outer transaction removes the update, temporary trigger and log.",
+    "notes": "Keep trigger actions small and document their side effects. An apparently simple update can cause additional writes.",
+    "question": "How can a trigger record only real changes to an order amount?",
+    "challenge": "Log the previous and new amounts when order 101 changes to 55, inspect the log and roll back the operation.",
+    "quiz": {
+      "statement": "A trigger scheduled after each insertion starts with an ___ event clause.",
+      "answer": "AFTER INSERT",
+      "distractors": [
+        "AFTER SELECT",
+        "INSTEAD OF DROP"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What old and new amounts are recorded in the audit row?"
   }
 }

@@ -88,5 +88,221 @@
     "category": "window functions",
     "solution": "WITH ranked AS (\n  SELECT user_id, id, amount,\n         ROW_NUMBER() OVER (\n           PARTITION BY user_id\n           ORDER BY amount DESC, id ASC\n         ) AS position\n  FROM orders\n)\nSELECT user_id, id, amount\nFROM ranked\nWHERE position = 1\nORDER BY user_id;",
     "explanation": "ROW_NUMBER starts at one for each user. Sorting by amount then id picks a single winner, including when the maximum is tied. In user order the winning order ids are 101, 104 and 102."
+  },
+  {
+    "id": 11,
+    "title": "Repair a Missing-Age Filter",
+    "description": "List names of users whose age is unknown. Keep the result alphabetic.",
+    "difficulty": "easy",
+    "category": "null values",
+    "solution": "SELECT name FROM users\nWHERE age IS NULL ORDER BY name;",
+    "explanation": "Equality with NULL is unknown. IS NULL identifies the missing age and returns Di.",
+    "kind": "Debug",
+    "starter": "SELECT name FROM users WHERE age = NULL ORDER BY name;"
+  },
+  {
+    "id": 12,
+    "title": "Count Countries",
+    "description": "Return the number of different country codes in the users table.",
+    "difficulty": "easy",
+    "category": "aggregation",
+    "solution": "SELECT COUNT(DISTINCT country) AS country_count FROM users;",
+    "explanation": "The distinct aggregate counts GB and IN once each, returning 2."
+  },
+  {
+    "id": 13,
+    "title": "Build a Name Badge",
+    "description": "Display each user’s name followed by their country in parentheses. Sort by id.",
+    "difficulty": "easy",
+    "category": "text functions",
+    "solution": "SELECT name || ' (' || country || ')' AS badge\nFROM users ORDER BY id;",
+    "explanation": "SQLite concatenates strings with double pipes. The first label is Aya (IN)."
+  },
+  {
+    "id": 14,
+    "title": "Repair a Range Filter",
+    "description": "Select the ids of orders from 20 up to but excluding 60. Sort by amount, then id.",
+    "difficulty": "easy",
+    "category": "filtering",
+    "solution": "SELECT id FROM orders\nWHERE amount >= 20 AND amount < 60\nORDER BY amount, id;",
+    "explanation": "Both limits must hold. The original OR condition admits every sample row. The corrected order ids are 103, 105 and 101.",
+    "kind": "Debug",
+    "starter": "SELECT id FROM orders\nWHERE amount >= 20 OR amount < 60\nORDER BY amount, id;"
+  },
+  {
+    "id": 15,
+    "title": "List Short Names",
+    "description": "Find two-character names ending in o or i. Use LIKE and return names in alphabetical order.",
+    "difficulty": "easy",
+    "category": "patterns",
+    "solution": "SELECT name FROM users\nWHERE name LIKE '_o' OR name LIKE '_i'\nORDER BY name;",
+    "explanation": "Each underscore consumes exactly one character. Bo and Di fit these two patterns."
+  },
+  {
+    "id": 16,
+    "title": "Correct the Sort Direction",
+    "description": "Show the smallest order amount first and prefer lower ids on ties. Return only that first order.",
+    "difficulty": "easy",
+    "category": "sorting",
+    "solution": "SELECT id, amount FROM orders\nORDER BY amount ASC, id ASC LIMIT 1;",
+    "explanation": "Ascending amount puts 20 first. The second key chooses a stable winner, order 103 here.",
+    "kind": "Debug",
+    "starter": "SELECT id, amount FROM orders\nORDER BY amount DESC, id DESC LIMIT 1;"
+  },
+  {
+    "id": 17,
+    "title": "Estimate a Discount",
+    "description": "Show the amount after a 15% discount for every order. Round to two decimal places and sort by order id.",
+    "difficulty": "easy",
+    "category": "arithmetic",
+    "solution": "SELECT id, ROUND(amount * 0.85, 2) AS discounted\nFROM orders ORDER BY id;",
+    "explanation": "Keeping 85% multiplies each amount by 0.85. The first 40-unit order becomes 34."
+  },
+  {
+    "id": 18,
+    "title": "Repair a Percentage",
+    "description": "Compute the percentage of users with a recorded age as a real number. Return NULL for an empty table.",
+    "difficulty": "easy",
+    "category": "numeric functions",
+    "solution": "SELECT 100.0 * COUNT(age) / NULLIF(COUNT(*), 0) AS known_pct\nFROM users;",
+    "explanation": "The real literal forces fractional arithmetic before division. Three known ages out of four gives 75. NULLIF handles zero rows.",
+    "kind": "Debug",
+    "starter": "SELECT COUNT(age) / COUNT(*) * 100 AS known_pct\nFROM users;"
+  },
+  {
+    "id": 19,
+    "title": "Count Large Orders by User",
+    "description": "Show every user’s id and count of orders worth at least 50, including users with zero qualifying orders. Repair the filter.",
+    "difficulty": "medium",
+    "category": "joins",
+    "solution": "SELECT u.id, COUNT(o.id) AS large_orders\nFROM users AS u\nLEFT JOIN orders AS o\n  ON o.user_id = u.id AND o.amount >= 50\nGROUP BY u.id ORDER BY u.id;",
+    "explanation": "The join condition restricts matches while preserving users. Only Bo and Cy have qualifying orders, so the counts are 0, 1, 1 and 0.",
+    "kind": "Debug",
+    "starter": "SELECT u.id, COUNT(o.id) AS large_orders\nFROM users AS u\nLEFT JOIN orders AS o ON o.user_id = u.id\nWHERE o.amount >= 50\nGROUP BY u.id ORDER BY u.id;"
+  },
+  {
+    "id": 20,
+    "title": "Classify Order Sizes",
+    "description": "Count orders below 30 as small, orders from 30 through 59 as medium, and all larger orders as large. Sort labels alphabetically.",
+    "difficulty": "medium",
+    "category": "case expressions",
+    "solution": "WITH buckets AS (\n  SELECT CASE WHEN amount < 30 THEN 'small'\n              WHEN amount < 60 THEN 'medium'\n              ELSE 'large' END AS size\n  FROM orders\n)\nSELECT size, COUNT(*) AS quantity\nFROM buckets GROUP BY size ORDER BY size;",
+    "explanation": "The first matching branch classifies each order. There are two large, two medium and one small."
+  },
+  {
+    "id": 21,
+    "title": "Fix an Aggregate Filter",
+    "description": "Return buyer ids whose average order exceeds 40 and show that average, highest first.",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "solution": "SELECT user_id, AVG(amount) AS mean\nFROM orders GROUP BY user_id\nHAVING AVG(amount) > 40\nORDER BY mean DESC, user_id;",
+    "explanation": "HAVING runs on grouped results. Bo averages 80 and Cy averages 45, while Aya averages 30.",
+    "kind": "Debug",
+    "starter": "SELECT user_id, AVG(amount) AS mean\nFROM orders WHERE AVG(amount) > 40\nGROUP BY user_id ORDER BY mean DESC, user_id;"
+  },
+  {
+    "id": 22,
+    "title": "Find Countries with Nonbuyers",
+    "description": "Use EXCEPT to find nonbuyer ids, then return distinct country codes represented by those people.",
+    "difficulty": "medium",
+    "category": "set operations",
+    "solution": "SELECT DISTINCT country FROM users\nWHERE id IN (\n  SELECT id FROM users\n  EXCEPT SELECT user_id FROM orders\n)\nORDER BY country;",
+    "explanation": "Subtracting buyer ids first identifies Di. Subtracting countries instead would also remove GB because Cy placed an order."
+  },
+  {
+    "id": 23,
+    "title": "Measure Each Buyer’s Order Range",
+    "description": "For each buyer with more than one order, show the difference between their largest and smallest amounts. Order by buyer id.",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "solution": "SELECT user_id, MAX(amount) - MIN(amount) AS spread\nFROM orders\nGROUP BY user_id HAVING COUNT(*) > 1\nORDER BY user_id;",
+    "explanation": "The maximum minus minimum produces 20 for buyer 1 and 30 for buyer 3. The group with only one order is excluded."
+  },
+  {
+    "id": 24,
+    "title": "Model a Book Reservation",
+    "description": "Within a rolled-back transaction create a temporary holds table that disallows duplicate user and book pairs and limits days to 1 through 14. Demonstrate a seven-day default.",
+    "difficulty": "medium",
+    "category": "constraints",
+    "solution": "BEGIN;\nCREATE TEMP TABLE holds (\n  user_id INTEGER NOT NULL,\n  book_id INTEGER NOT NULL,\n  days INTEGER NOT NULL DEFAULT 7 CHECK (days BETWEEN 1 AND 14),\n  PRIMARY KEY (user_id, book_id)\n);\nINSERT INTO holds (user_id, book_id) VALUES (1, 20);\nSELECT * FROM holds;\nROLLBACK;",
+    "explanation": "The composite key rejects a duplicate hold. The default fills in 7 when days is omitted, while the range check limits explicit values."
+  },
+  {
+    "id": 25,
+    "title": "Preserve an Earlier Edit",
+    "description": "Temporarily raise buyer 1’s two orders by 10. Use a savepoint to undo a subsequent doubling. Show the revised buyer total and restore all original values.",
+    "difficulty": "medium",
+    "category": "transactions",
+    "solution": "BEGIN;\nUPDATE orders SET amount = amount + 10 WHERE user_id = 1;\nSAVEPOINT raised;\nUPDATE orders SET amount = 2 * amount WHERE user_id = 1;\nROLLBACK TO raised;\nRELEASE raised;\nSELECT SUM(amount) AS revised FROM orders WHERE user_id = 1;\nROLLBACK;",
+    "explanation": "The first edit changes 40 and 20 to 50 and 30. The savepoint rollback removes only the doubling, so the sum is 80 before the final rollback."
+  },
+  {
+    "id": 26,
+    "title": "Correct a Pairing Query",
+    "description": "Find unique ordered-by-id pairs of different orders from the same buyer. Remove self-pairs and reversed duplicates.",
+    "difficulty": "medium",
+    "category": "self joins",
+    "solution": "SELECT a.id, b.id FROM orders AS a\nJOIN orders AS b ON a.user_id = b.user_id AND a.id < b.id\nORDER BY a.id, b.id;",
+    "explanation": "The strict id comparison allows only the smaller id on the left. The two pairs are 101 with 103 and 102 with 105.",
+    "kind": "Debug",
+    "starter": "SELECT a.id, b.id FROM orders AS a\nJOIN orders AS b ON a.user_id = b.user_id\nORDER BY a.id, b.id;"
+  },
+  {
+    "id": 27,
+    "title": "Repair a Buyer Comparison",
+    "description": "For each order, subtract that buyer’s previous order amount in id sequence. A buyer’s first difference must be NULL.",
+    "difficulty": "hard",
+    "category": "window functions",
+    "solution": "SELECT id, user_id,\n  amount - LAG(amount) OVER (\n    PARTITION BY user_id ORDER BY id\n  ) AS change\nFROM orders ORDER BY id;",
+    "explanation": "Partitioning isolates each buyer’s history. Order 103 changes by -20 and 105 by -30. Every other order starts a history.",
+    "kind": "Debug",
+    "starter": "SELECT id, user_id,\n  amount - LAG(amount) OVER (ORDER BY id) AS change\nFROM orders ORDER BY id;"
+  },
+  {
+    "id": 28,
+    "title": "Calculate a Country Share",
+    "description": "Show each country’s revenue and its percentage of total revenue. Include only countries with orders, round percentages to one decimal and sort by country.",
+    "difficulty": "hard",
+    "category": "window functions",
+    "solution": "WITH revenue AS (\n  SELECT u.country, SUM(o.amount) AS total\n  FROM users AS u JOIN orders AS o ON u.id = o.user_id\n  GROUP BY u.country\n)\nSELECT country, total,\n  ROUND(100.0 * total / NULLIF(SUM(total) OVER (), 0), 1) AS pct\nFROM revenue ORDER BY country;",
+    "explanation": "The CTE groups 90 for GB and 140 for IN. The unpartitioned window supplies their combined 230 for percentages of 39.1 and 60.9."
+  },
+  {
+    "id": 29,
+    "title": "Generate a Week of Dates",
+    "description": "Use a recursive query to generate the seven days beginning 28 February 2028. Return day number and date in order.",
+    "difficulty": "hard",
+    "category": "recursive queries",
+    "solution": "WITH RECURSIVE days(n, day) AS (\n  SELECT 1, '2028-02-28'\n  UNION ALL\n  SELECT n + 1, date(day, '+1 day')\n  FROM days WHERE n < 7\n)\nSELECT n, day FROM days ORDER BY n;",
+    "explanation": "Each step advances one calendar day. The sequence includes leap day and ends on 5 March after seven rows."
+  },
+  {
+    "id": 30,
+    "title": "Find Orders Above a Buyer’s Average",
+    "description": "Find orders whose amounts exceed that buyer’s own average. Correct the query so each comparison stays within one buyer.",
+    "difficulty": "hard",
+    "category": "subqueries",
+    "solution": "SELECT o.id, o.amount FROM orders AS o\nWHERE o.amount > (\n  SELECT AVG(other.amount) FROM orders AS other\n  WHERE other.user_id = o.user_id\n)\nORDER BY o.id;",
+    "explanation": "The correlation compares each order only with its owner’s purchases. Orders 101 and 102 qualify. The single order for buyer 2 equals its owner’s average.",
+    "kind": "Debug",
+    "starter": "SELECT o.id, o.amount FROM orders AS o\nWHERE o.amount > (SELECT AVG(amount) FROM orders)\nORDER BY o.id;"
+  },
+  {
+    "id": 31,
+    "title": "Design a Second-Page Cursor",
+    "description": "After displaying an order with amount 60 and id 102, fetch the next two orders by descending amount and ascending id without OFFSET.",
+    "difficulty": "hard",
+    "category": "pagination",
+    "solution": "SELECT id, amount FROM orders\nWHERE amount < 60 OR (amount = 60 AND id > 102)\nORDER BY amount DESC, id ASC LIMIT 2;",
+    "explanation": "The next row has a smaller amount or the same amount with a larger id. Continuing after order 102 yields orders 101 and 105."
+  },
+  {
+    "id": 32,
+    "title": "Build a Rolling Sales Metric",
+    "description": "Show a moving average over the current order and up to two earlier orders by id. Include the first two incomplete windows and round to one decimal.",
+    "difficulty": "hard",
+    "category": "window functions",
+    "solution": "SELECT id,\n  ROUND(AVG(amount) OVER (\n    ORDER BY id ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n  ), 1) AS rolling_mean\nFROM orders ORDER BY id;",
+    "explanation": "The first two frames contain one and two rows. The final frame contains 20, 80 and 30, giving 43.3."
   }
 ]

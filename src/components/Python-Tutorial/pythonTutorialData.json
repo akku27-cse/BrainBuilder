@@ -2,146 +2,1101 @@
   "Python HOME": {
     "section": "Basics",
     "icon": "home",
-    "description": "Start with a short script, then learn to organize data, make decisions and reuse functions. Later lessons cover generators and resource management.",
+    "description": "Run a Python script, organize collections and define reusable functions and classes. Later lessons cover files, generators, asynchronous work and the standard library.",
     "syntax": "python3 learn.py",
     "example": "print('Ready to learn')",
     "output": "Ready to learn",
     "explanation": "Save the example as learn.py, open a terminal in the same directory and run the command above. The Python interpreter evaluates the script from top to bottom.",
-    "notes": "Use Python 3. On Windows, the launcher command may be py learn.py."
+    "notes": "Use Python 3.10 or later for these examples. On Windows, the launcher command may be py learn.py.",
+    "question": "How does the interpreter process a saved Python script?",
+    "challenge": "Save a script named learn.py that prints Ready to learn and run it from a terminal.",
+    "quiz": {
+      "statement": "The built-in function that displays a value is ___.",
+      "answer": "print",
+      "distractors": [
+        "input",
+        "repr"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What message is displayed when the script starts?"
   },
   "Python Intro": {
     "section": "Basics",
     "icon": "information",
     "description": "Python expressions produce values. You can pass a value directly to a function or keep it under a name for later use.",
+    "syntax": "value = count * duration\nprint(label, value)",
     "example": "minutes = 3 * 15\nprint('Minutes studied:', minutes)",
     "output": "Minutes studied: 45",
     "explanation": "The multiplication runs before the assignment. print displays the message and the calculated value with a space between them.",
-    "notes": "Try changing the number of sessions. Predict the result before running the script again."
+    "notes": "Try changing the number of sessions. Predict the result before running the script again.",
+    "question": "When does the multiplication run relative to assignment and printing?",
+    "challenge": "Calculate the total minutes from three sessions of 15 minutes and print a labeled result.",
+    "quiz": {
+      "statement": "Python source code conventionally uses the extension ___.",
+      "answer": ".py",
+      "distractors": [
+        ".class",
+        ".exe"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How many minutes are reported?"
+  },
+  "Python Get Started": {
+    "section": "Basics",
+    "icon": "rocket-launch",
+    "description": "Use the interactive interpreter for quick expressions, then save several related statements in a script. Check which interpreter your terminal runs before starting.",
+    "syntax": "python3 --version\npython3\npython3 learn.py",
+    "example": "import sys\n\nprint('Python', sys.version_info.major)\nprint(2 ** 3)",
+    "output": "Python 3\n8",
+    "explanation": "Run the first command to inspect your version. The second opens the interactive prompt, where you can enter the example line by line. Type exit() before running the saved file with the final command.",
+    "notes": "The prompt displays the value of a bare expression interactively. In a saved script, call print to display the result.",
+    "question": "How does displaying an expression differ between the interactive prompt and a saved script?",
+    "challenge": "Show the Python major version and calculate two raised to the third power.",
+    "quiz": {
+      "statement": "At a Python prompt, the result of 2 ** 3 is ___.",
+      "answer": "8",
+      "distractors": [
+        "6",
+        "9"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What version label and arithmetic result are printed?"
   },
   "Python Syntax": {
     "section": "Basics",
     "icon": "code-braces",
     "description": "Indentation tells Python which statements form a block. A colon introduces the block for a condition or loop.",
+    "syntax": "if condition:\n    print(\"Inside block\")\nprint(\"Outside block\")",
     "example": "books = 2\nif books > 0:\n    print('Open a book')\n    print('Read a page')\nprint('Done')",
     "output": "Open a book\nRead a page\nDone",
     "explanation": "The two indented lines run only when books is positive. The last line returns to the left margin and runs regardless of the condition.",
-    "notes": "Use four spaces per indentation level. Avoid mixing tabs and spaces."
+    "notes": "Use four spaces per indentation level. Avoid mixing tabs and spaces.",
+    "question": "How does indentation determine whether a line belongs to a conditional block?",
+    "challenge": "Given two books, print instructions to open a book and read a page only when books are available. Always end with Done.",
+    "quiz": {
+      "statement": "Python groups the statements in an if body using ___.",
+      "answer": "indentation",
+      "distractors": [
+        "braces",
+        "commas"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which indented lines run and which line appears last?"
+  },
+  "Python Comments": {
+    "section": "Basics",
+    "icon": "comment-text",
+    "description": "A hash sign begins a comment outside a string. A docstring is a string placed first in a module, function or class to document its purpose.",
+    "syntax": "# Explain a decision\n\"\"\"Documentation text\"\"\"",
+    "example": "\"\"\"Calculate ticket capacity.\"\"\"\n# Keep two seats for staff.\nseats = 20 - 2\nprint('Available #', seats)",
+    "output": "Available # 18",
+    "explanation": "The interpreter skips the comment line. The hash inside the quoted label is ordinary text. The opening string is the module docstring.",
+    "notes": "Use comments for design decisions. Unlike comments, docstrings can be retrieved at runtime through __doc__.",
+    "question": "What distinguishes a docstring from an ordinary comment at runtime?",
+    "challenge": "Document a capacity calculation, reserve two of 20 seats and print the available count with a label containing a hash.",
+    "quiz": {
+      "statement": "A Python line comment begins with ___.",
+      "answer": "#",
+      "distractors": [
+        "//",
+        "--"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which hash character is included in the output?"
+  },
+  "Python Output": {
+    "section": "Basics",
+    "icon": "console",
+    "description": "The print function separates values with a space and ends with a newline by default. The sep and end keywords customize these pieces.",
+    "syntax": "print(first, second, sep=\" / \", end=\"!\")",
+    "example": "print('Mon', 'Tue', 'Wed', sep=' / ', end=' ')\nprint('complete')",
+    "output": "Mon / Tue / Wed complete",
+    "explanation": "sep inserts a slash surrounded by spaces between the three abbreviations. end replaces the first newline with a space so complete appears on the same line.",
+    "notes": "Use print() with no arguments to add a blank line.",
+    "question": "How do sep and end affect a print call differently?",
+    "challenge": "Print Mon, Tue and Wed separated by spaced slashes, then add complete on the same line using a second print call.",
+    "quiz": {
+      "statement": "The print keyword argument that controls the separator between values is ___.",
+      "answer": "sep",
+      "distractors": [
+        "end",
+        "join"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How do the separator and line ending affect the printed days?"
   },
   "Python Variables": {
     "section": "Basics",
     "icon": "variable",
     "description": "Assignment binds a name to an object. Assigning a new value to a name leaves other names bound to their existing objects.",
+    "syntax": "name = value\nother = name",
     "example": "score = 7\nprevious = score\nscore += 2\nprint(previous, score)",
     "output": "7 9",
     "explanation": "Both names begin with the integer 7. Integers are immutable, so the addition binds score to 9 while previous remains 7.",
-    "notes": "Mutable objects such as lists behave differently. Two names can refer to one list and observe the same changes."
+    "notes": "Mutable objects such as lists behave differently. Two names can refer to one list and observe the same changes.",
+    "question": "Why does updating an integer leave another name for the old value unchanged?",
+    "challenge": "Keep the previous score of seven, add two to the current score and print both.",
+    "quiz": {
+      "statement": "In x, y = 4, 7 the final value of x is ___.",
+      "answer": "4",
+      "distractors": [
+        "7",
+        "(4, 7)"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What values do the names hold after reassignment?"
   },
   "Python Data Types": {
     "section": "Basics",
     "icon": "database",
     "description": "Values have types such as int, float, str and bool. The type determines which operations are available and what they mean.",
+    "syntax": "int(text)\nfloat(text)\nstr(number)\nbool(value)",
     "example": "items = '12'\nprint(items + '3')\nprint(int(items) + 3)\nprint(float(items) / 2)\nprint(int(items) > 10)",
     "output": "123\n15\n6.0\nTrue",
     "explanation": "Adding two strings joins their text. Converting the text to a number enables arithmetic and numeric comparisons.",
-    "notes": "The built-in input function returns a string. Handle invalid input when converting it to a number."
+    "notes": "The built-in input function returns a string. Handle invalid input when converting it to a number.",
+    "question": "What happens when you add strings before converting them to integers?",
+    "challenge": "Join text 12 and 3, add three to the converted 12, divide its float form by two and check whether the integer exceeds ten.",
+    "quiz": {
+      "statement": "The type of the value 3.0 is ___.",
+      "answer": "float",
+      "distractors": [
+        "int",
+        "str"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which expressions produce a string, an integer, a float and a boolean?"
+  },
+  "Python Type Casting": {
+    "section": "Basics",
+    "icon": "swap-horizontal",
+    "description": "Built-in conversion functions create values of another type. The original value remains available through its existing name.",
+    "syntax": "int(text)\nfloat(text)\nstr(number)",
+    "example": "text = '7.9'\nvalue = float(text)\nwhole = int(value)\nprint(value, whole)\nprint('Items ' + str(whole))",
+    "output": "7.9 7\nItems 7",
+    "explanation": "float accepts decimal notation. Converting that float to int truncates the fraction toward zero. str makes the whole number suitable for text concatenation.",
+    "notes": "Calling int directly on a decimal string such as 7.9 raises ValueError. Validate incoming values before conversion.",
+    "question": "Why convert the string 7.9 to a float before converting to an integer?",
+    "challenge": "Read 7.9 from a string, print the decimal and truncated number and join the integer to an Items label.",
+    "quiz": {
+      "statement": "To convert \"23\" into the integer 23, call ___.",
+      "answer": "int(\"23\")",
+      "distractors": [
+        "str(23)",
+        "list(\"23\")"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What happens to the decimal part and how is the result combined with text?"
+  },
+  "Python Operators": {
+    "section": "Basics",
+    "icon": "calculator",
+    "description": "Python supports ordinary division, floor division, remainder and exponentiation. Choose the operator that reflects the quantity you want.",
+    "syntax": "a / b\na // b\na % b\na ** b",
+    "example": "cards = 17\nsize = 5\nprint(cards // size, cards % size)\nprint(cards / size)\nprint(size ** 2)",
+    "output": "3 2\n3.4\n25",
+    "explanation": "Floor division counts three full groups and the remainder gives two loose cards. Ordinary division includes the fraction. Two asterisks raise a number to a power.",
+    "notes": "Floor division rounds downward. For example, -7 // 2 produces -4.",
+    "question": "What is the difference between ordinary division and floor division?",
+    "challenge": "Pack 17 cards in groups of five. Display full groups, leftovers, the fractional quotient and the square of the group size.",
+    "quiz": {
+      "statement": "The expression 17 // 5 evaluates to ___.",
+      "answer": "3",
+      "distractors": [
+        "2",
+        "3.4"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which quotients and remainder are printed?"
+  },
+  "Python Booleans": {
+    "section": "Basics",
+    "icon": "check-circle",
+    "description": "Conditions use the truth value of an object. Zero, None and empty collections are falsy. Use and, or and not to combine or invert conditions.",
+    "syntax": "bool(value)\nready and not blocked\nname or fallback",
+    "example": "items = []\nprint(bool(items))\nprint(bool('False'))\nprint(items or ['starter'])",
+    "output": "False\nTrue\n['starter']",
+    "explanation": "The empty list is falsy. A string containing the word False is nonempty, so it is truthy. The or expression returns its second operand when the first is falsy.",
+    "notes": "Use is None to distinguish a missing value from valid zero or empty values.",
+    "question": "Why is the string False truthy while an empty list is falsy?",
+    "challenge": "Print the truth values of an empty list and the string False. Use or to supply a list containing starter when the list is empty.",
+    "quiz": {
+      "statement": "The result of bool([]) is ___.",
+      "answer": "False",
+      "distractors": [
+        "True",
+        "None"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What values do the truth checks and fallback expression produce?"
+  },
+  "Python User Input": {
+    "section": "Basics",
+    "icon": "keyboard",
+    "description": "input reads one line and returns a string without the trailing newline. Convert the result before using it for arithmetic. For this example enter 6.",
+    "syntax": "text = input()\nnumber = int(text)",
+    "example": "text = input().strip()\ntry:\n    count = int(text)\nexcept ValueError:\n    print('Use a whole number')\nelse:\n    print(count * 3)",
+    "output": "18",
+    "explanation": "The conversion produces the integer six. When conversion succeeds the else block prints three times that number. Invalid text sends control to the handler.",
+    "notes": "Catching ValueError lets the program display a message for inputs such as six written in words.",
+    "question": "What does input return and how can invalid whole-number input be handled?",
+    "challenge": "Read and triple a whole number. Display a message for invalid text and try the program with 6.",
+    "quiz": {
+      "statement": "The built-in input function returns a ___ when a line is read.",
+      "answer": "str",
+      "distractors": [
+        "list",
+        "float"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What happens when the user types 6?"
+  },
+  "Python Strings": {
+    "section": "Basics",
+    "icon": "format-letter-case",
+    "description": "Strings are immutable text sequences. Methods can remove surrounding whitespace, split text into parts or combine parts into a new string.",
+    "syntax": "text.strip().split(separator)\nseparator.join(items)",
+    "example": "raw = '  red,green,blue  '\ncolors = raw.strip().split(',')\nprint(colors[1].upper())\nprint(' / '.join(colors))",
+    "output": "GREEN\nred / green / blue",
+    "explanation": "The comma separates three color names. Index one selects the second name. upper creates a new string, leaving the original colors unchanged for join.",
+    "notes": "Pass a list of strings to join. Convert any numeric entries to text first.",
+    "question": "Why does calling upper on one color leave the original color list unchanged?",
+    "challenge": "Strip surrounding spaces from red,green,blue, split it into names, capitalize the second in full and join the originals with slashes.",
+    "quiz": {
+      "statement": "For s = \"code\", s[-1] is ___.",
+      "answer": "\"e\"",
+      "distractors": [
+        "\"c\"",
+        "\"d\""
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How do trimming, splitting and case conversion change the text?"
+  },
+  "Python String Formatting": {
+    "section": "Basics",
+    "icon": "code-braces",
+    "description": "Formatted string literals evaluate expressions inside braces. A format specification controls precision, alignment or padding.",
+    "syntax": "f\"{name} {amount:.2f}\"",
+    "example": "item = 'Tea'\ncount = 3\nprice = 2.5\nprint(f'{item} x{count:02d} = {count * price:.2f}')",
+    "output": "Tea x03 = 7.50",
+    "explanation": "The integer format 02d pads the count to width two. The .2f format displays the product with two decimal places.",
+    "notes": "Formatting changes the displayed text. It leaves the underlying number unchanged.",
+    "question": "How do 02d and .2f affect the display of an order?",
+    "challenge": "Format an order for three teas priced at 2.5 each, padding the count to two digits and displaying two decimal places.",
+    "quiz": {
+      "statement": "To show x with two fractional digits use f\"{x:___}\".",
+      "answer": ".2f",
+      "distractors": [
+        ".2d",
+        "2%"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How are the quantity and price padded?"
   },
   "Python Lists and Tuples": {
     "section": "Collections",
     "icon": "format-list-bulleted",
     "description": "Lists and tuples both keep items in order. Use a list when the sequence will change and a tuple for a fixed grouping.",
+    "syntax": "items = [1, 2]\nitems.append(3)\nfirst, last = (1, 3)",
     "example": "days = ['Mon', 'Tue']\ndays.append('Wed')\nstart, end = (9, 11)\nprint(days[-1], end - start)",
     "output": "Wed 2",
     "explanation": "append adds an item to the existing list. Index -1 retrieves its last item. Tuple unpacking assigns each hour to its own name.",
-    "notes": "A slice such as days[:2] includes the first two items. Its stop position is exclusive."
+    "notes": "A slice such as days[:2] includes the first two items. Its stop position is exclusive.",
+    "question": "When should you use a list instead of a tuple?",
+    "challenge": "Append Wed to Mon and Tue. Unpack hours nine and eleven, then print the last day and the elapsed time.",
+    "quiz": {
+      "statement": "The built-in sequence that supports appending an item in place is a ___.",
+      "answer": "list",
+      "distractors": [
+        "tuple",
+        "str"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which element and count are returned?"
+  },
+  "Python Slicing": {
+    "section": "Collections",
+    "icon": "code-array",
+    "description": "A slice selects a range with an optional step. The start is inclusive and the stop is exclusive. Negative positions count back from the end.",
+    "syntax": "sequence[start:stop:step]",
+    "example": "letters = 'abcdef'\nprint(letters[1:5:2])\nprint(letters[-3:])\nprint(letters[::-1])",
+    "output": "bd\ndef\nfedcba",
+    "explanation": "The first slice takes indexes one and three. The second starts three characters from the end. A negative step traverses the sequence in reverse.",
+    "notes": "For a list, items[:] creates a shallow copy. Nested mutable objects remain shared.",
+    "question": "How do an exclusive stop and a negative step affect slicing?",
+    "challenge": "From abcdef, print the characters at indexes one and three, the final three characters and the reversed string.",
+    "quiz": {
+      "statement": "The slice \"brain\"[1:4] produces ___.",
+      "answer": "\"rai\"",
+      "distractors": [
+        "\"rain\"",
+        "\"bra\""
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which characters are selected by each slice?"
   },
   "Python Dictionaries and Sets": {
     "section": "Collections",
     "icon": "code-json",
     "description": "Use a dictionary for key-based lookups and a set for the distinct values in a collection.",
+    "syntax": "prices = {\"tea\": 2}\nprices.get(\"tea\", 0)\nset(values)",
     "example": "prices = {'tea': 2, 'coffee': 3}\norders = ['tea', 'tea', 'coffee']\nprint(prices.get('water', 0))\nprint(len(set(orders)))",
     "output": "0\n2",
     "explanation": "The get method supplies 0 when a key is absent. Converting orders to a set removes the second tea, leaving two distinct drinks.",
-    "notes": "Use a list if repeated values or their original positions matter."
+    "notes": "Use a list if repeated values or their original positions matter.",
+    "question": "How do a dictionary lookup with a default and a set conversion handle missing and repeated entries?",
+    "challenge": "Look up absent water with a zero fallback in a tea and coffee price list. Count distinct orders from tea, tea and coffee.",
+    "quiz": {
+      "statement": "A dictionary method that accepts a fallback for a missing key is ___.",
+      "answer": "get",
+      "distractors": [
+        "keys",
+        "items"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What do the missing-key lookup and unique count return?"
+  },
+  "Python Sorting": {
+    "section": "Collections",
+    "icon": "sort",
+    "description": "The sorted function returns a new list. A key function extracts the value used to compare each item.",
+    "syntax": "sorted(items, key=key_function, reverse=False)",
+    "example": "names = ['Maya', 'Jo', 'Li']\nprint(sorted(names, key=len))\nprint(names)",
+    "output": "['Jo', 'Li', 'Maya']\n['Maya', 'Jo', 'Li']",
+    "explanation": "len places the two shortest names first. Python sorting is stable, so Jo stays before Li when their keys tie. The original list keeps its order.",
+    "notes": "list.sort modifies the list in place and returns None. Use reverse=True for descending order.",
+    "question": "How does a stable sort order items whose keys are equal?",
+    "challenge": "Sort Maya, Jo and Li by length and display both the sorted names and the unchanged original.",
+    "quiz": {
+      "statement": "The built-in function that returns a new sorted list is ___.",
+      "answer": "sorted",
+      "distractors": [
+        "sort",
+        "reversed"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which name order is printed for the sorted copy and the source?"
+  },
+  "Python Stacks and Queues": {
+    "section": "Collections",
+    "icon": "format-list-bulleted",
+    "description": "Use append and pop on a list for a last-in, first-out stack. Use a deque for efficient removal from the front of a queue.",
+    "syntax": "stack.append(item)\nstack.pop()\nqueue.popleft()",
+    "example": "from collections import deque\n\nstack = ['A', 'B', 'C']\nqueue = deque(stack)\nprint(stack.pop())\nprint(queue.popleft())\nprint(list(queue))",
+    "output": "C\nA\n['B', 'C']",
+    "explanation": "The stack yields its newest entry. The separate queue removes its oldest entry, leaving B and C.",
+    "notes": "Removing the first item of a list shifts the remaining entries. A deque supports efficient insertion and removal at both ends.",
+    "question": "Why choose deque over a list for repeated removal from the front?",
+    "challenge": "Start a stack and queue with A, B and C. Remove and print one item from each and show the queue that remains.",
+    "quiz": {
+      "statement": "After appending on the right, remove the oldest deque item with ___.",
+      "answer": "popleft()",
+      "distractors": [
+        "pop()",
+        "clear()"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which item comes off the stack and which leaves the queue?"
   },
   "Python Conditionals": {
     "section": "Control flow and functions",
     "icon": "call-split",
     "description": "Use if, elif and else to choose one path based on the first true condition.",
+    "syntax": "if condition:\n    first()\nelif alternative:\n    second()\nelse:\n    fallback()",
     "example": "stock = 2\nif stock == 0:\n    print('Sold out')\nelif stock < 5:\n    print('Low stock')\nelse:\n    print('Available')",
     "output": "Low stock",
     "explanation": "The equality check fails. Python takes the second branch because 2 is less than 5, then skips the rest of the chain.",
-    "notes": "Compare values with ==. Use = to assign a value to a name."
+    "notes": "Compare values with ==. Use = to assign a value to a name.",
+    "question": "Which branch runs when several conditions in an if and elif chain could apply?",
+    "challenge": "Report Sold out for zero stock, Low stock below five and Available otherwise. Try two items.",
+    "quiz": {
+      "statement": "An additional condition following an if branch starts with ___.",
+      "answer": "elif",
+      "distractors": [
+        "else if",
+        "elseif"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which stock message is selected?"
   },
   "Python Loops": {
     "section": "Control flow and functions",
     "icon": "repeat",
     "description": "A for loop visits the items of an iterable. A while loop repeats as long as its condition stays true.",
+    "syntax": "for item in values:\n    print(item)\nwhile condition:\n    update()",
     "example": "total = 0\nfor minutes in [5, 10, 15]:\n    total += minutes\nprint(total)\nwhile total > 0:\n    total -= 10\nprint(total)",
     "output": "30\n0",
     "explanation": "The first loop adds the durations. The second subtracts ten at a time until total reaches zero.",
-    "notes": "Each while loop needs a way to stop. A break statement exits a loop immediately."
+    "notes": "Each while loop needs a way to stop. A break statement exits a loop immediately.",
+    "question": "When should a loop use an iterable and when should it use a condition?",
+    "challenge": "Sum sessions of five, ten and fifteen minutes. Print the total, subtract ten repeatedly until zero and print the result.",
+    "quiz": {
+      "statement": "A loop that keeps checking a condition before entering its body uses ___.",
+      "answer": "while",
+      "distractors": [
+        "until",
+        "repeat"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What are the two values after iteration?"
+  },
+  "Python Range and Enumerate": {
+    "section": "Control flow and functions",
+    "icon": "numeric",
+    "description": "range produces a sequence of integers with an exclusive stop. enumerate pairs each iterable item with a counter.",
+    "syntax": "range(start, stop, step)\nenumerate(items, start=1)",
+    "example": "for value in range(2, 7, 2):\n    print(value)\nfor number, name in enumerate(['Ada', 'Lin'], start=1):\n    print(number, name)",
+    "output": "2\n4\n6\n1 Ada\n2 Lin",
+    "explanation": "The range starts at two and advances by two while below seven. enumerate starts labeling names at one without changing the list.",
+    "notes": "Use a negative step for a descending range. A zero step raises ValueError.",
+    "question": "How can enumerate label a list starting at one without modifying its elements?",
+    "challenge": "Print even numbers from two through six, then display Ada and Lin with one-based numbering.",
+    "quiz": {
+      "statement": "The sequence of values in range(1, 6, 2) ends at ___.",
+      "answer": "5",
+      "distractors": [
+        "6",
+        "7"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Where do the range values end and which index does enumeration use first?"
+  },
+  "Python Break and Continue": {
+    "section": "Control flow and functions",
+    "icon": "exit-run",
+    "description": "continue skips the rest of the current iteration. break leaves a loop immediately and skips its optional else clause.",
+    "syntax": "for item in items:\n    if skip(item):\n        continue\n    if done(item):\n        break",
+    "example": "for value in [2, -1, 3, 0, 5]:\n    if value < 0:\n        continue\n    if value == 0:\n        break\n    print(value)\nelse:\n    print('No zero found')",
+    "output": "2\n3",
+    "explanation": "The negative item is skipped. Zero triggers break, so five is never examined and the else message is omitted.",
+    "notes": "A loop else clause runs when the loop finishes normally, including when an iterable is empty.",
+    "question": "When does a loop else clause run, and what effect does break have?",
+    "challenge": "Process [2, -1, 3, 0, 5]. Skip negatives, stop at zero and print the other values. Report if no zero was found.",
+    "quiz": {
+      "statement": "To leave the innermost loop immediately, use ___.",
+      "answer": "break",
+      "distractors": [
+        "continue",
+        "pass"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which numbers are printed before the loop exits?"
   },
   "Python Functions": {
     "section": "Control flow and functions",
     "icon": "function",
     "description": "Define a reusable operation with def. Parameters receive the arguments, and return sends a result back to the caller.",
+    "syntax": "def double(value=1):\n    return value * 2",
     "example": "def cost(quantity, price=3):\n    return quantity * price\n\nprint(cost(4))\nprint(cost(4, price=5))",
     "output": "12\n20",
     "explanation": "The first call uses the default price of 3. The second supplies a keyword argument that changes the price for that call.",
-    "notes": "A function that reaches its end without returning a value returns None."
+    "notes": "A function that reaches its end without returning a value returns None.",
+    "question": "What happens when a function reaches its end without an explicit return?",
+    "challenge": "Compute the cost of four items first at a default price of three and then at a keyword price of five.",
+    "quiz": {
+      "statement": "A function that reaches its end without a return statement returns ___.",
+      "answer": "None",
+      "distractors": [
+        "False",
+        "0"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How do the default and explicit arguments affect the results?"
+  },
+  "Python Variable Arguments": {
+    "section": "Control flow and functions",
+    "icon": "code-parentheses",
+    "description": "A function can collect extra positional arguments into a tuple and extra keyword arguments into a dictionary.",
+    "syntax": "def report(*args, **kwargs):\n    print(args, kwargs)",
+    "example": "def receipt(*prices, **options):\n    currency = options.get('currency', 'USD')\n    print(sum(prices), currency)\n\nreceipt(4, 6, 8, currency='INR')",
+    "output": "18 INR",
+    "explanation": "The three numbers are grouped in prices. The named currency entry is placed in options and replaces the fallback label.",
+    "notes": "A bare star before a comma, as in def run(*, limit), makes later parameters keyword-only.",
+    "question": "What types hold extra positional and keyword arguments?",
+    "challenge": "Write a receipt function accepting any number of prices and an optional currency. Total four, six and eight in INR.",
+    "quiz": {
+      "statement": "Using *args in a function header collects extra positional arguments in a ___.",
+      "answer": "tuple",
+      "distractors": [
+        "dict",
+        "set"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What total and currency appear in the result?"
+  },
+  "Python Scope": {
+    "section": "Control flow and functions",
+    "icon": "eye-circle",
+    "description": "A function reads names from its local scope and enclosing scopes. Use nonlocal to reassign an existing variable in an enclosing function.",
+    "syntax": "nonlocal count\ncount += 1",
+    "example": "def make_counter():\n    count = 0\n    def next_value():\n        nonlocal count\n        count += 1\n        return count\n    return next_value\n\ncounter = make_counter()\nprint(counter(), counter())",
+    "output": "1 2",
+    "explanation": "The returned function retains the enclosing count. nonlocal directs the assignment back to that binding, so the second call continues from one.",
+    "notes": "Use global for a module-level binding. Prefer returning a value when callers can manage the state directly.",
+    "question": "How does nonlocal allow repeated calls to share state?",
+    "challenge": "Return a function from a factory that increments an enclosing count. Call it twice and display both counts.",
+    "quiz": {
+      "statement": "To rebind the nearest enclosing function’s variable, declare it ___.",
+      "answer": "nonlocal",
+      "distractors": [
+        "global",
+        "static"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Does the inner function retain its counter across calls?"
+  },
+  "Python Recursion": {
+    "section": "Control flow and functions",
+    "icon": "repeat-variant",
+    "description": "A recursive function calls itself on a simpler input. Define a base case before making another call.",
+    "syntax": "if n <= 1:\n    return 1\nreturn n * factorial(n - 1)",
+    "example": "def factorial(n):\n    if n < 0:\n        raise ValueError('Negative input')\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))",
+    "output": "120",
+    "explanation": "Each call reduces the positive argument by one. When one returns, the waiting calls multiply by two, three, four and five.",
+    "notes": "Python limits recursion depth. For large inputs prefer iteration or the math.factorial function.",
+    "question": "How does a base case end a recursive factorial calculation?",
+    "challenge": "Compute the factorial of five recursively and reject negative arguments.",
+    "quiz": {
+      "statement": "A branch that stops a recursive descent is called the ___.",
+      "answer": "base case",
+      "distractors": [
+        "generator",
+        "decorator"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What number is returned by the final factorial computation?"
+  },
+  "Python Lambda Functions": {
+    "section": "Control flow and functions",
+    "icon": "function",
+    "description": "A lambda creates a small anonymous function with a single expression. It is useful as a key for sorting or selecting an item.",
+    "syntax": "lambda item: item[1]",
+    "example": "scores = [('Ravi', 8), ('Mina', 12), ('Jo', 9)]\nbest = max(scores, key=lambda pair: pair[1])\nprint(best[0])",
+    "output": "Mina",
+    "explanation": "The lambda returns the second value in each pair for comparison. max returns the original pair with the highest score. The first element is the name.",
+    "notes": "Use def for a longer operation that needs statements, documentation or a descriptive name.",
+    "question": "When a lambda supplies the key, what does max return?",
+    "challenge": "Use a lambda to select the highest scorer among Ravi with eight, Mina with twelve and Jo with nine. Print the name.",
+    "quiz": {
+      "statement": "The expression (lambda n: n + 3)(4) returns ___.",
+      "answer": "7",
+      "distractors": [
+        "12",
+        "1"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which name is selected by the key function?"
   },
   "Python Classes": {
     "section": "Classes and modules",
     "icon": "cube-outline",
     "description": "An instance combines data with methods that operate on that data. A class describes how its instances work.",
+    "syntax": "class Item:\n    def __init__(self, name):\n        self.name = name",
     "example": "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def next_value(self):\n        self.count += 1\n        return self.count\n\ncounter = Counter()\nprint(counter.next_value())\nprint(counter.next_value())",
     "output": "1\n2",
     "explanation": "The initializer sets the count for a new instance. Each method call uses self to read and update that same instance.",
-    "notes": "Creating a second Counter gives it an independent count starting at zero."
+    "notes": "Creating a second Counter gives it an independent count starting at zero.",
+    "question": "How does self keep the state of two instances independent?",
+    "challenge": "Create a counter initialized to zero and print the results of incrementing it twice.",
+    "quiz": {
+      "statement": "The method normally used to initialize a new instance is ___.",
+      "answer": "__init__",
+      "distractors": [
+        "__str__",
+        "__len__"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How do the two method calls change the count?"
+  },
+  "Python Inheritance": {
+    "section": "Classes and modules",
+    "icon": "source-branch",
+    "description": "A subclass can reuse behavior from a base class. Override a method to specialize it and call super to extend the inherited implementation.",
+    "syntax": "class Child(Parent):\n    def label(self):\n        return super().label()",
+    "example": "class Person:\n    def __init__(self, name):\n        self.name = name\n\n    def label(self):\n        return self.name\n\nclass Tutor(Person):\n    def label(self):\n        return 'Tutor ' + super().label()\n\nprint(Tutor('Ana').label())",
+    "output": "Tutor Ana",
+    "explanation": "Tutor inherits the initializer that stores the name. Its new label calls the inherited method before adding the role.",
+    "notes": "super follows the method resolution order, which also matters when a class uses multiple inheritance.",
+    "question": "How does a subclass extend an inherited method through super?",
+    "challenge": "Derive Tutor from Person and add the role to a label provided by the parent. Use Ana as the name.",
+    "quiz": {
+      "statement": "To delegate an initializer to the next class in the method resolution order, call ___.",
+      "answer": "super().__init__()",
+      "distractors": [
+        "self.__init__()",
+        "super().__str__()"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which role and name are returned by the subclass?"
+  },
+  "Python Properties": {
+    "section": "Classes and modules",
+    "icon": "lock-outline",
+    "description": "The property decorator exposes a method as an attribute. Use a computed property when a value depends on other fields.",
+    "syntax": "@property\ndef total(self):\n    return self.count * self.price",
+    "example": "class Order:\n    def __init__(self, count, price):\n        self.count = count\n        self.price = price\n\n    @property\n    def total(self):\n        return self.count * self.price\n\norder = Order(3, 4)\nprint(order.total)\norder.count += 1\nprint(order.total)",
+    "output": "12\n16",
+    "explanation": "Attribute access calls the getter each time. The second calculation sees the updated quantity without requiring a separate refresh.",
+    "notes": "Without a matching setter, assigning directly to this property raises AttributeError.",
+    "question": "Why is a computed property updated after its input field changes?",
+    "challenge": "Define an order with a total property. Print the total for three items at four each, add an item and print the total again.",
+    "quiz": {
+      "statement": "To expose a getter as an attribute, decorate it with ___.",
+      "answer": "@property",
+      "distractors": [
+        "@classmethod",
+        "@staticmethod"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How does the computed property change after the update?"
+  },
+  "Python Special Methods": {
+    "section": "Classes and modules",
+    "icon": "code-braces",
+    "description": "Special methods let custom objects participate in familiar operations such as len and str. Python calls them through built-in functions.",
+    "syntax": "def __len__(self):\n    return len(self.items)",
+    "example": "class Bag:\n    def __init__(self, items):\n        self.items = items\n\n    def __len__(self):\n        return len(self.items)\n\n    def __str__(self):\n        return f'Bag of {len(self)}'\n\nbag = Bag(['pen', 'book'])\nprint(len(bag))\nprint(bag)",
+    "output": "2\nBag of 2",
+    "explanation": "len calls the class’s __len__ implementation. Printing the object uses its __str__ method to produce a readable label.",
+    "notes": "__len__ should return a nonnegative integer. __str__ must return a string.",
+    "question": "Which methods let an object support len and readable printing?",
+    "challenge": "Create a bag containing a pen and a book. Support len and a readable Bag of count label, then print both.",
+    "quiz": {
+      "statement": "The method implementing len(obj) is ___.",
+      "answer": "__len__",
+      "distractors": [
+        "__size__",
+        "__count__"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How is the object represented by len and by print?"
+  },
+  "Python Dataclasses": {
+    "section": "Classes and modules",
+    "icon": "cube-outline",
+    "description": "The dataclass decorator generates an initializer, a representation and equality behavior from annotated fields by default.",
+    "syntax": "from dataclasses import dataclass\n\n@dataclass\nclass Item:\n    name: str",
+    "example": "from dataclasses import dataclass\n\n@dataclass\nclass Ticket:\n    seat: int\n    paid: bool = False\n\nfirst = Ticket(12)\nprint(first)\nprint(first == Ticket(12))",
+    "output": "Ticket(seat=12, paid=False)\nTrue",
+    "explanation": "The generated initializer uses False when paid is omitted. Two Ticket instances compare equal because both fields have equal values.",
+    "notes": "For a mutable field such as a list, use field(default_factory=list) to give each instance its own list.",
+    "question": "Why can separately constructed dataclass instances compare equal?",
+    "challenge": "Create a Ticket dataclass with a seat number and unpaid default. Print the ticket for seat 12 and compare it to another for the same seat.",
+    "quiz": {
+      "statement": "The decorator that can generate an initializer from annotated fields is ___.",
+      "answer": "@dataclass",
+      "distractors": [
+        "@property",
+        "@staticmethod"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What fields appear in the representation and are the records equal?"
   },
   "Python Modules": {
     "section": "Classes and modules",
     "icon": "package-variant",
     "description": "A module groups reusable definitions. The standard library includes modules for mathematics, dates, files and many other tasks.",
+    "syntax": "import math\nmath.ceil(value)",
     "example": "import math\n\nstudents = 23\ncapacity = 5\nprint(math.ceil(students / capacity))",
     "output": "5",
     "explanation": "The quotient is 4.6. math.ceil rounds upward, so five groups are needed to fit every student.",
-    "notes": "Avoid naming your own file math.py because Python may import it in place of the standard library module."
+    "notes": "Avoid naming your own file math.py because Python may import it in place of the standard library module.",
+    "question": "How does importing math help determine the number of groups required?",
+    "challenge": "Use math.ceil to find the number of groups needed for 23 students with capacity five each.",
+    "quiz": {
+      "statement": "To load the math module under the name m, write ___.",
+      "answer": "import math as m",
+      "distractors": [
+        "import math from m",
+        "include math as m"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What value comes back from the imported function?"
+  },
+  "Python Packages and Virtual Environments": {
+    "section": "Classes and modules",
+    "icon": "package-variant",
+    "description": "A package groups importable modules. A virtual environment isolates installed dependencies from other projects.",
+    "syntax": "python3 -m venv .venv\n.venv/bin/python -m pip --version",
+    "example": "import sys\nfrom email.message import EmailMessage\n\nmessage = EmailMessage()\nmessage['Subject'] = 'Study plan'\nprint(message['Subject'])\nprint(sys.prefix != sys.base_prefix)",
+    "output": "Study plan\nTrue",
+    "explanation": "Run the saved example with .venv/bin/python learn.py. The email package supplies the message module. In a standard venv, the active prefix differs from the base interpreter prefix.",
+    "notes": "On Windows use py -m venv .venv and .venv\\Scripts\\python.exe learn.py. Run pip with the environment’s interpreter to target its installed packages.",
+    "question": "How can you tell whether a script is running inside a standard virtual environment?",
+    "challenge": "Run a script in a virtual environment. Create an email message with subject Study plan and print the subject and the environment check.",
+    "quiz": {
+      "statement": "The standard-library module in python -m ___ .venv creates an isolated environment.",
+      "answer": "venv",
+      "distractors": [
+        "pip",
+        "site"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What message appears when this script runs inside a virtual environment?"
   },
   "Python Exceptions": {
     "section": "Classes and modules",
     "icon": "alert-circle-outline",
     "description": "An operation can raise an exception when it cannot produce a result. Catch specific failures that the program can handle.",
+    "syntax": "try:\n    value = int(text)\nexcept ValueError:\n    print(\"Invalid input\")\nelse:\n    print(value)",
     "example": "value = 'ten'\ntry:\n    count = int(value)\nexcept ValueError:\n    print('Use whole numbers')\nelse:\n    print(count * 2)",
     "output": "Use whole numbers",
     "explanation": "int raises ValueError for the text ten. Python executes the matching handler. The else block would run if conversion succeeded.",
-    "notes": "Keep the try block focused on the operation expected to fail."
+    "notes": "Keep the try block focused on the operation expected to fail.",
+    "question": "When does the else block after an exception handler run?",
+    "challenge": "Attempt to parse ten written as a word. Print twice the number on success or a whole-number message on failure.",
+    "quiz": {
+      "statement": "The clause that catches a ValueError starts with ___.",
+      "answer": "except ValueError",
+      "distractors": [
+        "catch ValueError",
+        "raise ValueError"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which message is printed when the input cannot be converted?"
+  },
+  "Python Context Managers": {
+    "section": "Files and data",
+    "icon": "file-document-outline",
+    "description": "A with statement asks a context manager to set up a resource and clean it up when control leaves the block.",
+    "syntax": "with open(path, encoding=\"utf-8\") as stream:\n    text = stream.read()",
+    "example": "from io import StringIO\n\nwith StringIO('red\\nblue\\n') as stream:\n    print(stream.readline().strip())\nprint(stream.closed)",
+    "output": "red\nTrue",
+    "explanation": "StringIO acts like a text file in memory. The with block reads a line and closes the stream on exit, even if the block raises an exception.",
+    "notes": "For a real file, use with open(\"notes.txt\", encoding=\"utf-8\") as stream and read inside the block.",
+    "question": "How does a with statement handle a stream when an exception leaves the block?",
+    "challenge": "Read only the first line of an in-memory stream containing red and blue on separate lines, then print whether it is closed.",
+    "quiz": {
+      "statement": "A block that invokes a context manager’s entry and exit methods begins with ___.",
+      "answer": "with",
+      "distractors": [
+        "try",
+        "using"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which line is read and is the stream closed outside the block?"
+  },
+  "Python File Handling": {
+    "section": "Files and data",
+    "icon": "file-document-outline",
+    "description": "Use text mode with an explicit encoding for portable reads and writes. This example creates a file inside a temporary directory that is cleaned up afterward.",
+    "syntax": "with open(path, \"w\", encoding=\"utf-8\") as file:\n    file.write(text)",
+    "example": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / 'notes.txt'\n    with path.open('w', encoding='utf-8') as file:\n        file.write('red\\nblue\\n')\n    with path.open('r', encoding='utf-8') as file:\n        for line in file:\n            print(line.strip())",
+    "output": "red\nblue",
+    "explanation": "The first with block closes the writer and flushes buffered data. The second opens the file for reading and processes one line at a time.",
+    "notes": "Write mode replaces existing contents. Use append mode a to add data at the end or x to require a new file.",
+    "question": "Why close a writer before opening the same file for reading?",
+    "challenge": "Write red and blue on separate lines in a temporary text file and read the lines back without extra blank lines.",
+    "quiz": {
+      "statement": "To add text at the end of an existing file, use mode ___.",
+      "answer": "\"a\"",
+      "distractors": [
+        "\"w\"",
+        "\"r\""
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which two lines are read from the temporary file?"
+  },
+  "Python JSON": {
+    "section": "Files and data",
+    "icon": "code-json",
+    "description": "The json module converts basic Python collections into JSON text and parses JSON back into Python values.",
+    "syntax": "text = json.dumps(value)\nvalue = json.loads(text)",
+    "example": "import json\n\ninfo = {'title': 'Emma', 'done': True}\ntext = json.dumps(info)\nprint(text)\nrestored = json.loads(text)\nprint(restored['done'])",
+    "output": "{\"title\": \"Emma\", \"done\": true}\nTrue",
+    "explanation": "dumps encodes the dictionary and represents a Python boolean with a lowercase JSON literal. loads turns it back into a Python bool.",
+    "notes": "Use dump and load with file objects. Invalid JSON raises json.JSONDecodeError.",
+    "question": "How is a Python boolean represented in JSON and restored on decoding?",
+    "challenge": "Serialize the title Emma and a done flag of True to JSON. Print the encoded text and the restored flag.",
+    "quiz": {
+      "statement": "The json function for parsing a JSON string is ___.",
+      "answer": "loads",
+      "distractors": [
+        "dumps",
+        "dump"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How is the boolean represented in JSON and after loading it back?"
+  },
+  "Python CSV": {
+    "section": "Files and data",
+    "icon": "file-document-outline",
+    "description": "The csv module handles quoted fields and separators. DictReader uses a header row to give each field a name.",
+    "syntax": "for row in csv.DictReader(stream):\n    print(row[\"name\"])",
+    "example": "import csv\nfrom io import StringIO\n\ntext = 'item,price\\n\"Tea, green\",4\\nCoffee,6\\n'\nrows = csv.DictReader(StringIO(text))\ntotal = 0\nfor row in rows:\n    print(row['item'])\n    total += int(row['price'])\nprint(total)",
+    "output": "Tea, green\nCoffee\n10",
+    "explanation": "The comma inside the quoted item stays part of its name. DictReader returns text values, so each price is converted to an integer before summing.",
+    "notes": "Open disk files with newline=\"\" when using the csv module so the reader can handle line endings.",
+    "question": "Why does the comma in a quoted CSV field remain part of the item name?",
+    "challenge": "Parse a CSV with Tea, green priced at four and Coffee at six. Print each item and the total.",
+    "quiz": {
+      "statement": "The csv reader that maps column headers to row values is ___.",
+      "answer": "DictReader",
+      "distractors": [
+        "DictWriter",
+        "Sniffer"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which names and total are recovered from the CSV data?"
   },
   "Python Comprehensions": {
     "section": "Advanced topics",
     "icon": "filter",
     "description": "A comprehension builds a collection from an iterable. It can also filter the source before transforming each value.",
+    "syntax": "[item * 2 for item in values if item > 0]\n{item: item * 2 for item in values}",
     "example": "scores = [42, 80, 65, 30]\npassed = [s for s in scores if s >= 60]\nprint(passed)\nprint({s: s + 5 for s in passed})",
     "output": "[80, 65]\n{80: 85, 65: 70}",
     "explanation": "The first comprehension keeps passing scores. The second pairs each surviving score with the result of adding five points.",
-    "notes": "Use a regular loop when a transformation needs several steps or side effects."
+    "notes": "Use a regular loop when a transformation needs several steps or side effects.",
+    "question": "How can one comprehension filter items and another build a dictionary from them?",
+    "challenge": "Keep scores of at least 60 from [42, 80, 65, 30]. Print the passing list and a dictionary mapping each pass to its value plus five.",
+    "quiz": {
+      "statement": "The result of [n*n for n in range(3)] is ___.",
+      "answer": "[0, 1, 4]",
+      "distractors": [
+        "[1, 4, 9]",
+        "[0, 1, 2]"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which scores remain in the list and which values appear in the dictionary?"
+  },
+  "Python Iterators": {
+    "section": "Advanced topics",
+    "icon": "repeat",
+    "description": "An iterable can provide an iterator through iter. Calling next asks the iterator for one more item.",
+    "syntax": "iterator = iter(items)\nnext(iterator, default)",
+    "example": "values = iter(['A', 'B'])\nprint(next(values))\nprint(next(values))\nprint(next(values, 'Done'))",
+    "output": "A\nB\nDone",
+    "explanation": "Each next call advances the same iterator. Once the items run out, the optional default supplies the final label.",
+    "notes": "Without a default, an exhausted iterator raises StopIteration. A for loop handles this signal automatically.",
+    "question": "What happens when next reaches the end of an iterator with and without a default?",
+    "challenge": "Advance an iterator over A and B three times. Supply Done when it runs out.",
+    "quiz": {
+      "statement": "An exhausted iterator normally signals completion with ___.",
+      "answer": "StopIteration",
+      "distractors": [
+        "IndexError",
+        "ValueError"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What happens on the third request for a value?"
   },
   "Python Generators": {
     "section": "Advanced topics",
     "icon": "play-circle-outline",
     "description": "A function containing yield creates a generator. It produces one value at a time and remembers where it paused.",
+    "syntax": "def generate(values):\n    for item in values:\n        yield item",
     "example": "def countdown(start):\n    while start > 0:\n        yield start\n        start -= 1\n\nsteps = countdown(3)\nprint(next(steps))\nprint(list(steps))",
     "output": "3\n[2, 1]",
     "explanation": "The first next call pauses at yield with the value 3. Converting the generator to a list resumes it and collects only the remaining values.",
-    "notes": "An exhausted generator stays exhausted. Call the generator function again to start a new sequence."
+    "notes": "An exhausted generator stays exhausted. Call the generator function again to start a new sequence.",
+    "question": "What remains after consuming the first value of a generator with next?",
+    "challenge": "Generate a countdown from three. Print the first value separately and collect the remaining values in a list.",
+    "quiz": {
+      "statement": "A generator function suspends execution at ___.",
+      "answer": "yield",
+      "distractors": [
+        "pass",
+        "break"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which value comes first, and which values are left for list?"
   },
-  "Python Context Managers": {
+  "Python Decorators": {
     "section": "Advanced topics",
-    "icon": "file-document-outline",
-    "description": "A with statement asks a context manager to set up a resource and clean it up when control leaves the block.",
-    "example": "from io import StringIO\n\nwith StringIO('red\\nblue\\n') as stream:\n    print(stream.readline().strip())\nprint(stream.closed)",
-    "output": "red\nTrue",
-    "explanation": "StringIO acts like a text file in memory. The with block reads a line and closes the stream on exit, even if the block raises an exception.",
-    "notes": "For a real file, use with open(\"notes.txt\", encoding=\"utf-8\") as stream and read inside the block."
+    "icon": "function",
+    "description": "A decorator receives a function and returns a replacement. Use one to wrap common behavior around several operations.",
+    "syntax": "@decorate\ndef task():\n    return 1",
+    "example": "from functools import wraps\n\ndef announce(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        print('Starting', fn.__name__)\n        return fn(*args, **kwargs)\n    return wrapper\n\n@announce\ndef square(n):\n    return n * n\n\nprint(square(4))",
+    "output": "Starting square\n16",
+    "explanation": "Applying @announce replaces square with the wrapper. The wrapper logs the original name, forwards its arguments and returns the original result.",
+    "notes": "functools.wraps preserves metadata such as the original function name and documentation.",
+    "question": "How does a decorator wrap a call while preserving the original result and metadata?",
+    "challenge": "Decorate a square function to announce its name, forward the arguments and return its result. Print the square of four.",
+    "quiz": {
+      "statement": "With @log above def run(), the function is rebound to ___.",
+      "answer": "log(run)",
+      "distractors": [
+        "run(log)",
+        "log()"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which line appears before the result of the decorated function?"
+  },
+  "Python Type Hints": {
+    "section": "Advanced topics",
+    "icon": "code-brackets",
+    "description": "Annotations document expected types for tools and readers. A union describes multiple permitted types.",
+    "syntax": "def choose(value: str | None) -> str:\n    return value or \"Guest\"",
+    "example": "def first(values: list[int]) -> int | None:\n    return values[0] if values else None\n\nprint(first([7, 3]))\nprint(first([]))",
+    "output": "7\nNone",
+    "explanation": "The parameter describes a list of integers. The return annotation allows either the first integer or None for an empty list.",
+    "notes": "Python does not enforce these annotations automatically at runtime. Use explicit validation for untrusted inputs.",
+    "question": "What does int or None express as a return annotation, and does Python enforce it?",
+    "challenge": "Annotate a function returning the first integer in a list or None. Call it with [7, 3] and with an empty list.",
+    "quiz": {
+      "statement": "The symbol before int in a return annotation such as def total() … int: is ___.",
+      "answer": "->",
+      "distractors": [
+        "=>",
+        "as"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What results are returned for the two calls?"
+  },
+  "Python Async and Await": {
+    "section": "Advanced topics",
+    "icon": "timer-outline",
+    "description": "An async function returns a coroutine when called. Use await to let other tasks run while a coroutine waits for a result.",
+    "syntax": "async def main():\n    result = await work()\n\nasyncio.run(main())",
+    "example": "import asyncio\n\nasync def label(n):\n    await asyncio.sleep(0)\n    return f'Item {n}'\n\nasync def main():\n    labels = await asyncio.gather(label(2), label(1))\n    print(', '.join(labels))\n\nasyncio.run(main())",
+    "output": "Item 2, Item 1",
+    "explanation": "asyncio.run starts an event loop for the script. gather schedules both coroutines and returns their results in argument order. Each sleep yields control to the loop.",
+    "notes": "In an interactive environment with an event loop already running, use await main() directly. Blocking work can delay every task on the loop.",
+    "question": "In what order does asyncio.gather return results when given several coroutines?",
+    "challenge": "Schedule two asynchronous labels for items two and one. Wait for both and display them in request order.",
+    "quiz": {
+      "statement": "Inside async def, the keyword that waits for a coroutine to finish is ___.",
+      "answer": "await",
+      "distractors": [
+        "yield from",
+        "async"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "In what order does the final collection report the completed items?"
+  },
+  "Python Math": {
+    "section": "Standard library",
+    "icon": "calculator",
+    "description": "The math module includes roots, rounding and tools for comparing floating-point results within a tolerance.",
+    "syntax": "math.sqrt(value)\nmath.ceil(value)\nmath.isclose(a, b)",
+    "example": "import math\n\nprint(math.sqrt(81))\nprint(math.ceil(17 / 5))\nprint(math.isclose(0.1 + 0.2, 0.3))",
+    "output": "9.0\n4\nTrue",
+    "explanation": "sqrt returns the positive square root. ceil rounds up to include a partial group. isclose allows small representation differences in a floating-point comparison.",
+    "notes": "Choose a tolerance suited to the problem. When comparing against zero, provide a suitable positive abs_tol.",
+    "question": "Why use math.isclose for floating-point comparisons?",
+    "challenge": "Print the square root of 81, round 17 divided by five upward and compare 0.1 plus 0.2 with 0.3 using a tolerance.",
+    "quiz": {
+      "statement": "The result of math.floor(-2.3) is ___.",
+      "answer": "-3",
+      "distractors": [
+        "-2",
+        "2"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which calculation results and comparison are printed?"
+  },
+  "Python Dates and Times": {
+    "section": "Standard library",
+    "icon": "clock-outline",
+    "description": "Use date for calendar days and timedelta for durations. Adding a duration handles changes of month, year and leap days.",
+    "syntax": "from datetime import date, timedelta\nend = start + timedelta(days=1)",
+    "example": "from datetime import date, timedelta\n\nstart = date.fromisoformat('2024-02-28')\nend = start + timedelta(days=2)\nprint(end.isoformat())\nprint((end - start).days)",
+    "output": "2024-03-01\n2",
+    "explanation": "The first day lands on February 29 and the second reaches March 1. Subtracting dates gives a timedelta whose days field records the interval.",
+    "notes": "For a moment in time, use a datetime with an explicit time zone when converting between regions.",
+    "question": "What type results from subtracting two dates and how do you read elapsed days?",
+    "challenge": "Advance February 28, 2024 by two days. Print the resulting date and the elapsed days.",
+    "quiz": {
+      "statement": "A duration between two datetime values is represented by ___.",
+      "answer": "timedelta",
+      "distractors": [
+        "timezone",
+        "date"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which date and day count result across the leap day?"
+  },
+  "Python Regular Expressions": {
+    "section": "Standard library",
+    "icon": "text-search",
+    "description": "The re module locates repeated text patterns. A raw string keeps backslashes available to the regular expression parser.",
+    "syntax": "re.findall(pattern, text)",
+    "example": "import re\n\ntext = 'IDs A-12, B-4 and X-300'\ntags = re.findall(r'[A-Z]-\\d+', text)\nprint(', '.join(tags))",
+    "output": "A-12, B-4, X-300",
+    "explanation": "The character class accepts one uppercase ASCII letter, followed by a hyphen. The digit token with + accepts one or more digits. findall collects each occurrence.",
+    "notes": "Use re.fullmatch when a pattern must describe an entire field rather than part of a longer string.",
+    "question": "How does findall differ from fullmatch when searching a longer string?",
+    "challenge": "Extract tags consisting of a capital letter, hyphen and digits from IDs A-12, B-4 and X-300.",
+    "quiz": {
+      "statement": "The re function that requires a match across the entire string is ___.",
+      "answer": "fullmatch",
+      "distractors": [
+        "search",
+        "findall"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which codes match the pattern?"
+  },
+  "Python Paths": {
+    "section": "Standard library",
+    "icon": "file-tree",
+    "description": "pathlib represents paths as objects. Use / to combine components and properties to inspect a path without opening a file.",
+    "syntax": "path = Path(folder) / filename\npath.with_suffix(\".csv\")",
+    "example": "from pathlib import Path\n\npath = Path('reports') / 'week.txt'\nprint(path.stem)\nprint(path.suffix)\nprint(path.with_suffix('.csv').as_posix())",
+    "output": "week\n.txt\nreports/week.csv",
+    "explanation": "stem extracts the name before the final extension and suffix includes the dot. with_suffix returns a new path, and as_posix displays forward slashes on every platform.",
+    "notes": "Building a Path or changing its suffix does not create, move or rename any file.",
+    "question": "Does changing the suffix on a Path rename an existing file?",
+    "challenge": "Inspect reports/week.txt, print the stem and suffix and show the path with a CSV extension using forward slashes.",
+    "quiz": {
+      "statement": "For a pathlib Path named p, the final filename including its suffix is ___.",
+      "answer": "p.name",
+      "distractors": [
+        "p.stem",
+        "p.parent"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which filename parts and modified path are displayed?"
   }
 }

@@ -1,249 +1,1150 @@
 {
     "sections": [
-      {
-        "id": 1,
-        "title": "Basics of C++",
-        "description": "Fundamental concepts of C++ programming",
-        "content": [
-          {
-            "id": 1.1,
-            "title": "Introduction to C++",
-            "description": "Overview of C++ programming language",
-            "code": "// Simple C++ Program\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Welcome to C++ Programming!\";\n    return 0;\n}",
-            "explanation": "This is a basic C++ program that demonstrates the structure of a simple program with main function and output using cout."
-          },
-          {
-            "id": 1.2,
-            "title": "Structure of a C++ Program",
-            "description": "Basic components of a C++ program",
-            "code": "// Preprocessor Directives\n#include <iostream>\n\n// Using directive\nusing namespace std;\n\n// Main Function\nint main() {\n    // Statements\n    cout << \"Hello World!\";\n    \n    // Return Statement\n    return 0;\n}",
-            "explanation": "The iostream header declares std::cout. A using directive lets this example shorten its name to cout. Execution begins in main, and returning zero indicates success."
-          },
-          {
-            "id": 1.3,
-            "title": "Input/Output (cin, cout)",
-            "description": "Basic input and output operations",
-            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    cout << \"Enter your age: \";\n    if (!(cin >> age) || age < 0) {\n        cerr << \"Invalid age\";\n        return 1;\n    }\n    cout << \"You are \" << age << \" years old\";\n    return 0;\n}",
-            "explanation": "The extraction operator >> reads an integer from cin. If the input fails or the age is negative, the program reports an error and exits. The insertion operator << sends text and values to an output stream."
-          },
-          {
-            "id": 1.4,
-            "title": "Variables and Data Types",
-            "description": "Declaration and use of variables",
-            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Variable declarations\n    int integerVar = 10;\n    float floatVar = 3.14;\n    char charVar = 'A';\n    bool boolVar = true;\n    \n    // Output variables\n    cout << \"Integer: \" << integerVar << endl;\n    cout << \"Float: \" << floatVar << endl;\n    cout << \"Character: \" << charVar << endl;\n    cout << \"Boolean: \" << boolVar << endl;\n    \n    return 0;\n}",
-            "explanation": "C++ supports various data types including int, float, double, char, bool, etc. Variables must be declared before use."
-          },
-          {
-            "id": 1.5,
-            "title": "Operators and Expressions",
-            "description": "Different types of operators in C++",
-            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 10, b = 3;\n    \n    // Arithmetic operators\n    cout << \"a + b = \" << a + b << endl;\n    cout << \"a - b = \" << a - b << endl;\n    \n    // Relational operators\n    cout << \"a == b: \" << (a == b) << endl;\n    \n    // Logical operators\n    cout << \"a > 5 && b < 5: \" << (a > 5 && b < 5) << endl;\n    \n    return 0;\n}",
-            "explanation": "C++ supports arithmetic, relational, logical, assignment, and bitwise operators for forming expressions."
-          },
-          {
-            "id": 1.6,
-            "title": "Conditional Statements (if, else, switch)",
-            "description": "Decision making in C++",
-            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int num = 10;\n    \n    // if-else\n    if(num > 0) {\n        cout << \"Positive number\";\n    } else {\n        cout << \"Non-positive number\";\n    }\n    \n    cout << endl;\n    // switch-case\n    char grade = 'B';\n    switch(grade) {\n        case 'A': cout << \"Excellent!\"; break;\n        case 'B': cout << \"Good!\"; break;\n        default: cout << \"Invalid grade\";\n    }\n    \n    return 0;\n}",
-            "explanation": "Conditional statements allow different code blocks to be executed based on different conditions."
-          },
-          {
-            "id": 1.7,
-            "title": "Loops (for, while, do-while)",
-            "description": "Looping constructs in C++",
-            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // for loop\n    cout << \"For loop: \";\n    for(int i = 1; i <= 5; i++) {\n        cout << i << \" \";\n    }\n    \n    // while loop\n    cout << \"\\nWhile loop: \";\n    int j = 1;\n    while(j <= 5) {\n        cout << j << \" \";\n        j++;\n    }\n    \n    // do-while loop\n    cout << \"\\nDo-while loop: \";\n    int k = 1;\n    do {\n        cout << k << \" \";\n        k++;\n    } while(k <= 5);\n    \n    return 0;\n}",
-            "explanation": "All three loops print the numbers 1 through 5. The for and while loops check their condition first. A do-while loop always executes its body at least once."
-          },
-          {
-            "id": 1.8,
-            "title": "Arrays and Strings",
-            "description": "Working with arrays and strings",
-            "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Array example\n    int numbers[5] = {1, 2, 3, 4, 5};\n    cout << \"Array elements: \";\n    for(int i = 0; i < 5; i++) {\n        cout << numbers[i] << \" \";\n    }\n    \n    // String example\n    string greeting = \"Hello, World!\";\n    cout << \"\\nString: \" << greeting << endl;\n    cout << \"String length: \" << greeting.length() << endl;\n    \n    return 0;\n}",
-            "explanation": "Arrays store multiple values of same type. Strings are used to store text and have various built-in functions."
-          }
-        ]
-      },
-      {
-        "id": 2,
-        "title": "Functions",
-        "description": "Working with functions in C++",
-        "content": [
-          {
-            "id": 2.1,
-            "title": "Function Definition & Declaration",
-            "description": "Creating and using functions",
-            "code": "#include <iostream>\nusing namespace std;\n\n// Function declaration\nint addNumbers(int a, int b);\n\nint main() {\n    int result = addNumbers(5, 7);\n    cout << \"Sum: \" << result;\n    return 0;\n}\n\n// Function definition\nint addNumbers(int a, int b) {\n    return a + b;\n}",
-            "explanation": "The declaration gives the compiler the function signature before its first call. The definition below main supplies the body. Calling addNumbers(5, 7) returns 12."
-          },
-          {
-            "id": 2.2,
-            "title": "Pass by Value vs Reference",
-            "description": "Different parameter passing methods",
-            "code": "#include <iostream>\nusing namespace std;\n\n// Pass by value\nvoid squareByValue(int num) {\n    num = num * num;\n}\n\n// Pass by reference\nvoid squareByReference(int &num) {\n    num = num * num;\n}\n\nint main() {\n    int x = 5, y = 5;\n    \n    squareByValue(x);\n    cout << \"After pass by value: \" << x << endl;\n    \n    squareByReference(y);\n    cout << \"After pass by reference: \" << y << endl;\n    \n    return 0;\n}",
-            "explanation": "squareByValue receives a copy, so x remains 5. squareByReference writes through an alias to y, changing y to 25."
-          },
-          {
-            "id": 2.3,
-            "title": "Recursion",
-            "description": "Functions calling themselves",
-            "code": "#include <iostream>\nusing namespace std;\n\nint factorial(int n) {\n    if(n <= 1) return 1;\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int num = 5;\n    cout << \"Factorial of \" << num << \" is \" << factorial(num);\n    return 0;\n}",
-            "explanation": "For 5, the calls multiply 5, 4, 3, 2 and 1 to produce 120. The base case stops the recursion. This example assumes small nonnegative inputs whose factorial fits in an int."
-          },
-          {
-            "id": 2.4,
-            "title": "Inline Functions",
-            "description": "Declaring an inline function and understanding its effect on definitions",
-            "code": "#include <iostream>\nusing namespace std;\n\ninline int larger(int a, int b) {\n    return (a > b) ? a : b;\n}\n\nint main() {\n    cout << \"Max (10, 20): \" << larger(10, 20);\n    return 0;\n}",
-            "explanation": "The larger function returns 20. An inline function with external linkage may have identical definitions in multiple translation units, which makes it suitable for a header. The compiler decides whether to replace a call with the function body."
-          },
-          {
-            "id": 2.5,
-            "title": "Function Overloading",
-            "description": "Multiple functions with same name",
-            "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Overloaded functions\nvoid print(int i) {\n    cout << \"Integer: \" << i << endl;\n}\n\nvoid print(double f) {\n    cout << \"Double: \" << f << endl;\n}\n\nvoid print(string s) {\n    cout << \"String: \" << s << endl;\n}\n\nint main() {\n    print(5);\n    print(3.14);\n    print(\"Hello\");\n    return 0;\n}",
-            "explanation": "Function overloading allows multiple functions with same name but different parameters."
-          },
-          {
-            "id": 2.6,
-            "title": "Default Arguments",
-            "description": "Parameters with default values",
-            "code": "#include <iostream>\nusing namespace std;\n\n// Function with default arguments\nvoid display(char c = '*', int count = 5) {\n    for(int i = 0; i < count; i++) {\n        cout << c;\n    }\n    cout << endl;\n}\n\nint main() {\n    display();          // Uses both defaults\n    display('#');       // Uses default count\n    display('$', 10);   // Uses both provided values\n    return 0;\n}",
-            "explanation": "Default arguments allow parameters to take default values if no argument is provided."
-          }
-        ]
-      },
-      {
-        "id": 3,
-        "title": "Object-Oriented Programming (OOP)",
-        "description": "Core OOP concepts in C++",
-        "content": [
-          {
-            "id": 3.1,
-            "title": "Classes and Objects",
-            "description": "Creating classes and objects",
-            "code": "#include <iostream>\nusing namespace std;\n\n// Class definition\nclass Rectangle {\n    public:\n        double length;\n        double width;\n        \n        double area() {\n            return length * width;\n        }\n};\n\nint main() {\n    // Create object\n    Rectangle rect;\n    \n    // Access members\n    rect.length = 10;\n    rect.width = 5;\n    \n    cout << \"Area: \" << rect.area();\n    return 0;\n}",
-            "explanation": "A class is a blueprint for objects. Objects are instances of classes with their own data and functions."
-          },
-          {
-            "id": 3.2,
-            "title": "Constructors and Destructors",
-            "description": "Special member functions",
-            "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Book {\n    public:\n        string title;\n        string author;\n        \n        // Constructor\n        Book(const string& t, const string& a)\n            : title(t), author(a) {\n            cout << \"Book created: \" << title << endl;\n        }\n        \n        // Destructor\n        ~Book() {\n            cout << \"Book destroyed: \" << title << endl;\n        }\n};\n\nint main() {\n    Book book1(\"The C++ Programming Language\", \"Bjarne Stroustrup\");\n    return 0;\n}",
-            "explanation": "The constructor initializes title and author before the body runs. The local Book lives until execution leaves main, at which point the destructor prints its message."
-          },
-          {
-            "id": 3.3,
-            "title": "Access Specifiers",
-            "description": "Controlling access to class members",
-            "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Student {\n    private:\n        string name;\n        int age = 0;\n    \n    public:\n        void setName(string n) { name = n; }\n        void setAge(int a) { age = a; }\n        \n        void display() {\n            cout << \"Name: \" << name << \", Age: \" << age << endl;\n        }\n};\n\nint main() {\n    Student s;\n    s.setName(\"Alice\");\n    s.setAge(20);\n    s.display();\n    \n    // s.name = \"Bob\"; // Error: private member\n    return 0;\n}",
-            "explanation": "Access specifiers (public, private, protected) control the accessibility of class members."
-          },
-          {
-            "id": 3.4,
-            "title": "Inheritance",
-            "description": "Creating derived classes",
-            "code": "#include <iostream>\nusing namespace std;\n\n// Base class\nclass Animal {\n    public:\n        void eat() {\n            cout << \"I can eat!\" << endl;\n        }\n};\n\n// Derived class\nclass Dog : public Animal {\n    public:\n        void bark() {\n            cout << \"I can bark! Woof woof!\" << endl;\n        }\n};\n\nint main() {\n    Dog dog;\n    dog.eat();  // From Animal\n    dog.bark(); // From Dog\n    return 0;\n}",
-            "explanation": "Inheritance allows a class to inherit features from another class. Promotes code reusability."
-          },
-          {
-            "id": 3.5,
-            "title": "Polymorphism (Compile-Time and Run-Time)",
-            "description": "Multiple forms of functions",
-            "code": "#include <iostream>\nusing namespace std;\n\n// Compile-time (Function Overloading)\nvoid print(int i) {\n    cout << \"Integer: \" << i << endl;\n}\n\nvoid print(double f) {\n    cout << \"Double: \" << f << endl;\n}\n\n// Run-time (Virtual Functions)\nclass Base {\n    public:\n        virtual ~Base() = default;\n        virtual void show() {\n            cout << \"Base class show\" << endl;\n        }\n};\n\nclass Derived : public Base {\n    public:\n        void show() override {\n            cout << \"Derived class show\" << endl;\n        }\n};\n\nint main() {\n    // Compile-time polymorphism\n    print(5);\n    print(3.14);\n    \n    // Run-time polymorphism\n    Derived object;\n    Base* b = &object;\n    b->show(); // Calls Derived::show()\n    \n    return 0;\n}",
-            "explanation": "The compiler chooses the print overload from each argument type. At runtime, the base pointer refers to a Derived object, so the virtual call selects Derived::show. The local object is destroyed automatically."
-          },
-          {
-            "id": 3.6,
-            "title": "Encapsulation",
-            "description": "Bundling data and functions",
-            "code": "#include <iostream>\nusing namespace std;\n\nclass BankAccount {\n    private:\n        double balance = 0.0;\n    \n    public:\n        void deposit(double amount) {\n            if(amount > 0) balance += amount;\n        }\n        \n        void withdraw(double amount) {\n            if(amount > 0 && amount <= balance) balance -= amount;\n        }\n        \n        double getBalance() const {\n            return balance;\n        }\n};\n\nint main() {\n    BankAccount account;\n    account.deposit(1000);\n    account.withdraw(500);\n    cout << \"Balance: \" << account.getBalance();\n    return 0;\n}",
-            "explanation": "The balance starts at zero. The public methods check each amount before changing the private balance. Depositing 1000 and withdrawing 500 leaves 500."
-          },
-          {
-            "id": 3.7,
-            "title": "Abstraction",
-            "description": "Hiding implementation details",
-            "code": "#include <iostream>\nusing namespace std;\n\nclass AbstractCalculator {\n    public:\n        virtual ~AbstractCalculator() = default;\n        // Pure virtual function (abstract)\n        virtual int calculate(int a, int b) = 0;\n};\n\nclass Adder : public AbstractCalculator {\n    public:\n        int calculate(int a, int b) override {\n            return a + b;\n        }\n};\n\nclass Multiplier : public AbstractCalculator {\n    public:\n        int calculate(int a, int b) override {\n            return a * b;\n        }\n};\n\nint main() {\n    Adder add;\n    Multiplier multiply;\n    AbstractCalculator* calc = &add;\n    cout << \"Addition: \" << calc->calculate(5, 3) << endl;\n    \n    calc = &multiply;\n    cout << \"Multiplication: \" << calc->calculate(5, 3) << endl;\n    \n    return 0;\n}",
-            "explanation": "The pure virtual method defines the operation every concrete calculator must implement. Using a base pointer, the same call returns 8 for the adder and 15 for the multiplier. Both objects have automatic storage duration."
-          },
-          {
-            "id": 3.8,
-            "title": "Virtual Functions",
-            "description": "Dynamic method dispatch",
-            "code": "#include <iostream>\nusing namespace std;\n\nclass Shape {\n    public:\n        virtual ~Shape() = default;\n        virtual void draw() {\n            cout << \"Drawing a shape\" << endl;\n        }\n};\n\nclass Circle : public Shape {\n    public:\n        void draw() override {\n            cout << \"Drawing a circle\" << endl;\n        }\n};\n\nclass Square : public Shape {\n    public:\n        void draw() override {\n            cout << \"Drawing a square\" << endl;\n        }\n};\n\nint main() {\n    Shape* shape;\n    \n    Circle circle;\n    Square square;\n    \n    shape = &circle;\n    shape->draw(); // Calls Circle::draw()\n    \n    shape = &square;\n    shape->draw(); // Calls Square::draw()\n    \n    return 0;\n}",
-            "explanation": "Virtual functions allow dynamic method dispatch - calling the appropriate function at runtime."
-          }
-        ]
-      },
-      {
-        "id": 4,
-        "title": "Advanced Concepts",
-        "description": "Advanced C++ programming techniques",
-        "content": [
-          {
-            "id": 4.1,
-            "title": "Pointers",
-            "description": "Working with memory addresses",
-            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int var = 20;\n    int* ptr = &var;\n    \n    cout << \"Value of var: \" << var << endl;\n    cout << \"Address of var: \" << &var << endl;\n    cout << \"Value of ptr: \" << ptr << endl;\n    cout << \"Value at ptr: \" << *ptr << endl;\n    \n    *ptr = 30;\n    cout << \"New value of var: \" << var << endl;\n    \n    return 0;\n}",
-            "explanation": "Pointers store memory addresses. The dereference operator (*) accesses the value at the address."
-          },
-          {
-            "id": 4.2,
-            "title": "Dynamic Memory Allocation",
-            "description": "Memory management with new/delete",
-            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Allocate memory for single int\n    int* p = new int;\n    *p = 100;\n    cout << \"Value: \" << *p << endl;\n    delete p;\n    \n    // Allocate memory for array\n    int size = 5;\n    int* arr = new int[size];\n    \n    for(int i = 0; i < size; i++) {\n        arr[i] = i * 10;\n    }\n    \n    cout << \"Array elements: \";\n    for(int i = 0; i < size; i++) {\n        cout << arr[i] << \" \";\n    }\n    \n    delete[] arr;\n    return 0;\n}",
-            "explanation": "A single object allocated by new is released by delete. For arrays, pair new[] with delete[]. In application code, prefer std::vector or std::unique_ptr so cleanup happens automatically even when a function exits early."
-          },
-          {
-            "id": 4.3,
-            "title": "References",
-            "description": "Alias for variables",
-            "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 10;\n    \n    // Reference variable\n    int &ref = x;\n    \n    cout << \"x = \" << x << endl;\n    cout << \"ref = \" << ref << endl;\n    \n    ref = 20;\n    cout << \"After change, x = \" << x << endl;\n    \n    return 0;\n}",
-            "explanation": "References are aliases for existing variables. They must be initialized when declared."
-          },
-          {
-            "id": 4.4,
-            "title": "Friend Functions and Classes",
-            "description": "Accessing private members",
-            "code": "#include <iostream>\nusing namespace std;\n\nclass Box {\n    private:\n        double width;\n    \n    public:\n        Box(double w) : width(w) {}\n        \n        // Friend function\n        friend void printWidth(Box box);\n        \n        // Friend class\n        friend class BoxPrinter;\n};\n\n// Friend function definition\nvoid printWidth(Box box) {\n    cout << \"Width: \" << box.width << endl;\n}\n\n// Friend class\nclass BoxPrinter {\n    public:\n        void print(Box box) {\n            cout << \"Box width: \" << box.width << endl;\n        }\n};\n\nint main() {\n    Box box(10);\n    \n    printWidth(box); // Friend function\n    \n    BoxPrinter printer;\n    printer.print(box); // Friend class\n    \n    return 0;\n}",
-            "explanation": "Friend functions/classes can access private members of a class. They are declared with friend keyword."
-          },
-          {
-            "id": 4.5,
-            "title": "Operator Overloading",
-            "description": "Defining operators for classes",
-            "code": "#include <iostream>\nusing namespace std;\n\nclass Complex {\n    private:\n        float real;\n        float imag;\n    \n    public:\n        Complex(float r = 0, float i = 0) : real(r), imag(i) {}\n        \n        // Overload + operator\n        Complex operator+(const Complex& obj) const {\n            Complex temp;\n            temp.real = real + obj.real;\n            temp.imag = imag + obj.imag;\n            return temp;\n        }\n        \n        void display() const {\n            cout << real << \" + \" << imag << \"i\" << endl;\n        }\n};\n\nint main() {\n    Complex c1(3, 4), c2(5, 6);\n    Complex c3 = c1 + c2; // Uses overloaded +\n    \n    c3.display();\n    return 0;\n}",
-            "explanation": "The addition operator takes a second complex number by const reference and returns a new value. It adds corresponding parts, giving 8 + 10i and leaving both operands unchanged."
-          },
-          {
-            "id": 4.6,
-            "title": "File Handling",
-            "description": "Reading and writing files",
-            "code": "#include <fstream>\n#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ofstream out(\"example.txt\");\n    out << \"First line\" << endl << \"Second line\" << endl;\n    out.close();\n    if (!out) {\n        cerr << \"Could not write example.txt\";\n        return 1;\n    }\n\n    ifstream in(\"example.txt\");\n    if (!in) {\n        cerr << \"Could not open example.txt\";\n        return 1;\n    }\n    string line;\n    while (getline(in, line)) {\n        cout << line << endl;\n    }\n    return in.bad() ? 1 : 0;\n}",
-            "explanation": "Opening an ofstream in its default mode replaces the existing contents of example.txt. Closing it finishes the write before the ifstream opens. getline reads one line at a time until the input ends or fails."
-          },
-          {
-            "id": 4.7,
-            "title": "Templates (Function and Class)",
-            "description": "Generic programming",
-            "code": "#include <iostream>\n#include <stdexcept>\n#include <vector>\n\ntemplate <typename T>\nT larger(T a, T b) {\n    return a > b ? a : b;\n}\n\ntemplate <typename T>\nclass Stack {\n    std::vector<T> elements;\npublic:\n    void push(const T& value) {\n        elements.push_back(value);\n    }\n\n    T pop() {\n        if (elements.empty()) {\n            throw std::out_of_range(\"Empty stack\");\n        }\n        T value = elements.back();\n        elements.pop_back();\n        return value;\n    }\n};\n\nint main() {\n    std::cout << larger(5, 10) << std::endl;\n    std::cout << larger(3.14, 2.71) << std::endl;\n\n    Stack<int> numbers;\n    numbers.push(10);\n    numbers.push(20);\n    std::cout << numbers.pop() << std::endl;\n}",
-            "explanation": "The compiler deduces T as int for the first call and double for the second. Stack<int> explicitly selects the element type. A vector grows as needed, and pop checks for an empty stack before reading the last element. The three lines show 10, 3.14 and 20."
-          },
-          {
-            "id": 4.8,
-            "title": "Exception Handling",
-            "description": "Dealing with runtime errors",
-            "code": "#include <iostream>\n#include <stdexcept>\nusing namespace std;\n\nint divide(int a, int b) {\n    if(b == 0) {\n        throw invalid_argument(\"Division by zero!\");\n    }\n    return a / b;\n}\n\nint main() {\n    try {\n        int result = divide(10, 0);\n        cout << \"Result: \" << result << endl;\n    }\n    catch(const invalid_argument& error) {\n        cerr << \"Error: \" << error.what() << endl;\n    }\n    \n    return 0;\n}",
-            "explanation": "The zero divisor causes divide to throw std::invalid_argument before it evaluates the division. The matching catch handler receives the exception by const reference and prints the message reported by what()."
-          },
-          {
-            "id": 4.9,
-            "title": "STL (Standard Template Library)",
-            "description": "Containers, algorithms, iterators",
-            "code": "#include <iostream>\n#include <string>\n#include <vector>\n#include <map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Vector example\n    vector<int> nums = {5, 2, 8, 1, 9};\n    \n    cout << \"Vector elements: \";\n    for(int num : nums) {\n        cout << num << \" \";\n    }\n    \n    // Sort vector\n    sort(nums.begin(), nums.end());\n    \n    cout << \"\\nSorted vector: \";\n    for(int num : nums) {\n        cout << num << \" \";\n    }\n    \n    // Map example\n    map<string, int> ages;\n    ages[\"Alice\"] = 25;\n    ages[\"Bob\"] = 30;\n    \n    cout << \"\\n\\nMap elements: \" << endl;\n    for(auto& pair : ages) {\n        cout << pair.first << \": \" << pair.second << endl;\n    }\n    \n    return 0;\n}",
-            "explanation": "The vector stores 5, 2, 8, 1 and 9. Passing the range from begin() to end() to sort puts the numbers in ascending order. Iterating over the map then visits Alice and Bob in key order."
-          }
-        ]
-      }
+        {
+            "id": 1,
+            "title": "Basics of C++",
+            "description": "Fundamental concepts of C++ programming",
+            "content": [
+                {
+                    "id": 1.1,
+                    "title": "Introduction to C++",
+                    "icon": "console",
+                    "description": "C++ is a compiled language with built-in support for classes, generic algorithms and control over object lifetimes. Start with a single source file.",
+                    "syntax": "g++ -std=c++17 main.cpp -o demo\n./demo",
+                    "code": "// Simple C++ Program\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Welcome to C++ Programming!\";\n    return 0;\n}",
+                    "output": "Welcome to C++ Programming!",
+                    "explanation": "The preprocessor brings in the stream declarations. The compiler translates main and the linker connects it to the standard library. At run time the output stream sends the greeting to the terminal.",
+                    "notes": "Save this as main.cpp. The commands use GCC in a Unix-like shell. In Windows PowerShell run .\\demo.exe after compilation.",
+                    "question": "How does a C++ source file become a runnable program?",
+                    "challenge": "Print a welcome message from a C++ console program.",
+                    "quiz": {
+                        "statement": "The standard stream used for ordinary console output is ___.",
+                        "answer": "std::cout",
+                        "distractors": [
+                            "std::cin",
+                            "std::clog"
+                        ]
+                    },
+                    "difficulty": "easy",
+                    "prediction": "What is the first message written to standard output?"
+                },
+                {
+                    "id": 1.2,
+                    "title": "Structure of a C++ Program",
+                    "icon": "code-braces",
+                    "description": "Most small console programs include library declarations, define main and execute a sequence of statements.",
+                    "syntax": "#include <iostream>\nint main() {\n    std::cout << \"Ready\";\n    return 0;\n}",
+                    "code": "// Preprocessor Directives\n#include <iostream>\n\n// Using directive\nusing namespace std;\n\n// Main Function\nint main() {\n    // Statements\n    cout << \"Hello World!\";\n\n    // Return Statement\n    return 0;\n}",
+                    "output": "Hello World!",
+                    "explanation": "The iostream header declares std::cout. A using directive lets this example shorten its name to cout. Execution begins in main, and returning zero indicates success.",
+                    "notes": "Prefer qualified names such as std::cout in a header so it leaves name lookup in the including file unchanged.",
+                    "question": "What do the iostream header and main function contribute to a console program?",
+                    "challenge": "Write a main function that prints Hello World! and returns a successful exit code.",
+                    "quiz": {
+                        "statement": "Execution of a hosted C++ program enters the user-defined function ___.",
+                        "answer": "main",
+                        "distractors": [
+                            "start",
+                            "init"
+                        ]
+                    },
+                    "difficulty": "easy",
+                    "prediction": "What greeting will the program display?"
+                },
+                {
+                    "id": 1.3,
+                    "title": "Input/Output (cin, cout)",
+                    "icon": "keyboard",
+                    "description": "Streams use extraction to read typed values and insertion to write formatted results.",
+                    "syntax": "if (std::cin >> value) {\n    std::cout << value;\n}",
+                    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    cout << \"Enter your age: \";\n    if (!(cin >> age) || age < 0) {\n        cerr << \"Invalid age\";\n        return 1;\n    }\n    cout << \"You are \" << age << \" years old\";\n    return 0;\n}",
+                    "output": "Enter your age: 21\nYou are 21 years old",
+                    "explanation": "The extraction operator >> reads an integer from cin. If the input fails or the age is negative, the program reports an error and exits. The insertion operator << sends text and values to an output stream.",
+                    "notes": "For text with spaces, use std::getline(std::cin, line). Watch for a leftover newline when switching from formatted input.",
+                    "question": "How do you detect a failed integer read and report it on a separate stream?",
+                    "challenge": "Read an integer age, reject invalid or negative input and print the valid age in a sentence. Use 21 for the sample input.",
+                    "quiz": {
+                        "statement": "Formatted extraction from std::cin into n uses std::cin ___ n.",
+                        "answer": ">>",
+                        "distractors": [
+                            "<<",
+                            "=="
+                        ]
+                    },
+                    "difficulty": "easy",
+                    "prediction": "What do you see when you enter 21 as the age?"
+                },
+                {
+                    "id": 1.4,
+                    "title": "Variables and Data Types",
+                    "icon": "variable",
+                    "description": "A declaration associates a name with a type. The type controls the range of values and the operations that can use them.",
+                    "syntax": "int count{10};\nfloat ratio{3.14f};\nchar grade{'A'};\nbool ready{true};",
+                    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Variable declarations\n    int integerVar = 10;\n    float floatVar = 3.14f;\n    char charVar = 'A';\n    bool boolVar = true;\n\n    // Output variables\n    cout << \"Integer: \" << integerVar << endl;\n    cout << \"Float: \" << floatVar << endl;\n    cout << \"Character: \" << charVar << endl;\n    cout << \"Boolean: \" << boolVar << endl;\n\n    return 0;\n}",
+                    "output": "Integer: 10\nFloat: 3.14\nCharacter: A\nBoolean: 1",
+                    "explanation": "The four variables store a whole number, a floating-point value, a character and a truth value. By default cout writes true as 1. Inserting std::boolalpha switches to words.",
+                    "notes": "Brace initialization rejects narrowing conversions such as int count{3.8}.",
+                    "question": "What do float, char and bool store, and how does cout print a boolean by default?",
+                    "challenge": "Declare and print an integer, a float, a character and a boolean.",
+                    "quiz": {
+                        "statement": "To store a fractional number directly, use ___.",
+                        "answer": "double",
+                        "distractors": [
+                            "int",
+                            "bool"
+                        ]
+                    },
+                    "difficulty": "easy",
+                    "prediction": "How does the stream display the four values, including the boolean?"
+                },
+                {
+                    "id": 1.5,
+                    "title": "Operators and Expressions",
+                    "icon": "calculator-variant",
+                    "description": "An arithmetic expression computes a value. Comparisons and logical operators combine conditions into a boolean result.",
+                    "syntax": "int total = a + b;\nbool inside = a > 5 && b < 5;",
+                    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 10, b = 3;\n\n    // Arithmetic operators\n    cout << \"a + b = \" << a + b << endl;\n    cout << \"a - b = \" << a - b << endl;\n\n    // Relational operators\n    cout << \"a == b: \" << (a == b) << endl;\n\n    // Logical operators\n    cout << \"a > 5 && b < 5: \" << (a > 5 && b < 5) << endl;\n\n    return 0;\n}",
+                    "output": "a + b = 13\na - b = 7\na == b: 0\na > 5 && b < 5: 1",
+                    "explanation": "The two numbers differ, so equality yields false. Both comparisons in the final expression succeed. The && operator evaluates the second condition only when the first succeeds.",
+                    "notes": "Dividing two integers discards any fractional part. To keep a fraction, convert an operand to double before division.",
+                    "question": "When can a logical AND expression skip its right operand?",
+                    "challenge": "For a = 10 and b = 3, print the sum, difference, equality and whether a > 5 and b < 5.",
+                    "quiz": {
+                        "statement": "With integer literals, 11 / 4 evaluates to ___.",
+                        "answer": "2",
+                        "distractors": [
+                            "2.75",
+                            "3"
+                        ]
+                    },
+                    "difficulty": "easy",
+                    "prediction": "Which arithmetic results and truth values appear?"
+                },
+                {
+                    "id": 1.6,
+                    "title": "Conditional Statements (if, else, switch)",
+                    "icon": "source-branch",
+                    "description": "Use if for general conditions and switch for matching an integral or enumeration value against constant cases.",
+                    "syntax": "if (ready) { run(); } else { wait(); }\nswitch (grade) {\n    case 'A': pass(); break;\n    default: review();\n}",
+                    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int num = 10;\n\n    // if-else\n    if(num > 0) {\n        cout << \"Positive number\";\n    } else {\n        cout << \"Non-positive number\";\n    }\n\n    cout << endl;\n    // switch-case\n    char grade = 'B';\n    switch(grade) {\n        case 'A': cout << \"Excellent!\"; break;\n        case 'B': cout << \"Good!\"; break;\n        default: cout << \"Invalid grade\";\n    }\n\n    return 0;\n}",
+                    "output": "Positive number\nGood!",
+                    "explanation": "The first branch runs because 10 is positive. The switch jumps directly to case B. The break then exits the switch before the default label.",
+                    "notes": "If you intentionally continue into the next case, C++17 lets you document this with [[fallthrough]].",
+                    "question": "Why is break often used at the end of a switch case?",
+                    "challenge": "Classify 10 by its sign and use a switch to display a message for grade B.",
+                    "quiz": {
+                        "statement": "The switch label for otherwise unmatched values is ___.",
+                        "answer": "default",
+                        "distractors": [
+                            "else",
+                            "otherwise"
+                        ]
+                    },
+                    "difficulty": "easy",
+                    "prediction": "Which branches are selected by the two decisions?"
+                },
+                {
+                    "id": 1.7,
+                    "title": "Loops (for, while, do-while)",
+                    "icon": "repeat",
+                    "description": "A loop repeats its body while a condition permits it. Choose a for loop for a counter or while when the stopping point depends on data.",
+                    "syntax": "for (int i = 0; i < n; ++i) { work(i); }\nwhile (ready) { step(); }\ndo { read(); } while (retry);",
+                    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // for loop\n    cout << \"For loop: \";\n    for(int i = 1; i <= 5; i++) {\n        cout << i << \" \";\n    }\n\n    // while loop\n    cout << \"\\nWhile loop: \";\n    int j = 1;\n    while(j <= 5) {\n        cout << j << \" \";\n        j++;\n    }\n\n    // do-while loop\n    cout << \"\\nDo-while loop: \";\n    int k = 1;\n    do {\n        cout << k << \" \";\n        k++;\n    } while(k <= 5);\n\n    return 0;\n}",
+                    "output": "For loop: 1 2 3 4 5\nWhile loop: 1 2 3 4 5\nDo-while loop: 1 2 3 4 5",
+                    "explanation": "All three loops print the numbers 1 through 5. The for and while loops check their condition first. A do-while loop always executes its body at least once.",
+                    "notes": "A break exits the nearest loop. A continue skips the remaining statements in the current iteration.",
+                    "question": "Which loop guarantees one execution even if its condition is initially false?",
+                    "challenge": "Print 1 through 5 using each of the three loop forms.",
+                    "quiz": {
+                        "statement": "A loop that checks its condition after the body is a ___ loop.",
+                        "answer": "do-while",
+                        "distractors": [
+                            "while",
+                            "range-for"
+                        ]
+                    },
+                    "difficulty": "easy",
+                    "prediction": "Do the three loops print the same sequence?"
+                },
+                {
+                    "id": 1.8,
+                    "title": "Arrays and Strings",
+                    "icon": "format-list-bulleted",
+                    "description": "A built-in array holds a fixed number of elements in contiguous memory. A std::string manages a sequence of characters and tracks its length.",
+                    "syntax": "int values[]{1, 2, 3};\nstd::string label{\"Hello\"};\nstd::cout << values[0] << label.size();",
+                    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Array example\n    int numbers[5] = {1, 2, 3, 4, 5};\n    cout << \"Array elements: \";\n    for(int i = 0; i < 5; i++) {\n        cout << numbers[i] << \" \";\n    }\n\n    // String example\n    string greeting = \"Hello, World!\";\n    cout << \"\\nString: \" << greeting << endl;\n    cout << \"String length: \" << greeting.length() << endl;\n\n    return 0;\n}",
+                    "output": "Array elements: 1 2 3 4 5\nString: Hello, World!\nString length: 13",
+                    "explanation": "The indices run from zero through four. The string length includes the comma, space and exclamation mark. In a UTF-8 string a single displayed character can occupy multiple bytes.",
+                    "notes": "A range-based loop such as for (int n : numbers) avoids manually keeping the loop bound in step with the array size.",
+                    "question": "What counts toward the length of a std::string?",
+                    "challenge": "Print a five-element integer array and the greeting Hello, World! with its length.",
+                    "quiz": {
+                        "statement": "For std::string s = \"C++\", s.size() is ___.",
+                        "answer": "3",
+                        "distractors": [
+                            "4",
+                            "2"
+                        ]
+                    },
+                    "difficulty": "easy",
+                    "prediction": "Which array elements, text and string length are shown?"
+                },
+                {
+                    "id": 1.9,
+                    "title": "Constants, Type Deduction and Casts",
+                    "icon": "lock",
+                    "description": "Use const for a value that stays fixed after initialization. A constexpr variable must have a constant expression as its initializer.",
+                    "syntax": "constexpr int count{4};\nconst auto ratio = static_cast<double>(sum) / count;",
+                    "code": "#include <iostream>\n\nint main() {\n    constexpr int count{4};\n    const int sum{13};\n    const auto average = static_cast<double>(sum) / count;\n    std::cout << average;\n}",
+                    "output": "3.25",
+                    "explanation": "The cast converts the numerator before division. The other operand is converted to double as well, so the quotient keeps its fraction. auto infers double from the expression.",
+                    "notes": "Casting after integer division would convert 3 to 3.0. The discarded fraction cannot be recovered.",
+                    "question": "How does the position of a numeric cast affect the result of division?",
+                    "challenge": "Use a named constant for a count of four and compute the fractional average of a total of 13.",
+                    "quiz": {
+                        "statement": "In auto n = 2.5, the deduced type is ___.",
+                        "answer": "double",
+                        "distractors": [
+                            "float",
+                            "int"
+                        ]
+                    },
+                    "difficulty": "easy",
+                    "prediction": "What value does the cast produce in the final calculation?"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "title": "Functions",
+            "description": "Working with functions in C++",
+            "content": [
+                {
+                    "id": 2.1,
+                    "title": "Function Definition & Declaration",
+                    "icon": "function",
+                    "description": "A declaration tells the compiler how a function can be called. A definition adds the implementation.",
+                    "syntax": "int add(int, int);\nint add(int a, int b) { return a + b; }",
+                    "code": "#include <iostream>\nusing namespace std;\n\n// Function declaration\nint addNumbers(int a, int b);\n\nint main() {\n    int result = addNumbers(5, 7);\n    cout << \"Sum: \" << result;\n    return 0;\n}\n\n// Function definition\nint addNumbers(int a, int b) {\n    return a + b;\n}",
+                    "output": "Sum: 12",
+                    "explanation": "The declaration gives the compiler the function signature before its first call. The definition below main supplies the body. Calling addNumbers(5, 7) returns 12.",
+                    "notes": "Put declarations shared by multiple source files in a header. Keep the ordinary non-inline definition in a single source file.",
+                    "question": "How can main call a function defined later in the same file?",
+                    "challenge": "Declare an addition function before main and define it afterward to sum 5 and 7.",
+                    "quiz": {
+                        "statement": "A function declaration without a body ends with ___.",
+                        "answer": ";",
+                        "distractors": [
+                            ":",
+                            ","
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "What sum is returned to main?"
+                },
+                {
+                    "id": 2.2,
+                    "title": "Pass by Value vs Reference",
+                    "icon": "swap-horizontal",
+                    "description": "A by-value parameter owns its own value. A non-const reference parameter can write directly to the caller’s object.",
+                    "syntax": "void read(int copy);\nvoid change(int& original);",
+                    "code": "#include <iostream>\nusing namespace std;\n\n// Pass by value\nvoid squareByValue(int num) {\n    num = num * num;\n}\n\n// Pass by reference\nvoid squareByReference(int &num) {\n    num = num * num;\n}\n\nint main() {\n    int x = 5, y = 5;\n\n    squareByValue(x);\n    cout << \"After pass by value: \" << x << endl;\n\n    squareByReference(y);\n    cout << \"After pass by reference: \" << y << endl;\n\n    return 0;\n}",
+                    "output": "After pass by value: 5\nAfter pass by reference: 25",
+                    "explanation": "squareByValue receives a copy, so x remains 5. squareByReference writes through an alias to y, changing y to 25.",
+                    "notes": "For a large input that a function only reads, consider a const reference to avoid copying it.",
+                    "question": "When can changing a parameter also change the caller’s variable?",
+                    "challenge": "Square 5 by value and by reference and show how each call affects the caller.",
+                    "quiz": {
+                        "statement": "To change a caller’s int directly through a parameter called n use ___.",
+                        "answer": "int& n",
+                        "distractors": [
+                            "int n",
+                            "const int& n"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "How does the caller’s value differ after each function call?"
+                },
+                {
+                    "id": 2.3,
+                    "title": "Recursion",
+                    "icon": "repeat",
+                    "description": "A recursive function reduces a problem to a smaller instance until it reaches a stopping condition.",
+                    "syntax": "if (n <= 1) return 1;\nreturn n * factorial(n - 1);",
+                    "code": "#include <iostream>\nusing namespace std;\n\nint factorial(int n) {\n    if(n <= 1) return 1;\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int num = 5;\n    cout << \"Factorial of \" << num << \" is \" << factorial(num);\n    return 0;\n}",
+                    "output": "Factorial of 5 is 120",
+                    "explanation": "For 5, the calls multiply 5, 4, 3, 2 and 1 to produce 120. The base case stops the recursion. This example assumes small nonnegative inputs whose factorial fits in an int.",
+                    "notes": "Each active call can use stack space. For a large number of steps, consider an iterative solution.",
+                    "question": "What stops the recursive factorial calculation?",
+                    "challenge": "Calculate 5 factorial recursively.",
+                    "quiz": {
+                        "statement": "A recursive call chain ends when it reaches the ___.",
+                        "answer": "base case",
+                        "distractors": [
+                            "default argument",
+                            "overload set"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "Which factorial is calculated, and what is the result?"
+                },
+                {
+                    "id": 2.4,
+                    "title": "Inline Functions",
+                    "icon": "function",
+                    "description": "The inline specifier allows a function defined in a header to be shared across translation units under the one-definition rule.",
+                    "syntax": "inline int larger(int a, int b) {\n    return a > b ? a : b;\n}",
+                    "code": "#include <iostream>\nusing namespace std;\n\ninline int larger(int a, int b) {\n    return (a > b) ? a : b;\n}\n\nint main() {\n    cout << \"Max (10, 20): \" << larger(10, 20);\n    return 0;\n}",
+                    "output": "Max (10, 20): 20",
+                    "explanation": "The larger function returns 20. An inline function with external linkage may have identical definitions in multiple translation units, which makes it suitable for a header. The compiler decides whether to replace a call with the function body.",
+                    "notes": "Keep the same definition visible wherever an inline function is used. Conditional compilation that changes its body between files can violate the rule.",
+                    "question": "What does inline permit when several source files include the same header?",
+                    "challenge": "Use an inline function to find the larger of 10 and 20.",
+                    "quiz": {
+                        "statement": "Marking a function inline ___ that every call is expanded into its body.",
+                        "answer": "does not guarantee",
+                        "distractors": [
+                            "guarantees",
+                            "requires the compiler to guarantee"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "Which operand is selected by the helper?"
+                },
+                {
+                    "id": 2.5,
+                    "title": "Function Overloading",
+                    "icon": "layers",
+                    "description": "Overloads let a function name describe one operation on different argument types or argument counts.",
+                    "syntax": "void print(int value);\nvoid print(double value);",
+                    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Overloaded functions\nvoid print(int i) {\n    cout << \"Integer: \" << i << endl;\n}\n\nvoid print(double f) {\n    cout << \"Double: \" << f << endl;\n}\n\nvoid print(string s) {\n    cout << \"String: \" << s << endl;\n}\n\nint main() {\n    print(5);\n    print(3.14);\n    print(\"Hello\");\n    return 0;\n}",
+                    "output": "Integer: 5\nDouble: 3.14\nString: Hello",
+                    "explanation": "The compiler picks the exact int and double matches for the first two calls. A string literal can construct a std::string for the last overload.",
+                    "notes": "Functions cannot be overloaded on return type alone.",
+                    "question": "How does C++ select among functions with the same name?",
+                    "challenge": "Overload print for an int, a double and a string, and label each result.",
+                    "quiz": {
+                        "statement": "Two otherwise ordinary free functions in one scope can overload a name by varying their ___.",
+                        "answer": "parameter types",
+                        "distractors": [
+                            "return types alone",
+                            "parameter names alone"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "Which overload runs for each of the three arguments?"
+                },
+                {
+                    "id": 2.6,
+                    "title": "Default Arguments",
+                    "icon": "function",
+                    "description": "A default argument supplies a value when the caller leaves out a trailing argument.",
+                    "syntax": "void display(char symbol = '*', int count = 5);",
+                    "code": "#include <iostream>\nusing namespace std;\n\n// Function with default arguments\nvoid display(char c = '*', int count = 5) {\n    for(int i = 0; i < count; i++) {\n        cout << c;\n    }\n    cout << endl;\n}\n\nint main() {\n    display();          // Uses both defaults\n    display('#');       // Uses default count\n    display('$', 10);   // Uses both provided values\n    return 0;\n}",
+                    "output": "*****\n#####\n$$$$$$$$$$",
+                    "explanation": "The first call uses both defaults. The second changes the symbol but keeps the count at five. The third overrides both values.",
+                    "notes": "Specify defaults in the declaration visible to callers. Avoid repeating the same default in the definition.",
+                    "question": "Which arguments can a caller omit when a function provides defaults?",
+                    "challenge": "Print three symbol rows using zero, one and two arguments to a function with defaults.",
+                    "quiz": {
+                        "statement": "Given void greet(int count = 2), calling greet() supplies ___.",
+                        "answer": "2",
+                        "distractors": [
+                            "0",
+                            "nullptr"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "How many of each character appear on the three lines?"
+                },
+                {
+                    "id": 2.7,
+                    "title": "Lambda Expressions",
+                    "icon": "function",
+                    "description": "A lambda defines a callable object at the point of use. Its capture list controls how it accesses surrounding local variables.",
+                    "syntax": "auto scale = [factor](int n) { return n * factor; };",
+                    "code": "#include <iostream>\n\nint main() {\n    int factor = 3;\n    auto scale = [factor](int n) { return n * factor; };\n    factor = 4;\n    std::cout << scale(5) << ' ' << factor;\n}",
+                    "output": "15 4",
+                    "explanation": "The capture stores a copy of 3 when the lambda is created. Changing the outer variable to 4 leaves the copy alone, so the multiplication still uses 3.",
+                    "notes": "Capturing by reference with [&factor] would read the current value. Ensure a referenced variable outlives every invocation.",
+                    "question": "When is the local variable copied in a by-value lambda capture?",
+                    "challenge": "Capture a multiplier of 3 in a lambda, change the original to 4 and print the result for 5 alongside the updated multiplier.",
+                    "quiz": {
+                        "statement": "A lambda that captures a local x by reference can start with ___.",
+                        "answer": "[&x]",
+                        "distractors": [
+                            "[x]",
+                            "[]"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "What values are produced by the lambda and the surrounding code?"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "title": "Object-Oriented Programming (OOP)",
+            "description": "Core OOP concepts in C++",
+            "content": [
+                {
+                    "id": 3.1,
+                    "title": "Classes and Objects",
+                    "icon": "cube-outline",
+                    "description": "A class defines a type with data members and member functions. Each object has its own non-static data members.",
+                    "syntax": "class Rectangle {\npublic:\n    double width{};\n    double length{};\n};\nRectangle rect{};",
+                    "code": "#include <iostream>\nusing namespace std;\n\n// Class definition\nclass Rectangle {\n    public:\n        double length;\n        double width;\n\n        double area() {\n            return length * width;\n        }\n};\n\nint main() {\n    // Create object\n    Rectangle rect;\n\n    // Access members\n    rect.length = 10;\n    rect.width = 5;\n\n    cout << \"Area: \" << rect.area();\n    return 0;\n}",
+                    "output": "Area: 50",
+                    "explanation": "The two assignments set the dimensions of rect. The expression rect.area() calls the method on that object, so multiplying its own width and length yields 50.",
+                    "notes": "A member function that only reads the object can be declared const, as in double area() const.",
+                    "question": "How does a member function use the data of a specific object?",
+                    "challenge": "Compute the area of a 10 by 5 rectangle using a member function.",
+                    "quiz": {
+                        "statement": "With an object named book, direct access to a public field pages uses ___.",
+                        "answer": "book.pages",
+                        "distractors": [
+                            "book->pages",
+                            "book::pages"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "What area does the object report?"
+                },
+                {
+                    "id": 3.2,
+                    "title": "Constructors and Destructors",
+                    "icon": "clock-outline",
+                    "description": "Construction initializes an object. Destruction releases its resources when its lifetime ends.",
+                    "syntax": "Book(const std::string& t) : title(t) {}\n~Book() { /* cleanup */ }",
+                    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Book {\n    public:\n        string title;\n        string author;\n\n        // Constructor\n        Book(const string& t, const string& a)\n            : title(t), author(a) {\n            cout << \"Book created: \" << title << endl;\n        }\n\n        // Destructor\n        ~Book() {\n            cout << \"Book destroyed: \" << title << endl;\n        }\n};\n\nint main() {\n    Book book1(\"The C++ Programming Language\", \"Bjarne Stroustrup\");\n    return 0;\n}",
+                    "output": "Book created: The C++ Programming Language\nBook destroyed: The C++ Programming Language",
+                    "explanation": "The constructor initializes title and author before the body runs. The local Book lives until execution leaves main, at which point the destructor prints its message.",
+                    "notes": "Members are initialized in declaration order, even if the initializer list names them in a different order.",
+                    "question": "When are a local object’s members initialized and its destructor called?",
+                    "challenge": "Log the creation and destruction of a local Book with a title and author.",
+                    "quiz": {
+                        "statement": "The destructor of class Box is named ___.",
+                        "answer": "~Box",
+                        "distractors": [
+                            "deleteBox",
+                            "Box"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "In what order do the creation and destruction messages appear?"
+                },
+                {
+                    "id": 3.3,
+                    "title": "Access Specifiers",
+                    "icon": "lock",
+                    "description": "Public members form the interface. Private names are accessible to members and friends. Protected names also allow controlled access from derived classes.",
+                    "syntax": "class Student {\n    int age{};\npublic:\n    void setAge(int value) { age = value; }\n};",
+                    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Student {\n    private:\n        string name;\n        int age = 0;\n\n    public:\n        void setName(string n) { name = n; }\n        void setAge(int a) { age = a; }\n\n        void display() {\n            cout << \"Name: \" << name << \", Age: \" << age << endl;\n        }\n};\n\nint main() {\n    Student s;\n    s.setName(\"Alice\");\n    s.setAge(20);\n    s.display();\n\n    // s.name = \"Bob\"; // Error: private member\n    return 0;\n}",
+                    "output": "Name: Alice, Age: 20",
+                    "explanation": "The setters run inside Student and can change the private fields. Calling code can use display but assigning to s.name directly would fail to compile.",
+                    "notes": "A class defaults to private member access. A struct defaults to public access.",
+                    "question": "How do the default access levels of class and struct differ?",
+                    "challenge": "Set and print a student’s private name and age through public methods.",
+                    "quiz": {
+                        "statement": "By default, members of a class declared with class are ___.",
+                        "answer": "private",
+                        "distractors": [
+                            "public",
+                            "protected"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "What data do the public operations reveal?"
+                },
+                {
+                    "id": 3.4,
+                    "title": "Inheritance",
+                    "icon": "source-branch",
+                    "description": "Public inheritance models a more specific type that can be used through its base interface.",
+                    "syntax": "class Dog : public Animal {\npublic:\n    void bark();\n};",
+                    "code": "#include <iostream>\nusing namespace std;\n\n// Base class\nclass Animal {\n    public:\n        void eat() {\n            cout << \"I can eat!\" << endl;\n        }\n};\n\n// Derived class\nclass Dog : public Animal {\n    public:\n        void bark() {\n            cout << \"I can bark! Woof woof!\" << endl;\n        }\n};\n\nint main() {\n    Dog dog;\n    dog.eat();  // From Animal\n    dog.bark(); // From Dog\n    return 0;\n}",
+                    "output": "I can eat!\nI can bark! Woof woof!",
+                    "explanation": "Dog inherits the public eat method from Animal and adds bark. A single object can use both methods without repeating the implementation of eat.",
+                    "notes": "A derived object contains its base subobject. Its constructor initializes that base before its own members.",
+                    "question": "What does public inheritance allow a derived object to do?",
+                    "challenge": "Derive Dog from Animal and call both the inherited eating behavior and a bark method.",
+                    "quiz": {
+                        "statement": "The syntax for public inheritance is class Dog ___ Animal.",
+                        "answer": ": public",
+                        "distractors": [
+                            "extends",
+                            "implements"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "Which behaviors does the derived instance demonstrate?"
+                },
+                {
+                    "id": 3.5,
+                    "title": "Polymorphism (Compile-Time and Run-Time)",
+                    "icon": "layers",
+                    "description": "Polymorphism lets a common operation select different implementations. Overloads resolve at compile time and virtual calls can dispatch at run time.",
+                    "syntax": "virtual void show();\n// Inside the derived class\nvoid show() override;",
+                    "code": "#include <iostream>\nusing namespace std;\n\n// Compile-time (Function Overloading)\nvoid print(int i) {\n    cout << \"Integer: \" << i << endl;\n}\n\nvoid print(double f) {\n    cout << \"Double: \" << f << endl;\n}\n\n// Run-time (Virtual Functions)\nclass Base {\n    public:\n        virtual ~Base() = default;\n        virtual void show() {\n            cout << \"Base class show\" << endl;\n        }\n};\n\nclass Derived : public Base {\n    public:\n        void show() override {\n            cout << \"Derived class show\" << endl;\n        }\n};\n\nint main() {\n    // Compile-time polymorphism\n    print(5);\n    print(3.14);\n\n    // Run-time polymorphism\n    Derived object;\n    Base* b = &object;\n    b->show(); // Calls Derived::show()\n\n    return 0;\n}",
+                    "output": "Integer: 5\nDouble: 3.14\nDerived class show",
+                    "explanation": "The compiler chooses the print overload from each argument type. At runtime, the base pointer refers to a Derived object, so the virtual call selects Derived::show. The local object is destroyed automatically.",
+                    "notes": "Pass polymorphic objects by reference or pointer. Copying into a base object by value loses the derived part.",
+                    "question": "How does overload resolution differ from dispatch through a virtual function?",
+                    "challenge": "Demonstrate two print overloads and call a derived override through a base pointer.",
+                    "quiz": {
+                        "statement": "Dispatch based on a derived object through a base reference uses a ___ member function.",
+                        "answer": "virtual",
+                        "distractors": [
+                            "static",
+                            "nonvirtual"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "Which overloads and which overridden method run?"
+                },
+                {
+                    "id": 3.6,
+                    "title": "Encapsulation",
+                    "icon": "shield-outline",
+                    "description": "Encapsulation places data behind operations that preserve rules such as a nonnegative balance.",
+                    "syntax": "class Account {\n    double balance{};\npublic:\n    double getBalance() const { return balance; }\n};",
+                    "code": "#include <iostream>\nusing namespace std;\n\nclass BankAccount {\n    private:\n        double balance = 0.0;\n\n    public:\n        void deposit(double amount) {\n            if(amount > 0) balance += amount;\n        }\n\n        void withdraw(double amount) {\n            if(amount > 0 && amount <= balance) balance -= amount;\n        }\n\n        double getBalance() const {\n            return balance;\n        }\n};\n\nint main() {\n    BankAccount account;\n    account.deposit(1000);\n    account.withdraw(500);\n    cout << \"Balance: \" << account.getBalance();\n    return 0;\n}",
+                    "output": "Balance: 500",
+                    "explanation": "The balance starts at zero. The public methods check each amount before changing the private balance. Depositing 1000 and withdrawing 500 leaves 500.",
+                    "notes": "For real currency, choose an appropriate exact representation such as integer minor units to avoid binary floating-point rounding.",
+                    "question": "How can an account enforce a nonnegative balance?",
+                    "challenge": "Deposit 1000 and withdraw 500 through methods that guard a private balance.",
+                    "quiz": {
+                        "statement": "Direct changes to a field can be restricted by making it ___.",
+                        "answer": "private",
+                        "distractors": [
+                            "public",
+                            "mutable and public"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "What balance remains after the operations?"
+                },
+                {
+                    "id": 3.7,
+                    "title": "Abstraction",
+                    "icon": "cube-outline",
+                    "description": "A class with a pure virtual function can express an interface shared by several implementations.",
+                    "syntax": "virtual int calculate(int a, int b) = 0;",
+                    "code": "#include <iostream>\nusing namespace std;\n\nclass AbstractCalculator {\n    public:\n        virtual ~AbstractCalculator() = default;\n        // Pure virtual function (abstract)\n        virtual int calculate(int a, int b) = 0;\n};\n\nclass Adder : public AbstractCalculator {\n    public:\n        int calculate(int a, int b) override {\n            return a + b;\n        }\n};\n\nclass Multiplier : public AbstractCalculator {\n    public:\n        int calculate(int a, int b) override {\n            return a * b;\n        }\n};\n\nint main() {\n    Adder add;\n    Multiplier multiply;\n    AbstractCalculator* calc = &add;\n    cout << \"Addition: \" << calc->calculate(5, 3) << endl;\n\n    calc = &multiply;\n    cout << \"Multiplication: \" << calc->calculate(5, 3) << endl;\n\n    return 0;\n}",
+                    "output": "Addition: 8\nMultiplication: 15",
+                    "explanation": "The pure virtual method defines the operation every concrete calculator must implement. Using a base pointer, the same call returns 8 for the adder and 15 for the multiplier. Both objects have automatic storage duration.",
+                    "notes": "An abstract class cannot be instantiated directly. A derived class must implement all remaining pure virtual operations to become concrete.",
+                    "question": "What makes a calculator interface abstract?",
+                    "challenge": "Use the same abstract calculator interface to add and multiply 5 and 3.",
+                    "quiz": {
+                        "statement": "A pure virtual method declaration ends with ___.",
+                        "answer": "= 0;",
+                        "distractors": [
+                            "= default;",
+                            "= nullptr;"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "What do the two implementations compute with the same arguments?"
+                },
+                {
+                    "id": 3.8,
+                    "title": "Virtual Functions",
+                    "icon": "function",
+                    "description": "A virtual function lets a call through a base pointer or reference select an override from the actual object.",
+                    "syntax": "virtual void draw();\n// In Circle\nvoid draw() override;",
+                    "code": "#include <iostream>\nusing namespace std;\n\nclass Shape {\n    public:\n        virtual ~Shape() = default;\n        virtual void draw() {\n            cout << \"Drawing a shape\" << endl;\n        }\n};\n\nclass Circle : public Shape {\n    public:\n        void draw() override {\n            cout << \"Drawing a circle\" << endl;\n        }\n};\n\nclass Square : public Shape {\n    public:\n        void draw() override {\n            cout << \"Drawing a square\" << endl;\n        }\n};\n\nint main() {\n    Shape* shape;\n\n    Circle circle;\n    Square square;\n\n    shape = &circle;\n    shape->draw(); // Calls Circle::draw()\n\n    shape = &square;\n    shape->draw(); // Calls Square::draw()\n\n    return 0;\n}",
+                    "output": "Drawing a circle\nDrawing a square",
+                    "explanation": "The variable shape always has type Shape*. It points first to a Circle and then to a Square. Each call selects the corresponding draw implementation.",
+                    "notes": "Use override to let the compiler catch signature mismatches. Give a base intended for deletion through a base pointer a public virtual destructor.",
+                    "question": "Why can the same call through a Shape pointer draw different shapes?",
+                    "challenge": "Call draw on a circle and a square through the same base pointer.",
+                    "quiz": {
+                        "statement": "To ask the compiler to verify that a derived method overrides a base method, mark it ___.",
+                        "answer": "override",
+                        "distractors": [
+                            "explicit",
+                            "mutable"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "Which drawing routine runs for each shape?"
+                },
+                {
+                    "id": 3.9,
+                    "title": "Composition and Member Initialization",
+                    "icon": "cube-outline",
+                    "description": "Composition builds a larger object from other objects. A direct data member lives as part of its enclosing object.",
+                    "syntax": "class Device {\n    Battery battery;\npublic:\n    Device(int n) : battery{n} {}\n};",
+                    "code": "#include <iostream>\n\nstruct Battery {\n    int percent;\n};\n\nclass Device {\n    Battery battery;\npublic:\n    explicit Device(int charge) : battery{charge} {}\n    int remaining() const { return battery.percent; }\n};\n\nint main() {\n    const Device phone{75};\n    std::cout << phone.remaining() << '%';\n}",
+                    "output": "75%",
+                    "explanation": "The Device constructor initializes battery directly. A const member function exposes the remaining charge even when the phone is const. The battery is destroyed with the phone.",
+                    "notes": "Use composition for a has-a relationship. Public inheritance expresses an is-a relationship.",
+                    "question": "How does the lifetime of a direct data member relate to its containing object?",
+                    "challenge": "Construct a Device containing a Battery and display its charge through a const method.",
+                    "quiz": {
+                        "statement": "Non-static data members initialize in the order of their ___.",
+                        "answer": "declarations",
+                        "distractors": [
+                            "initializer list entries",
+                            "addresses sorted at runtime"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "What percentage is displayed after construction?"
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "title": "Advanced Concepts",
+            "description": "Advanced C++ programming techniques",
+            "content": [
+                {
+                    "id": 4.1,
+                    "title": "Pointers",
+                    "icon": "memory",
+                    "description": "A pointer can store the address of another object. Use & to take its address and * to access the object.",
+                    "syntax": "int value = 20;\nint* ptr = &value;\n*ptr = 30;",
+                    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int var = 20;\n    int* ptr = &var;\n\n    cout << \"Value of var: \" << var << endl;\n    cout << \"Address of var: \" << &var << endl;\n    cout << \"Value of ptr: \" << ptr << endl;\n    cout << \"Value at ptr: \" << *ptr << endl;\n\n    *ptr = 30;\n    cout << \"New value of var: \" << var << endl;\n\n    return 0;\n}",
+                    "output": "Value of var: 20\nAddress of var: <address>\nValue of ptr: <same address>\nValue at ptr: 20\nNew value of var: 30",
+                    "explanation": "The address held by ptr equals the address of var. Assigning through *ptr modifies var itself, so the final read produces 30.",
+                    "notes": "The printed address depends on the process. Only dereference a pointer while it points to a live object of an appropriate type.",
+                    "question": "What is the difference between the value of a pointer and the value accessed through it?",
+                    "challenge": "Print an integer’s address and change its value from 20 to 30 through a pointer.",
+                    "quiz": {
+                        "statement": "The C++11 null pointer literal is ___.",
+                        "answer": "nullptr",
+                        "distractors": [
+                            "null",
+                            "nil"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "Which values are predictable even when the displayed address changes?"
+                },
+                {
+                    "id": 4.2,
+                    "title": "Dynamic Memory Allocation",
+                    "icon": "memory",
+                    "description": "Dynamic allocation lets the program create an object or array with a lifetime independent of a local pointer variable.",
+                    "syntax": "int* p = new int{100};\ndelete p;\nint* items = new int[5]{};\ndelete[] items;",
+                    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Allocate memory for single int\n    int* p = new int;\n    *p = 100;\n    cout << \"Value: \" << *p << endl;\n    delete p;\n\n    // Allocate memory for array\n    int size = 5;\n    int* arr = new int[size];\n\n    for(int i = 0; i < size; i++) {\n        arr[i] = i * 10;\n    }\n\n    cout << \"Array elements: \";\n    for(int i = 0; i < size; i++) {\n        cout << arr[i] << \" \";\n    }\n\n    delete[] arr;\n    return 0;\n}",
+                    "output": "Value: 100\nArray elements: 0 10 20 30 40",
+                    "explanation": "A single object allocated by new is released by delete. For arrays, pair new[] with delete[]. In application code, prefer std::vector or std::unique_ptr so cleanup happens automatically even when a function exits early.",
+                    "notes": "After deletion, other pointers to the same object are dangling. Ensure a single owner is responsible for releasing each allocation.",
+                    "question": "Which deallocation expression matches an array created with new[]?",
+                    "challenge": "Allocate a single integer and a five-element array, print their values and release both.",
+                    "quiz": {
+                        "statement": "Storage acquired with new int[4] is released using ___.",
+                        "answer": "delete[]",
+                        "distractors": [
+                            "delete",
+                            "free"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "What do the allocated scalar and array contain?"
+                },
+                {
+                    "id": 4.3,
+                    "title": "References",
+                    "icon": "link",
+                    "description": "An lvalue reference gives an existing object another name. Assignment through that name updates the object.",
+                    "syntax": "int x = 10;\nint& ref = x;",
+                    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 10;\n\n    // Reference variable\n    int &ref = x;\n\n    cout << \"x = \" << x << endl;\n    cout << \"ref = \" << ref << endl;\n\n    ref = 20;\n    cout << \"After change, x = \" << x << endl;\n\n    return 0;\n}",
+                    "output": "x = 10\nref = 10\nAfter change, x = 20",
+                    "explanation": "The initializer binds ref to x. Assigning 20 to ref writes 20 to x. The assignment leaves the reference bound to the same object.",
+                    "notes": "Avoid returning a reference to a local variable with automatic storage duration. Its lifetime ends when the function returns.",
+                    "question": "Does assigning to an existing reference change which object it names?",
+                    "challenge": "Change an integer from 10 to 20 through an alias and display the result.",
+                    "quiz": {
+                        "statement": "After int& r = n, assigning 9 to r ___ n.",
+                        "answer": "changes",
+                        "distractors": [
+                            "creates a second copy of",
+                            "deletes"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "What is the original variable’s value before and after assigning through the reference?"
+                },
+                {
+                    "id": 4.4,
+                    "title": "Friend Functions and Classes",
+                    "icon": "account-group",
+                    "description": "A class can grant a specific function or class access to its private and protected members.",
+                    "syntax": "friend void printWidth(Box box);\nfriend class BoxPrinter;",
+                    "code": "#include <iostream>\nusing namespace std;\n\nclass Box {\n    private:\n        double width;\n\n    public:\n        Box(double w) : width(w) {}\n\n        // Friend function\n        friend void printWidth(Box box);\n\n        // Friend class\n        friend class BoxPrinter;\n};\n\n// Friend function definition\nvoid printWidth(Box box) {\n    cout << \"Width: \" << box.width << endl;\n}\n\n// Friend class\nclass BoxPrinter {\n    public:\n        void print(Box box) {\n            cout << \"Box width: \" << box.width << endl;\n        }\n};\n\nint main() {\n    Box box(10);\n\n    printWidth(box); // Friend function\n\n    BoxPrinter printer;\n    printer.print(box); // Friend class\n\n    return 0;\n}",
+                    "output": "Width: 10\nBox width: 10",
+                    "explanation": "Both the free function and the member of BoxPrinter can read width because Box names each as a friend. The field remains private to ordinary callers.",
+                    "notes": "Friendship is neither reciprocal nor transitive. Grant it selectively to avoid coupling unrelated implementations.",
+                    "question": "How does an external function gain access to a class’s private data?",
+                    "challenge": "Let a friend function and a friend class print a private box width of 10.",
+                    "quiz": {
+                        "statement": "A nonmember function granted private access inside a class can be declared ___.",
+                        "answer": "friend",
+                        "distractors": [
+                            "protected",
+                            "virtual"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "What width can each friend access?"
+                },
+                {
+                    "id": 4.5,
+                    "title": "Operator Overloading",
+                    "icon": "calculator-variant",
+                    "description": "A user-defined type can implement an existing operator with behavior appropriate to its values.",
+                    "syntax": "Complex operator+(const Complex& rhs) const;",
+                    "code": "#include <iostream>\nusing namespace std;\n\nclass Complex {\n    private:\n        float real;\n        float imag;\n\n    public:\n        Complex(float r = 0, float i = 0) : real(r), imag(i) {}\n\n        // Overload + operator\n        Complex operator+(const Complex& obj) const {\n            Complex temp;\n            temp.real = real + obj.real;\n            temp.imag = imag + obj.imag;\n            return temp;\n        }\n\n        void display() const {\n            cout << real << \" + \" << imag << \"i\" << endl;\n        }\n};\n\nint main() {\n    Complex c1(3, 4), c2(5, 6);\n    Complex c3 = c1 + c2; // Uses overloaded +\n\n    c3.display();\n    return 0;\n}",
+                    "output": "8 + 10i",
+                    "explanation": "The addition operator takes a second complex number by const reference and returns a new value. It adds corresponding parts, giving 8 + 10i and leaving both operands unchanged.",
+                    "notes": "Overloading preserves the original precedence and number of operands. Prefer familiar meanings for operators.",
+                    "question": "How can operator+ produce a result while leaving both inputs unchanged?",
+                    "challenge": "Overload addition for complex values and add 3 + 4i to 5 + 6i.",
+                    "quiz": {
+                        "statement": "The function name for overloading addition is ___.",
+                        "answer": "operator+",
+                        "distractors": [
+                            "add",
+                            "operator()"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "What are the real and imaginary parts of the sum?"
+                },
+                {
+                    "id": 4.6,
+                    "title": "File Handling",
+                    "icon": "file-document-outline",
+                    "description": "File streams provide formatted input and output using the same operations as the console streams.",
+                    "syntax": "std::ofstream out(\"example.txt\");\nstd::ifstream in(\"other.txt\");\nwhile (std::getline(in, line)) { /* process line */ }",
+                    "code": "#include <fstream>\n#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ofstream out(\"example.txt\");\n    out << \"First line\" << endl << \"Second line\" << endl;\n    out.close();\n    if (!out) {\n        cerr << \"Could not write example.txt\";\n        return 1;\n    }\n\n    ifstream in(\"example.txt\");\n    if (!in) {\n        cerr << \"Could not open example.txt\";\n        return 1;\n    }\n    string line;\n    while (getline(in, line)) {\n        cout << line << endl;\n    }\n    return in.bad() ? 1 : 0;\n}",
+                    "output": "First line\nSecond line",
+                    "explanation": "Opening an ofstream in its default mode replaces the existing contents of example.txt. Closing it finishes the write before the ifstream opens. getline reads one line at a time until the input ends or fails.",
+                    "notes": "Run this in a scratch directory. Use std::ios::app to append when the file already contains useful data.",
+                    "question": "How do you read a text file one line at a time?",
+                    "challenge": "Write two lines to a scratch file named example.txt, check for errors and read both lines back.",
+                    "quiz": {
+                        "statement": "The standard file stream class intended for output is ___.",
+                        "answer": "std::ofstream",
+                        "distractors": [
+                            "std::ifstream",
+                            "std::istringstream"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "If writing succeeds, which lines are read back from the file?"
+                },
+                {
+                    "id": 4.7,
+                    "title": "Templates (Function and Class)",
+                    "icon": "code-braces",
+                    "description": "Templates let one definition describe a family of functions or classes parameterized by types or values.",
+                    "syntax": "template <typename T>\nT larger(T a, T b);\n\ntemplate <typename T>\nclass Stack;",
+                    "code": "#include <iostream>\n#include <stdexcept>\n#include <vector>\n\ntemplate <typename T>\nT larger(T a, T b) {\n    return a > b ? a : b;\n}\n\ntemplate <typename T>\nclass Stack {\n    std::vector<T> elements;\npublic:\n    void push(const T& value) {\n        elements.push_back(value);\n    }\n\n    T pop() {\n        if (elements.empty()) {\n            throw std::out_of_range(\"Empty stack\");\n        }\n        T value = elements.back();\n        elements.pop_back();\n        return value;\n    }\n};\n\nint main() {\n    std::cout << larger(5, 10) << std::endl;\n    std::cout << larger(3.14, 2.71) << std::endl;\n\n    Stack<int> numbers;\n    numbers.push(10);\n    numbers.push(20);\n    std::cout << numbers.pop() << std::endl;\n}",
+                    "output": "10\n3.14\n20",
+                    "explanation": "The compiler deduces T as int for the first call and double for the second. Stack<int> explicitly selects the element type. A vector grows as needed, and pop checks for an empty stack before reading the last element. The three lines show 10, 3.14 and 20.",
+                    "notes": "A type passed to larger must support the comparison and return operations in its body. Keep template definitions visible where they are instantiated.",
+                    "question": "How can a function template infer a type from its arguments?",
+                    "challenge": "Use a function template to compare two pairs of numbers and pop the top integer from a generic stack.",
+                    "quiz": {
+                        "statement": "A template type parameter can be declared with template<___ T>.",
+                        "answer": "typename",
+                        "distractors": [
+                            "auto&",
+                            "namespace"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "What results do the template instantiations produce?"
+                },
+                {
+                    "id": 4.8,
+                    "title": "Exception Handling",
+                    "icon": "alert-circle-outline",
+                    "description": "An exception transfers control from a failing operation to a matching handler, destroying local objects as their scopes are unwound.",
+                    "syntax": "try {\n    divide(10, 0);\n} catch (const std::invalid_argument& e) {\n    std::cerr << e.what();\n}",
+                    "code": "#include <iostream>\n#include <stdexcept>\nusing namespace std;\n\nint divide(int a, int b) {\n    if(b == 0) {\n        throw invalid_argument(\"Division by zero!\");\n    }\n    return a / b;\n}\n\nint main() {\n    try {\n        int result = divide(10, 0);\n        cout << \"Result: \" << result << endl;\n    }\n    catch(const invalid_argument& error) {\n        cerr << \"Error: \" << error.what() << endl;\n    }\n\n    return 0;\n}",
+                    "output": "Error: Division by zero!",
+                    "explanation": "The zero divisor causes divide to throw std::invalid_argument before it evaluates the division. The matching catch handler receives the exception by const reference and prints the message reported by what().",
+                    "notes": "Catch specific exception types before their base classes. Keep resource ownership in objects so unwinding releases resources automatically.",
+                    "question": "What happens to local objects when a thrown exception leaves their scope?",
+                    "challenge": "Reject a zero divisor with an exception and print the message from its handler.",
+                    "quiz": {
+                        "statement": "A handler for an exception thrown inside try begins with ___.",
+                        "answer": "catch",
+                        "distractors": [
+                            "throw",
+                            "finally"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "Which message reaches the handler instead of a quotient?"
+                },
+                {
+                    "id": 4.9,
+                    "title": "STL (Standard Template Library)",
+                    "icon": "library",
+                    "description": "Containers own elements, iterators describe positions and algorithms process ranges supplied by those iterators.",
+                    "syntax": "std::vector<int> values{3, 1, 2};\nstd::sort(values.begin(), values.end());",
+                    "code": "#include <iostream>\n#include <string>\n#include <vector>\n#include <map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Vector example\n    vector<int> nums = {5, 2, 8, 1, 9};\n\n    cout << \"Vector elements: \";\n    for(int num : nums) {\n        cout << num << \" \";\n    }\n\n    // Sort vector\n    sort(nums.begin(), nums.end());\n\n    cout << \"\\nSorted vector: \";\n    for(int num : nums) {\n        cout << num << \" \";\n    }\n\n    // Map example\n    map<string, int> ages;\n    ages[\"Alice\"] = 25;\n    ages[\"Bob\"] = 30;\n\n    cout << \"\\n\\nMap elements: \" << endl;\n    for(auto& pair : ages) {\n        cout << pair.first << \": \" << pair.second << endl;\n    }\n\n    return 0;\n}",
+                    "output": "Vector elements: 5 2 8 1 9\nSorted vector: 1 2 5 8 9\n\nMap elements:\nAlice: 25\nBob: 30",
+                    "explanation": "The vector stores 5, 2, 8, 1 and 9. Passing the range from begin() to end() to sort puts the numbers in ascending order. Iterating over the map then visits Alice and Bob in key order.",
+                    "notes": "The end iterator marks the boundary just past the last element. Use it for comparisons and never dereference it.",
+                    "question": "How do containers, iterators and algorithms cooperate when sorting values?",
+                    "challenge": "Sort five integers and display the names and ages in a map in key order.",
+                    "quiz": {
+                        "statement": "A standard container with contiguous dynamically sized storage for int values is ___.",
+                        "answer": "std::vector<int>",
+                        "distractors": [
+                            "std::list<int>",
+                            "std::set<int>"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "How does the container order change after sorting?"
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "title": "STL containers and algorithms",
+            "description": "Choose a container, traverse its elements and apply algorithms to a range.",
+            "content": [
+                {
+                    "id": 5.1,
+                    "title": "Vectors and Capacity",
+                    "icon": "format-list-bulleted",
+                    "description": "std::vector stores elements contiguously and grows on demand. Its size counts live elements. Its capacity describes how many elements fit before another allocation.",
+                    "syntax": "std::vector<int> values;\nvalues.reserve(8);\nvalues.push_back(7);",
+                    "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> points{4, 8};\n    points.reserve(6);\n    points.push_back(12);\n    std::cout << points.size() << ' ' << points.at(2);\n}",
+                    "output": "3 12",
+                    "explanation": "Reserving six slots leaves the original size at two. Appending 12 constructs the third element. at checks that the index is in range.",
+                    "notes": "Reallocation invalidates pointers, references and iterators to existing elements. Use resize when you actually need to change the element count.",
+                    "question": "What changes when a vector reserves space instead of being resized?",
+                    "challenge": "Reserve space for six scores in a vector containing 4 and 8, append 12 and show the new size and third score.",
+                    "quiz": {
+                        "statement": "Calling reserve on a vector never increases its ___.",
+                        "answer": "size",
+                        "distractors": [
+                            "capacity",
+                            "allocated storage"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "What size and stored value are reported after reserving space?"
+                },
+                {
+                    "id": 5.2,
+                    "title": "Iterators and Erasure",
+                    "icon": "delete-outline",
+                    "description": "An iterator refers to a position in a sequence. When erasing from a vector in a loop, continue from the iterator returned by erase.",
+                    "syntax": "it = items.erase(it);",
+                    "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{2, 0, 0, 5};\n    for (auto it = values.begin(); it != values.end();) {\n        if (*it == 0) it = values.erase(it);\n        else ++it;\n    }\n    for (int n : values) std::cout << n;\n}",
+                    "output": "25",
+                    "explanation": "Erasing the first zero shifts the second into its place. The returned iterator points at that second zero. The loop increments only when keeping a value.",
+                    "notes": "Repeated erasure can shift many elements. For large vectors use the erase-remove idiom, or std::erase_if in C++20.",
+                    "question": "Why can incrementing after a vector erase skip a neighboring match?",
+                    "challenge": "Remove both zeros from the sequence 2, 0, 0, 5 using an iterator loop and print the remaining digits.",
+                    "quiz": {
+                        "statement": "When erasing one vector element, erase returns an iterator to ___.",
+                        "answer": "the next position",
+                        "distractors": [
+                            "the removed element",
+                            "the first element in every case"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "Which value survives the erasure loop?"
+                },
+                {
+                    "id": 5.3,
+                    "title": "Sets and Unique Keys",
+                    "icon": "filter-outline",
+                    "description": "A std::set stores distinct keys in comparator order. Its insert result reports whether the operation added a key.",
+                    "syntax": "auto [position, added] = keys.insert(key);",
+                    "code": "#include <iostream>\n#include <set>\n\nint main() {\n    std::set<int> ids{3, 1, 3};\n    auto [it, added] = ids.insert(1);\n    std::cout << *it << ' ' << std::boolalpha << added;\n    std::cout << '\\n' << ids.size();\n}",
+                    "output": "1 false\n2",
+                    "explanation": "The initializer contributes only 1 and 3. Inserting 1 again finds its existing position. The two names in the structured binding receive the iterator and the success flag.",
+                    "notes": "Use multiset when equivalent keys should be kept. Use unordered_set when hash lookup is useful and sorted iteration is unnecessary.",
+                    "question": "What does std::set::insert return when a key is already present?",
+                    "challenge": "Create a set from 3, 1, 3 and show the returned key, insertion flag and size after inserting a duplicate 1.",
+                    "quiz": {
+                        "statement": "Inserting 3, 1 and 3 into an empty std::set<int> leaves ___ elements.",
+                        "answer": "2",
+                        "distractors": [
+                            "3",
+                            "1"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "What happens on duplicate insertion and which values remain?"
+                },
+                {
+                    "id": 5.4,
+                    "title": "Maps and Frequency Counts",
+                    "icon": "database",
+                    "description": "Maps associate a unique key with a value. std::map orders keys, while std::unordered_map uses hashing for average constant-time lookup.",
+                    "syntax": "++counts[word];\nauto it = counts.find(word);",
+                    "code": "#include <iostream>\n#include <string>\n#include <unordered_map>\n#include <vector>\n\nint main() {\n    std::unordered_map<std::string, int> counts;\n    std::vector<std::string> words{\"tea\", \"rice\", \"tea\"};\n    for (const auto& word : words) ++counts[word];\n    if (auto it = counts.find(\"tea\"); it != counts.end()) {\n        std::cout << it->first << ' ' << it->second;\n    }\n}",
+                    "output": "tea 2",
+                    "explanation": "The subscript operator inserts a missing word with an integer initialized to zero. Incrementing the entry counts each visit. find looks up a key without creating an entry.",
+                    "notes": "Check find against end before reading the entry. Iteration order in an unordered_map is unspecified.",
+                    "question": "How do subscript access and find differ for an absent key?",
+                    "challenge": "Count the words tea, rice, tea with a hash map and report the count for tea.",
+                    "quiz": {
+                        "statement": "For an absent key k, std::map<std::string, int> counts initializes counts[k] to ___.",
+                        "answer": "0",
+                        "distractors": [
+                            "1",
+                            "-1"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "How many occurrences are recorded for tea?"
+                },
+                {
+                    "id": 5.5,
+                    "title": "Stacks, Queues and Priority Queues",
+                    "icon": "layers",
+                    "description": "Container adaptors restrict access to a chosen removal order. A stack exposes the most recent item, a queue the oldest, and a default integer priority queue the largest.",
+                    "syntax": "stack.top();\nqueue.front();\npriority.top();",
+                    "code": "#include <iostream>\n#include <queue>\n#include <stack>\n\nint main() {\n    std::stack<int> history;\n    std::queue<int> jobs;\n    std::priority_queue<int> scores;\n    for (int n : {2, 9, 4}) {\n        history.push(n);\n        jobs.push(n);\n        scores.push(n);\n    }\n    std::cout << history.top() << ' ' << jobs.front()\n              << ' ' << scores.top();\n}",
+                    "output": "4 2 9",
+                    "explanation": "Pushing identical data yields three different next values. The last arrival is 4, the first arrival is 2 and the largest value is 9.",
+                    "notes": "Check empty before inspecting or removing an element. pop removes the element and returns void.",
+                    "question": "What order do a stack, a queue and a default integer priority queue use?",
+                    "challenge": "Push 2, 9 and 4 into three container adaptors and print each next value without removing it.",
+                    "quiz": {
+                        "statement": "A default std::priority_queue<int> exposes the ___ value at top().",
+                        "answer": "largest",
+                        "distractors": [
+                            "smallest",
+                            "oldest"
+                        ]
+                    },
+                    "difficulty": "medium",
+                    "prediction": "Which value does each of the three containers expose first?"
+                },
+                {
+                    "id": 5.6,
+                    "title": "Sorting with Comparators",
+                    "icon": "sort",
+                    "description": "A comparison function defines which element precedes another. A stable sort preserves the original order of elements that compare as equivalent.",
+                    "syntax": "std::stable_sort(first, last, compare);",
+                    "code": "#include <iostream>\n#include <algorithm>\n#include <string>\n#include <vector>\n\nstruct Entry {\n    std::string name;\n    int points;\n};\n\nint main() {\n    std::vector<Entry> rank{{\"Jo\", 4}, {\"Sam\", 7}, {\"Ali\", 4}};\n    std::stable_sort(rank.begin(), rank.end(),\n        [](const Entry& a, const Entry& b) {\n            return a.points > b.points;\n        });\n    for (const auto& row : rank) std::cout << row.name << '\\n';\n}",
+                    "output": "Sam\nJo\nAli",
+                    "explanation": "The comparator puts larger scores first. Both four-point records compare as equivalent, so Jo remains before Ali.",
+                    "notes": "The comparator must define a strict weak ordering. Using >= would incorrectly make a record precede itself.",
+                    "question": "What happens to records with equal scores during a stable sort?",
+                    "challenge": "Rank Jo with 4, Sam with 7 and Ali with 4 in descending order while preserving the order of tied scores.",
+                    "quiz": {
+                        "statement": "For a valid strict ordering, comp(x, x) must return ___.",
+                        "answer": "false",
+                        "distractors": [
+                            "true",
+                            "a negative integer"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "How does the comparator order the names?"
+                },
+                {
+                    "id": 5.7,
+                    "title": "Binary Search and Bounds",
+                    "icon": "magnify",
+                    "description": "On an ascending sequence, lower_bound finds the first value at least as large as the target and upper_bound finds the first strictly larger one.",
+                    "syntax": "auto first = std::lower_bound(begin, end, target);\nauto last = std::upper_bound(begin, end, target);",
+                    "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\n\nint main() {\n    std::vector<int> sorted{1, 3, 3, 3, 8};\n    auto first = std::lower_bound(sorted.begin(), sorted.end(), 3);\n    auto last = std::upper_bound(sorted.begin(), sorted.end(), 3);\n    std::cout << first - sorted.begin() << ' ' << last - first;\n}",
+                    "output": "1 3",
+                    "explanation": "The first 3 appears at index one. The upper bound points at 8, so subtracting the two vector iterators gives three matches.",
+                    "notes": "The data must be partitioned for the comparison. Sorting with the same ordering before repeated searches satisfies that condition.",
+                    "question": "How can two binary searches count duplicate values in a sorted vector?",
+                    "challenge": "Find the first position and frequency of 3 in the sorted sequence 1, 3, 3, 3, 8.",
+                    "quiz": {
+                        "statement": "On ascending integers, lower_bound locates the first element ___ the target, or the end.",
+                        "answer": "greater than or equal to",
+                        "distractors": [
+                            "strictly greater than",
+                            "strictly less than"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "What positions delimit the range of equal keys?"
+                },
+                {
+                    "id": 5.8,
+                    "title": "Transform and Accumulate",
+                    "icon": "calculator-variant",
+                    "description": "Standard algorithms separate the traversal of a range from the calculation applied to its elements.",
+                    "syntax": "std::transform(first, last, out, operation);\nstd::accumulate(first, last, initial);",
+                    "code": "#include <iostream>\n#include <algorithm>\n#include <numeric>\n#include <vector>\n\nint main() {\n    std::vector<int> sides{2, 3, 4};\n    std::vector<int> areas(sides.size());\n    std::transform(sides.begin(), sides.end(), areas.begin(),\n        [](int side) { return side * side; });\n    std::cout << std::accumulate(areas.begin(), areas.end(), 0);\n}",
+                    "output": "29",
+                    "explanation": "transform writes 4, 9 and 16 into a destination already sized for three elements. accumulate adds them starting from zero.",
+                    "notes": "The initial value determines the accumulator type. Use 0.0 when summing floating-point values to keep fractions.",
+                    "question": "Why does the initial value of std::accumulate matter?",
+                    "challenge": "Square side lengths 2, 3 and 4 using transform and add their areas using accumulate.",
+                    "quiz": {
+                        "statement": "The third argument of std::accumulate supplies the ___.",
+                        "answer": "initial value",
+                        "distractors": [
+                            "last iterator",
+                            "output iterator"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "What total is produced after transformation and accumulation?"
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "title": "Ownership and modern C++",
+            "description": "Manage resources, express optional results and coordinate work using C++17.",
+            "content": [
+                {
+                    "id": 6.1,
+                    "title": "RAII and Unique Ownership",
+                    "icon": "lock",
+                    "description": "Resource acquisition is initialization (RAII) ties a resource to an owning object. A std::unique_ptr releases its managed object when its last owning scope ends.",
+                    "syntax": "auto ptr = std::make_unique<int>(7);\nauto owner = std::move(ptr);",
+                    "code": "#include <iostream>\n#include <memory>\n#include <utility>\n\nint main() {\n    auto first = std::make_unique<int>(7);\n    auto second = std::move(first);\n    std::cout << std::boolalpha << (first == nullptr)\n              << ' ' << *second;\n}",
+                    "output": "true 7",
+                    "explanation": "Moving transfers ownership to second and leaves first empty. The destructor of second releases the integer at the end of main. A unique pointer cannot be copied.",
+                    "notes": "Use a plain local value when the object can live directly in the current scope. Reserve dynamic ownership for cases that need it.",
+                    "question": "What happens to the source and destination when a unique pointer is moved?",
+                    "challenge": "Transfer ownership of an integer containing 7, then show that the original pointer is empty and the new owner holds 7.",
+                    "quiz": {
+                        "statement": "To transfer unique ownership of p to q, write auto q = ___.",
+                        "answer": "std::move(p)",
+                        "distractors": [
+                            "p",
+                            "p.get()"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "Which pointer owns the integer after the move?"
+                },
+                {
+                    "id": 6.2,
+                    "title": "Shared and Weak Pointers",
+                    "icon": "account-group",
+                    "description": "A shared_ptr participates in shared ownership. A weak_ptr observes an object without keeping that object alive.",
+                    "syntax": "std::weak_ptr<int> observer = owner;\nif (auto p = observer.lock()) { /* use *p */ }",
+                    "code": "#include <iostream>\n#include <memory>\n\nint main() {\n    std::weak_ptr<int> observer;\n    {\n        auto owner = std::make_shared<int>(12);\n        observer = owner;\n        if (auto p = observer.lock()) std::cout << *p;\n    }\n    std::cout << ' ' << std::boolalpha << observer.expired();\n}",
+                    "output": "12 true",
+                    "explanation": "lock temporarily obtains a shared owner when the object is still alive. Both shared owners leave scope before the final check, so the observer reports expiration.",
+                    "notes": "Two objects that strongly own each other can form a cycle. Make a non-owning back link weak when the lifetime model permits it.",
+                    "question": "How can a weak pointer safely inspect an object that might have been destroyed?",
+                    "challenge": "Observe a shared integer of 12, read it inside the owning scope and report whether it expires afterward.",
+                    "quiz": {
+                        "statement": "A weak_ptr can request temporary shared ownership by calling ___.",
+                        "answer": "lock()",
+                        "distractors": [
+                            "expired()",
+                            "reset()"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "What can the observer read before and after the owning scope ends?"
+                },
+                {
+                    "id": 6.3,
+                    "title": "Move Semantics and the Rule of Zero",
+                    "icon": "swap-horizontal",
+                    "description": "A move operation can transfer storage from an object whose current contents are no longer needed. std::move casts its argument so an appropriate overload can accept it.",
+                    "syntax": "auto destination = std::move(source);",
+                    "code": "#include <iostream>\n#include <utility>\n#include <vector>\n\nstruct Scores {\n    std::vector<int> values;\n};\n\nint main() {\n    Scores old{{8, 9}};\n    Scores current = std::move(old);\n    old.values = {5};\n    std::cout << current.values.at(1) << ' ' << old.values.at(0);\n}",
+                    "output": "9 5",
+                    "explanation": "The compiler-generated move constructor moves the vector member. Assigning fresh data to the original vector makes its contents known again. The rule of zero relies on members that already manage their own resources.",
+                    "notes": "A moved-from standard library object generally remains valid with an unspecified value. Avoid assuming it is empty unless its contract guarantees that.",
+                    "question": "Why can a type containing a vector usually omit a custom move constructor and destructor?",
+                    "challenge": "Move a pair of scores into a second object, replace the source data and show values from both objects.",
+                    "quiz": {
+                        "statement": "A class following the rule of zero relies on its members to handle ___.",
+                        "answer": "resource ownership",
+                        "distractors": [
+                            "function overloading",
+                            "macro expansion"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "Which values are available from the destination object?"
+                },
+                {
+                    "id": 6.4,
+                    "title": "Optional Results",
+                    "icon": "help-circle-outline",
+                    "description": "std::optional<T> represents either a value of type T or no value. It is useful when zero is a legitimate result.",
+                    "syntax": "std::optional<int> result = std::nullopt;\nint shown = result.value_or(-1);",
+                    "code": "#include <iostream>\n#include <optional>\n#include <vector>\n\nstd::optional<int> first(const std::vector<int>& data) {\n    if (data.empty()) return std::nullopt;\n    return data.front();\n}\n\nint main() {\n    std::cout << first({0, 2}).value_or(-1) << ' '\n              << first({}).value_or(-1);\n}",
+                    "output": "0 -1",
+                    "explanation": "The first vector has a real element equal to zero. The empty vector produces nullopt, so only that call substitutes the display fallback.",
+                    "notes": "Check has_value() or use a boolean condition before dereferencing an optional. Choose a fallback that suits the display context.",
+                    "question": "How does an optional distinguish a missing integer from a present zero?",
+                    "challenge": "Return the first element of a vector as an optional and display -1 only when no element exists.",
+                    "quiz": {
+                        "statement": "A std::optional without a value can be initialized with ___.",
+                        "answer": "std::nullopt",
+                        "distractors": [
+                            "std::endl",
+                            "std::move"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "How are a valid zero and a missing result displayed?"
+                },
+                {
+                    "id": 6.5,
+                    "title": "Scoped Enums and Namespaces",
+                    "icon": "code-braces",
+                    "description": "Namespaces group related declarations. A scoped enumeration keeps enumerator names inside its own type and avoids implicit conversion to integers.",
+                    "syntax": "namespace study {\n    enum class Status { queued, complete };\n}",
+                    "code": "#include <iostream>\n\nnamespace study {\n    enum class Status { queued, complete };\n    bool done(Status s) {\n        return s == Status::complete;\n    }\n}\n\nint main() {\n    auto state = study::Status::complete;\n    std::cout << std::boolalpha << study::done(state);\n}",
+                    "output": "true",
+                    "explanation": "The first scope operator selects Status from study. The second selects complete from Status. The helper compares two values of that same enum type.",
+                    "notes": "Use an explicit cast if a numeric representation is needed at a serialization boundary.",
+                    "question": "How does enum class reduce naming conflicts and accidental conversions?",
+                    "challenge": "Put a two-state lesson status in a namespace and check whether the current state is complete.",
+                    "quiz": {
+                        "statement": "For enum class Color { Red }, the qualified enumerator name is ___.",
+                        "answer": "Color::Red",
+                        "distractors": [
+                            "Color.Red",
+                            "Color->Red"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "What is the outcome of the qualified enum comparison?"
+                },
+                {
+                    "id": 6.6,
+                    "title": "Asynchronous Tasks and Futures",
+                    "icon": "clock-outline",
+                    "description": "std::async schedules a callable and returns a future. The caller can work on independent data before retrieving the task’s result.",
+                    "syntax": "auto future = std::async(std::launch::async, work);\nauto result = future.get();",
+                    "code": "#include <iostream>\n#include <future>\n\nint main() {\n    auto subtotal = std::async(std::launch::async, [] {\n        return 10 + 20;\n    });\n    int bonus = 5;\n    std::cout << subtotal.get() + bonus;\n}",
+                    "output": "35",
+                    "explanation": "The async launch policy requests execution on a separate thread. get waits for completion if necessary and either returns the result or rethrows the task’s exception.",
+                    "notes": "Read a std::future with get only once. GCC on some systems needs the -pthread option when linking threading examples.",
+                    "question": "How does std::future::get deliver a task’s result or failure?",
+                    "challenge": "Compute the sum of 10 and 20 in an asynchronous task and add a bonus of 5 in the caller.",
+                    "quiz": {
+                        "statement": "A std::future<int> transfers its result to the caller through ___.",
+                        "answer": "get()",
+                        "distractors": [
+                            "wait()",
+                            "valid()"
+                        ]
+                    },
+                    "difficulty": "hard",
+                    "prediction": "What value does the caller receive from the future?"
+                }
+            ]
+        }
     ]
-  }
+}

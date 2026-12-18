@@ -88,5 +88,377 @@
     "category": "algorithms",
     "solution": "def longest_unique(text):\n    last = {}\n    left = best = 0\n    for right, char in enumerate(text):\n        if char in last:\n            left = max(left, last[char] + 1)\n        last[char] = right\n        best = max(best, right - left + 1)\n    return best\n\nprint(longest_unique('abcabcbb'))",
     "explanation": "The window begins just after the most recent conflicting occurrence. max prevents the left edge from moving backward. The longest length is 3, and each input position is visited once."
+  },
+  {
+    "id": 11,
+    "title": "Include the final day",
+    "description": "The program should print the day numbers one through five. Fix the range so Friday is included.",
+    "difficulty": "easy",
+    "category": "loops",
+    "kind": "Debug",
+    "starter": "for day in range(1, 5):\n    print(day)",
+    "solution": "for day in range(1, 6):\n    print(day)",
+    "explanation": "range excludes its stop. Using six permits five iterations starting at one."
+  },
+  {
+    "id": 12,
+    "title": "Keep the sorted names",
+    "description": "The variable holding sorted names contains None. Print the names alphabetically and keep the original order in a separate list.",
+    "difficulty": "easy",
+    "category": "lists",
+    "kind": "Debug",
+    "starter": "names = ['Zoe', 'Ari', 'Ben']\nordered = names.sort()\nprint(ordered)\nprint(names)",
+    "solution": "names = ['Zoe', 'Ari', 'Ben']\nordered = sorted(names)\nprint(ordered)\nprint(names)",
+    "explanation": "list.sort changes the original list in place and returns None. sorted builds a new list while leaving names untouched."
+  },
+  {
+    "id": 13,
+    "title": "Separate default shopping carts",
+    "description": "Two calls without a cart currently share items. Give each independent call a fresh list while still allowing a caller to provide an existing cart.",
+    "difficulty": "medium",
+    "category": "functions",
+    "kind": "Debug",
+    "starter": "def add(item, cart=[]):\n    cart.append(item)\n    return cart\n\nprint(add('tea'))\nprint(add('rice'))",
+    "solution": "def add(item, cart=None):\n    if cart is None:\n        cart = []\n    cart.append(item)\n    return cart\n\nprint(add('tea'))\nprint(add('rice'))",
+    "explanation": "A default list is created when the function is defined. A None sentinel delays list creation until the call, and a deliberately supplied empty list remains usable."
+  },
+  {
+    "id": 14,
+    "title": "Keep grid rows independent",
+    "description": "Mark the first seat in a two-row, three-column grid. Only the top-left value should change to one.",
+    "difficulty": "medium",
+    "category": "collections",
+    "kind": "Debug",
+    "starter": "grid = [[0] * 3] * 2\ngrid[0][0] = 1\nprint(grid)",
+    "solution": "grid = [[0] * 3 for _ in range(2)]\ngrid[0][0] = 1\nprint(grid)",
+    "explanation": "Multiplying the outer list repeats a reference to the same row. A comprehension evaluates the row expression twice to produce independent lists."
+  },
+  {
+    "id": 15,
+    "title": "Read two statistics from a generator",
+    "description": "Print the sum and largest square from the numbers one through four. The second calculation currently receives no values. Process the squares only once.",
+    "difficulty": "medium",
+    "category": "generators",
+    "kind": "Debug",
+    "starter": "squares = (n * n for n in range(1, 5))\nprint(sum(squares))\nprint(max(squares))",
+    "solution": "squares = (n * n for n in range(1, 5))\nlargest = next(squares)\ntotal = largest\nfor value in squares:\n    total += value\n    largest = max(largest, value)\nprint(total)\nprint(largest)",
+    "explanation": "sum consumes a generator. Here the known nonempty sequence supplies an initial value, then one pass computes a total of 30 and a maximum of 16."
+  },
+  {
+    "id": 16,
+    "title": "Capture each multiplier",
+    "description": "Three functions should double, triple and quadruple 10. They currently all apply the last multiplier. Keep the functions callable after the loop.",
+    "difficulty": "hard",
+    "category": "closures",
+    "kind": "Debug",
+    "starter": "operations = []\nfor factor in (2, 3, 4):\n    operations.append(lambda n: n * factor)\nprint([fn(10) for fn in operations])",
+    "solution": "operations = []\nfor factor in (2, 3, 4):\n    operations.append(lambda n, scale=factor: n * scale)\nprint([fn(10) for fn in operations])",
+    "explanation": "The original lambdas read the same name when called after the loop. Default arguments are evaluated as each lambda is created, giving separate scales of two, three and four."
+  },
+  {
+    "id": 17,
+    "title": "Total a quoted CSV invoice",
+    "description": "Read an in-memory CSV with two units of Tea, green at four each and three coffees at six each. Print the total cost.",
+    "difficulty": "medium",
+    "category": "files",
+    "solution": "import csv\nfrom io import StringIO\n\ntext = 'item,units,price\\n\"Tea, green\",2,4\\nCoffee,3,6\\n'\nrows = csv.DictReader(StringIO(text))\ntotal = sum(int(row['units']) * int(row['price']) for row in rows)\nprint(total)",
+    "explanation": "DictReader preserves the comma inside the quoted item name. Numeric conversion lets the program add eight and eighteen for a total of 26."
+  },
+  {
+    "id": 18,
+    "title": "Find the next Monday",
+    "description": "Starting on Monday, January 6, 2025, find the next Monday strictly after that date. Use a calculation that works for any starting weekday.",
+    "difficulty": "medium",
+    "category": "dates",
+    "solution": "from datetime import date, timedelta\n\nstart = date(2025, 1, 6)\ndays_ahead = 7 - start.weekday()\nprint(start + timedelta(days=days_ahead))",
+    "explanation": "weekday returns zero for Monday through six for Sunday. Subtracting it from seven advances by one to seven days, yielding 2025-01-13 here."
+  },
+  {
+    "id": 19,
+    "title": "Store independent dataclass notes",
+    "description": "Give each course its own list of notes using a dataclass. Add Revision to Math and show that History stays empty.",
+    "difficulty": "medium",
+    "category": "classes",
+    "solution": "from dataclasses import dataclass, field\n\n@dataclass\nclass Course:\n    name: str\n    notes: list[str] = field(default_factory=list)\n\nmath = Course('Math')\nhistory = Course('History')\nmath.notes.append('Revision')\nprint(math.notes)\nprint(history.notes)",
+    "explanation": "The default factory is called when each instance is initialized. Appending a note to Math cannot change the separate list created for History."
+  },
+  {
+    "id": 20,
+    "title": "Clean up a temporary report",
+    "description": "Within a temporary directory, save a UTF-8 JSON document containing a count of three. Read the count back and confirm that the file no longer exists after leaving the context.",
+    "difficulty": "hard",
+    "category": "files",
+    "solution": "import json\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as folder:\n    report = Path(folder) / 'report.json'\n    report.write_text(json.dumps({'count': 3}), encoding='utf-8')\n    data = json.loads(report.read_text(encoding='utf-8'))\n    print(data['count'])\nprint(report.exists())",
+    "explanation": "The context manager removes its directory and contents on exit. The Path object is still available afterward, so exists reports False."
+  },
+  {
+    "id": 21,
+    "title": "Count decorated function calls",
+    "description": "Write a decorator that records how often each wrapped function is called. Preserve its name and return value. Call a cube function with two and three, then print its name and call count.",
+    "difficulty": "hard",
+    "category": "decorators",
+    "solution": "from functools import wraps\n\ndef counted(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        wrapper.calls += 1\n        return fn(*args, **kwargs)\n    wrapper.calls = 0\n    return wrapper\n\n@counted\ndef cube(n):\n    return n ** 3\n\nprint(cube(2), cube(3))\nprint(cube.__name__, cube.calls)",
+    "explanation": "Each decorated function gets its own wrapper and counter. wraps preserves the original metadata, and forwarding the arguments yields eight and 27 before reporting cube with two calls."
+  },
+  {
+    "id": 22,
+    "title": "Collect partial async results",
+    "description": "Request the square roots of 9, -1 and 16 concurrently. Report unavailable for a negative input while keeping successful results in input order.",
+    "difficulty": "hard",
+    "category": "asyncio",
+    "solution": "import asyncio\nimport math\n\nasync def root(value):\n    await asyncio.sleep(0)\n    return math.sqrt(value)\n\nasync def main():\n    jobs = [root(n) for n in (9, -1, 16)]\n    results = await asyncio.gather(*jobs, return_exceptions=True)\n    for result in results:\n        if isinstance(result, ValueError):\n            print('unavailable')\n        elif isinstance(result, BaseException):\n            raise result\n        else:\n            print(result)\n\nasyncio.run(main())",
+    "explanation": "gather returns exceptions alongside the successful results when return_exceptions is enabled. Only the expected domain error gets a fallback, leaving 3.0 and 4.0 in the original order."
+  },
+  {
+    "id": 23,
+    "title": "Check even or odd",
+    "description": "Classify -17 as even or odd. Use the same rule for positive numbers and zero.",
+    "difficulty": "easy",
+    "category": "conditions",
+    "solution": "n = -17\nprint('Even' if n % 2 == 0 else 'Odd')",
+    "explanation": "A remainder of zero after division by two identifies even numbers. Checking equality with zero also works when a negative odd number gives a negative remainder."
+  },
+  {
+    "id": 24,
+    "title": "Check a leap year",
+    "description": "Determine whether 1900, 2000 and 2024 are Gregorian leap years. Print each year and its boolean result.",
+    "difficulty": "easy",
+    "category": "conditions",
+    "solution": "for year in (1900, 2000, 2024):\n    leap = year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)\n    print(year, leap)",
+    "explanation": "A year divisible by 400 qualifies. Other centuries fail, even if divisible by four. The three outcomes are false, true and true."
+  },
+  {
+    "id": 25,
+    "title": "Convert Celsius to Fahrenheit",
+    "description": "Convert 25 degrees Celsius to Fahrenheit using the two temperature scales.",
+    "difficulty": "easy",
+    "category": "arithmetic",
+    "solution": "celsius = 25\nfahrenheit = celsius * 9 / 5 + 32\nprint(fahrenheit)",
+    "explanation": "Multiply by nine fifths, then add 32 for the different zero point. The sample yields 77 degrees Fahrenheit."
+  },
+  {
+    "id": 26,
+    "title": "Calculate a factorial",
+    "description": "Use a loop to compute 6 factorial. Initialize the product so the same logic returns one for zero.",
+    "difficulty": "easy",
+    "category": "loops",
+    "solution": "n = 6\nproduct = 1\nfor factor in range(2, n + 1):\n    product *= factor\nprint(product)",
+    "explanation": "Every factor from two through six multiplies the running product, giving 720. For zero or one the loop makes no changes."
+  },
+  {
+    "id": 27,
+    "title": "Check a prime number",
+    "description": "Decide whether 29 is prime by trying divisors only through its square root. Treat every integer below two as nonprime.",
+    "difficulty": "medium",
+    "category": "numbers",
+    "solution": "from math import isqrt\n\nn = 29\nprime = n >= 2 and all(n % d != 0 for d in range(2, isqrt(n) + 1))\nprint(prime)",
+    "explanation": "Any composite number has a factor at most its square root. No integer from two through five divides 29, so it is prime."
+  },
+  {
+    "id": 28,
+    "title": "List primes with a sieve",
+    "description": "Print every prime from two through 30 by marking multiples of discovered primes.",
+    "difficulty": "hard",
+    "category": "algorithms",
+    "solution": "from math import isqrt\n\nlimit = 30\ncomposite = [False] * (limit + 1)\nfor p in range(2, isqrt(limit) + 1):\n    if not composite[p]:\n        for i in range(p * p, limit + 1, p):\n            composite[i] = True\nfor i in range(2, limit + 1):\n    if not composite[i]:\n        print(i)",
+    "explanation": "Start marking at each prime squared because smaller multiples already have a smaller prime factor. The unmarked numbers are 2, 3, 5, 7, 11, 13, 17, 19, 23 and 29."
+  },
+  {
+    "id": 29,
+    "title": "Generate the Fibonacci series",
+    "description": "Print the first eight Fibonacci terms starting at zero and one, using constant extra space.",
+    "difficulty": "easy",
+    "category": "loops",
+    "solution": "a, b = 0, 1\nfor _ in range(8):\n    print(a)\n    a, b = b, a + b",
+    "explanation": "Print the current term, then advance the pair to the next term and their sum. This gives 0, 1, 1, 2, 3, 5, 8 and 13."
+  },
+  {
+    "id": 30,
+    "title": "Find the GCD and LCM",
+    "description": "Use the Euclidean algorithm on 18 and 24. Print their greatest common divisor and least common multiple.",
+    "difficulty": "medium",
+    "category": "numbers",
+    "solution": "x, y = 18, 24\na, b = x, y\nwhile b:\n    a, b = b, a % b\nprint(a)\nprint(x // a * y)",
+    "explanation": "Replacing a pair with the second number and the remainder preserves the common divisors. The final nonzero divisor is six. Dividing the first number by six and then multiplying by 24 gives 72."
+  },
+  {
+    "id": 31,
+    "title": "Reverse an integer",
+    "description": "Reverse the digits of the positive integer 4020 using arithmetic only. Return the result as an integer.",
+    "difficulty": "easy",
+    "category": "numbers",
+    "solution": "n = 4020\nreversed_number = 0\nwhile n:\n    n, digit = divmod(n, 10)\n    reversed_number = reversed_number * 10 + digit\nprint(reversed_number)",
+    "explanation": "Taking the remainder modulo ten extracts the final digit. Shift the accumulated result one place before appending that digit. The leading zero disappears, leaving 204."
+  },
+  {
+    "id": 32,
+    "title": "Recognize an Armstrong number",
+    "description": "Determine whether 9474 equals the sum of its digits each raised to the number of digits.",
+    "difficulty": "medium",
+    "category": "numbers",
+    "solution": "n = 9474\ndigits = str(n)\ntotal = sum(int(d) ** len(digits) for d in digits)\nprint(total == n)",
+    "explanation": "There are four digits. Their fourth powers are 6561, 256, 2401 and 256. They sum to 9474, so the comparison succeeds."
+  },
+  {
+    "id": 33,
+    "title": "Print a multiplication table",
+    "description": "Display the multiplication table of seven from 1 through 10. Show both factors and the product on every line.",
+    "difficulty": "easy",
+    "category": "loops",
+    "solution": "n = 7\nfor i in range(1, 11):\n    print(f'{n} x {i} = {n * i}')",
+    "explanation": "The fixed factor stays at seven while the counter advances. The ten formatted lines begin with 7 x 1 = 7 and finish with 7 x 10 = 70."
+  },
+  {
+    "id": 34,
+    "title": "Sum the digits",
+    "description": "Add the decimal digits of 6805 using repeated division and remainder.",
+    "difficulty": "easy",
+    "category": "numbers",
+    "solution": "n = 6805\ntotal = 0\nwhile n:\n    n, digit = divmod(n, 10)\n    total += digit\nprint(total)",
+    "explanation": "Each iteration removes one digit from the right and adds it to a running total. Five, zero, eight and six add up to 19."
+  },
+  {
+    "id": 35,
+    "title": "Draw a right-aligned star triangle",
+    "description": "Draw four rows of stars. Begin with one star and end with four, keeping the right edge aligned.",
+    "difficulty": "easy",
+    "category": "patterns",
+    "solution": "height = 4\nfor row in range(1, height + 1):\n    print(' ' * (height - row) + '*' * row)",
+    "explanation": "The number of leading spaces is the height minus the current row number. Spaces and stars together occupy four columns on every line."
+  },
+  {
+    "id": 36,
+    "title": "Build Floyd's triangle",
+    "description": "Print four rows of consecutive integers starting at one. Row one contains one number and row four contains four numbers.",
+    "difficulty": "medium",
+    "category": "patterns",
+    "solution": "next_number = 1\nfor row in range(1, 5):\n    print(*range(next_number, next_number + row))\n    next_number += row",
+    "explanation": "The counter lives outside the row loop so it continues where each preceding row stopped. The last line contains 7, 8, 9 and 10."
+  },
+  {
+    "id": 37,
+    "title": "Construct Pascal's triangle",
+    "description": "Generate the first five rows of Pascal’s triangle, beginning with a single one. Build each row from its predecessor.",
+    "difficulty": "medium",
+    "category": "patterns",
+    "solution": "row = [1]\nfor _ in range(5):\n    print(*row)\n    row = [a + b for a, b in zip([0] + row, row + [0])]",
+    "explanation": "The first and last values of each row are one. Every interior value is the sum of the two entries directly above it. The fifth row is 1, 4, 6, 4, 1."
+  },
+  {
+    "id": 38,
+    "title": "Merge two sorted sequences",
+    "description": "Merge [1, 4, 8] and [2, 4, 7] into a sorted sequence without sorting again. Preserve repeated values.",
+    "difficulty": "medium",
+    "category": "arrays",
+    "solution": "a, b = [1, 4, 8], [2, 4, 7]\nout = []\ni = j = 0\nwhile i < len(a) and j < len(b):\n    if a[i] <= b[j]:\n        out.append(a[i])\n        i += 1\n    else:\n        out.append(b[j])\n        j += 1\nout.extend(a[i:])\nout.extend(b[j:])\nprint(out)",
+    "explanation": "Take the smaller available head at each step, then copy the remaining tail. Each element is handled once, producing [1, 2, 4, 4, 7, 8]."
+  },
+  {
+    "id": 39,
+    "title": "Rotate a sequence left",
+    "description": "Shift [1, 2, 3, 4, 5] seven places to the left, wrapping values to the end. Leave the source unchanged.",
+    "difficulty": "medium",
+    "category": "arrays",
+    "solution": "items = [1, 2, 3, 4, 5]\nshift = 7 % len(items)\nprint(items[shift:] + items[:shift])",
+    "explanation": "A full rotation of five restores the sequence. Seven shifts therefore act like two, producing [3, 4, 5, 1, 2]."
+  },
+  {
+    "id": 40,
+    "title": "Implement bubble sort",
+    "description": "Sort [5, 1, 4, 2, 8] in ascending order using adjacent swaps. Stop early when an entire pass makes no swap.",
+    "difficulty": "medium",
+    "category": "sorting",
+    "solution": "a = [5, 1, 4, 2, 8]\nfor end in range(len(a) - 1, 0, -1):\n    changed = False\n    for i in range(end):\n        if a[i] > a[i + 1]:\n            a[i], a[i + 1] = a[i + 1], a[i]\n            changed = True\n    if not changed:\n        break\nprint(a)",
+    "explanation": "A left-to-right pass moves the largest remaining element to the right boundary. Shrink that boundary on each pass. No swaps means the sequence is sorted as [1, 2, 4, 5, 8]."
+  },
+  {
+    "id": 41,
+    "title": "Binary search for a target",
+    "description": "Use binary search to find 11 in [2, 5, 8, 11, 14]. Print its zero-based index or -1 if absent.",
+    "difficulty": "medium",
+    "category": "searching",
+    "solution": "a = [2, 5, 8, 11, 14]\ntarget = 11\nindex = -1\nlow, high = 0, len(a) - 1\nwhile low <= high:\n    mid = (low + high) // 2\n    if a[mid] == target:\n        index = mid\n        break\n    if a[mid] < target:\n        low = mid + 1\n    else:\n        high = mid - 1\nprint(index)",
+    "explanation": "A sorted sequence lets each comparison remove half of the candidates. The search first checks eight and then finds eleven at index three."
+  },
+  {
+    "id": 42,
+    "title": "Add two matrices",
+    "description": "Add [[1, 2], [3, 4]] and [[5, 6], [7, 8]] element by element. Print each result row.",
+    "difficulty": "medium",
+    "category": "matrices",
+    "solution": "a = [[1, 2], [3, 4]]\nb = [[5, 6], [7, 8]]\nfor left, right in zip(a, b):\n    print([x + y for x, y in zip(left, right)])",
+    "explanation": "Add entries at matching row and column positions. Equal matrix shapes give the two result rows [6, 8] and [10, 12]."
+  },
+  {
+    "id": 43,
+    "title": "Transpose a rectangular matrix",
+    "description": "Transpose [[1, 2, 3], [4, 5, 6]] so each original column becomes one result row.",
+    "difficulty": "medium",
+    "category": "matrices",
+    "solution": "a = [[1, 2, 3], [4, 5, 6]]\nfor column in zip(*a):\n    print(list(column))",
+    "explanation": "Exchanging the row and column coordinates turns a two-by-three matrix into three rows of two. The resulting rows are [1, 4], [2, 5] and [3, 6]."
+  },
+  {
+    "id": 44,
+    "title": "Multiply rectangular matrices",
+    "description": "Multiply [[1, 2, 3], [4, 5, 6]] by [[1, 2], [0, 1], [2, 0]]. Print the resulting rows.",
+    "difficulty": "hard",
+    "category": "matrices",
+    "solution": "a = [[1, 2, 3], [4, 5, 6]]\nb = [[1, 2], [0, 1], [2, 0]]\ncolumns = list(zip(*b))\nfor row in a:\n    print([sum(x * y for x, y in zip(row, col)) for col in columns])",
+    "explanation": "Take the dot product of each left row and right column. The first cell is 1 times 1 plus 2 times 0 plus 3 times 2, giving 7. The two result rows are [7, 4] and [16, 13]."
+  },
+  {
+    "id": 45,
+    "title": "Check a phrase palindrome",
+    "description": "Determine whether Never odd or even reads the same in both directions after ignoring spaces and letter case.",
+    "difficulty": "easy",
+    "category": "strings",
+    "solution": "text = 'Never odd or even'.replace(' ', '').lower()\nprint(text == text[::-1])",
+    "explanation": "Removing the spaces and lowercasing yields neveroddoreven. Its reverse is identical, so the phrase passes the palindrome check."
+  },
+  {
+    "id": 46,
+    "title": "Compare anagrams",
+    "description": "Check whether listen and silent contain the same letters with the same multiplicities.",
+    "difficulty": "easy",
+    "category": "strings",
+    "solution": "print(sorted('listen') == sorted('silent'))",
+    "explanation": "Sorting makes equal collections of characters appear in the same order. Both words reduce to eilnst and compare equal."
+  },
+  {
+    "id": 47,
+    "title": "Find the first unique letter",
+    "description": "Print the first character appearing exactly once in swiss. Display None if every letter repeats.",
+    "difficulty": "medium",
+    "category": "strings",
+    "solution": "from collections import Counter\n\nword = 'swiss'\ncounts = Counter(word)\nprint(next((c for c in word if counts[c] == 1), None))",
+    "explanation": "Count all occurrences before checking candidates in the original order. The letter s repeats and w is the first character with count one."
+  },
+  {
+    "id": 48,
+    "title": "Validate nested brackets with a stack",
+    "description": "Check the bracket-only string {[()]} for matching round, square and curly brackets. Reject a misplaced closer or an unfinished pair.",
+    "difficulty": "hard",
+    "category": "data structures",
+    "solution": "def balanced(text):\n    pairs = {'(': ')', '[': ']', '{': '}'}\n    stack = []\n    for c in text:\n        if c in pairs:\n            stack.append(pairs[c])\n        elif not stack or stack.pop() != c:\n            return False\n    return not stack\n\nprint(balanced('{[()]}'))",
+    "explanation": "Store the expected closing symbol for each opener. A closing symbol must match the most recent expectation. The sample matches at every step and finishes with an empty stack."
+  },
+  {
+    "id": 49,
+    "title": "Traverse a graph breadth first",
+    "description": "Start at A. Its neighbors are B and C in that order. Both lead to D, which leads back to A. Visit each vertex once and print the breadth-first order.",
+    "difficulty": "hard",
+    "category": "graphs",
+    "solution": "from collections import deque\n\ngraph = {'A': ['B', 'C'], 'B': ['D'], 'C': ['D'], 'D': ['A']}\nqueue = deque(['A'])\nseen = {'A'}\nwhile queue:\n    current = queue.popleft()\n    print(current)\n    for neighbor in graph[current]:\n        if neighbor not in seen:\n            seen.add(neighbor)\n            queue.append(neighbor)",
+    "explanation": "The queue processes vertices in discovery order. Marking vertices as soon as they enter the queue prevents duplicate visits at D and breaks the cycle back to A. The order is A, B, C, D."
+  },
+  {
+    "id": 50,
+    "title": "Reverse a linked list",
+    "description": "Build a singly linked list containing 1, 2 and 3. Reverse its links in place using a loop and print the values from the new head.",
+    "difficulty": "hard",
+    "category": "data structures",
+    "solution": "class Node:\n    def __init__(self, value, next_node=None):\n        self.value = value\n        self.next = next_node\n\ncurrent = Node(1, Node(2, Node(3)))\nprevious = None\nwhile current is not None:\n    following = current.next\n    current.next = previous\n    previous = current\n    current = following\nwhile previous is not None:\n    print(previous.value)\n    previous = previous.next",
+    "explanation": "Keep a reference to the next node before turning each link backward. Once the original chain ends, the previous node is the new head. Walking the reversed links prints 3, 2 and 1 using constant extra space."
   }
 ]

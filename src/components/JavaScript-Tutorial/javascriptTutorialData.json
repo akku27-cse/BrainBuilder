@@ -2,145 +2,1101 @@
   "JavaScript HOME": {
     "section": "Basics",
     "icon": "home",
-    "description": "Start with values and functions, then explore how a web page responds to input. Finish with closures and asynchronous operations.",
+    "description": "Learn to calculate with values, organize data and write functions. Then use browser events, files and asynchronous requests to build interactive pages.",
+    "syntax": "console.log(value);",
     "example": "console.log('Ready to learn');",
     "output": "Ready to learn",
     "explanation": "Open a browser developer console and run the example there. The console displays the string passed to console.log.",
-    "notes": "Most examples also work with Node.js. The DOM and events lessons require a browser page."
+    "notes": "Try each example in its own fresh browser tab or console session. Lessons that use document, file selection or web storage need a browser page.",
+    "question": "Where can you run a JavaScript statement and inspect its logged value immediately?",
+    "challenge": "Print Ready to learn from the browser console.",
+    "quiz": {
+      "statement": "A JavaScript string literal can be enclosed in matching ___.",
+      "answer": "single quotes",
+      "distractors": [
+        "square brackets alone",
+        "parentheses alone"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which message is logged when the script starts?"
   },
   "JavaScript Intro": {
     "section": "Basics",
     "icon": "information",
     "description": "JavaScript can calculate a result, respond to a user action or update a page. A runtime supplies tools such as a console or a browser document.",
+    "syntax": "const product = a * b;\nconsole.log(label, product);",
     "example": "const minutes = 15 * 3;\nconsole.log('Minutes studied:', minutes);",
     "output": "Minutes studied: 45",
     "explanation": "JavaScript evaluates the multiplication, binds the value to minutes and passes the label and value to console.log.",
-    "notes": "The browser supplies document for working with web pages. Node.js can run scripts without a page."
+    "notes": "The browser supplies document for working with web pages. Node.js can run scripts without a page.",
+    "question": "What does a runtime supply beyond JavaScript calculations?",
+    "challenge": "Calculate the total minutes for three 15-minute sessions and log a labeled result.",
+    "quiz": {
+      "statement": "JavaScript can react to a browser button press using a ___ event.",
+      "answer": "click",
+      "distractors": [
+        "load",
+        "resize"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How many minutes are included in the final message?"
+  },
+  "JavaScript Get Started": {
+    "section": "Basics",
+    "icon": "rocket-launch",
+    "description": "A browser console runs individual statements. To run a saved script on a web page, load a script element from HTML.",
+    "syntax": "<script src=\"main.js\" defer></script>",
+    "example": "// Save as main.js\nconst course = 'JavaScript';\nconsole.log('Learning ' + course);",
+    "output": "Learning JavaScript",
+    "explanation": "Save an HTML page beside main.js and include the script tag shown above. The browser fetches this external script during parsing and defers execution until parsing finishes. Open the developer console to see the message.",
+    "notes": "A script path without a leading slash is relative to the page base URL. Check the filename if the script cannot be found.",
+    "question": "When does a deferred external browser script execute?",
+    "challenge": "Load main.js from a nearby HTML page and log Learning JavaScript using a course variable.",
+    "quiz": {
+      "statement": "An external script URL is specified using the script element’s ___ attribute.",
+      "answer": "src",
+      "distractors": [
+        "href",
+        "action"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What text appears when the script runs?"
   },
   "JavaScript Syntax": {
     "section": "Basics",
     "icon": "code-braces",
     "description": "Expressions calculate values and statements describe actions. Parentheses can change the order in which an expression is evaluated.",
+    "syntax": "// Comment\nconst result = (a + b) * c;",
     "example": "// Apply the discount to each ticket\nconst total = (12 - 2) * 3;\nconsole.log(total);",
     "output": "30",
     "explanation": "The parentheses make JavaScript evaluate the subtraction before multiplication. A double slash starts a comment that ends at the next line break.",
-    "notes": "Identifiers are case-sensitive. A semicolon can make the end of a statement explicit."
+    "notes": "Identifiers are case-sensitive. A semicolon can make the end of a statement explicit.",
+    "question": "How do parentheses affect the order of subtraction and multiplication?",
+    "challenge": "Apply a discount of two to each of three tickets priced at 12, then log the cost.",
+    "quiz": {
+      "statement": "A JavaScript block is delimited by ___.",
+      "answer": "braces",
+      "distractors": [
+        "parentheses",
+        "square brackets"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What calculation reaches the console?"
+  },
+  "JavaScript Comments": {
+    "section": "Basics",
+    "icon": "comment-text",
+    "description": "Comments explain why a calculation or decision is needed. They have no effect on the computed value.",
+    "syntax": "// One line\n/* One or more lines */",
+    "example": "/* Hold two seats\n   for the speakers. */\nconst available = 20 - 2;\nconsole.log(available); // Public seats",
+    "output": "18",
+    "explanation": "The block comment ends at */. The line comment ends at the next line break. The subtraction and console call still run.",
+    "notes": "Avoid nesting block comments. An inner closing marker ends the entire comment.",
+    "question": "What ends a block comment, and where does a line comment end?",
+    "challenge": "Reserve two of 20 seats for speakers, explain the reservation in a comment and print the public capacity.",
+    "quiz": {
+      "statement": "A multiline JavaScript comment starts with ___.",
+      "answer": "/*",
+      "distractors": [
+        "//",
+        "<!--"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which number remains after the comments are ignored?"
+  },
+  "JavaScript Output": {
+    "section": "Basics",
+    "icon": "console",
+    "description": "Use console.log to inspect results while programming. Each call can take several arguments.",
+    "syntax": "console.log(label, value);",
+    "example": "const items = 4;\nconsole.log('Items', items);\nconsole.log('Cost', items * 3);",
+    "output": "Items 4\nCost 12",
+    "explanation": "The first line pairs a label with the count. The second evaluates multiplication before passing the result to the console.",
+    "notes": "Console messages are for diagnostics. To show a result to a page visitor, update a visible element instead.",
+    "question": "Where does console output appear and how can a page visitor see a result?",
+    "challenge": "Log a count of four items and their cost at three each on separate labeled lines.",
+    "quiz": {
+      "statement": "The console method that displays values for inspection is ___.",
+      "answer": "console.log",
+      "distractors": [
+        "console.clear",
+        "console.read"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which two lines does the console receive?"
   },
   "JavaScript Variables": {
     "section": "Basics",
     "icon": "variable",
     "description": "Use const for a binding you will keep and let for a binding you will reassign. Both are scoped to the surrounding block.",
+    "syntax": "const target = 8;\nlet count = 0;\ncount += 1;",
     "example": "const goal = 10;\nlet finished = 3;\nfinished += 2;\nconsole.log(goal - finished);",
     "output": "5",
     "explanation": "The compound assignment updates finished to 5. Subtracting from the goal gives the remaining amount.",
-    "notes": "A const binding can still refer to an object whose properties change."
+    "notes": "A const binding can still refer to an object whose properties change.",
+    "question": "What can still change when an object is assigned to a const binding?",
+    "challenge": "Increase the finished count from three by two, then log how far it is from a fixed target of ten.",
+    "quiz": {
+      "statement": "A block-scoped binding that permits reassignment uses ___.",
+      "answer": "let",
+      "distractors": [
+        "const",
+        "var"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What is the updated value after reassignment?"
   },
   "JavaScript Data Types": {
     "section": "Basics",
     "icon": "database",
     "description": "Strings hold text, numbers support arithmetic and booleans represent true or false. Use typeof to inspect the type of a value.",
+    "syntax": "typeof value\nNumber(text)\nNumber.isNaN(value)",
     "example": "const input = '12';\nconsole.log(typeof input);\nconsole.log(input + 3);\nconsole.log(Number(input) + 3);\nconsole.log(input === 12);",
     "output": "string\n123\n15\nfalse",
     "explanation": "The first addition joins text and the second adds numbers. Strict equality checks types, so the string and the number compare unequal.",
-    "notes": "Number converts numeric text. For invalid numeric text it can produce NaN, which you can detect with Number.isNaN."
+    "notes": "Number converts numeric text. For invalid numeric text it can produce NaN, which you can detect with Number.isNaN.",
+    "question": "Why does adding a number to numeric text give a different result after Number conversion?",
+    "challenge": "Inspect the type of the text 12. Add three before and after conversion, then compare the original text strictly with numeric 12.",
+    "quiz": {
+      "statement": "The result of typeof true is ___.",
+      "answer": "\"boolean\"",
+      "distractors": [
+        "\"number\"",
+        "\"true\""
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How do the results change after conversion and strict comparison?"
+  },
+  "JavaScript Operators": {
+    "section": "Basics",
+    "icon": "calculator",
+    "description": "Arithmetic operators support multiplication, division, remainder and exponentiation. Comparison operators return booleans.",
+    "syntax": "a % b\na ** b\na === b",
+    "example": "const n = 7;\nconsole.log(n ** 2);\nconsole.log(n % 2 === 0);\nconsole.log(n / 2);",
+    "output": "49\nfalse\n3.5",
+    "explanation": "The exponent squares seven. The remainder is one, so strict equality with zero is false. Division of these numbers keeps the fractional part.",
+    "notes": "Use parentheses to make the order of a multi-step calculation clear.",
+    "question": "How does the remainder operator help check whether an integer is even?",
+    "challenge": "Square seven, check whether it is even and divide it by two.",
+    "quiz": {
+      "statement": "The strict equality test 2 === \"2\" returns ___.",
+      "answer": "false",
+      "distractors": [
+        "true",
+        "undefined"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What do the arithmetic and comparison expressions return?"
+  },
+  "JavaScript Booleans": {
+    "section": "Basics",
+    "icon": "check-circle",
+    "description": "Conditions interpret values as truthy or falsy. Boolean converts a value explicitly, while ! negates its truth value.",
+    "syntax": "Boolean(value)\n!value\nvalue ?? fallback",
+    "example": "console.log(Boolean('false'));\nconsole.log(Boolean(0));\nconsole.log(0 || 8);\nconsole.log(0 ?? 8);",
+    "output": "true\nfalse\n8\n0",
+    "explanation": "Nonempty strings are truthy even when they spell false. Zero is falsy, so || substitutes eight. The ?? operator only substitutes for null or undefined.",
+    "notes": "An empty array and an empty object are truthy. Check a collection’s size explicitly when emptiness matters.",
+    "question": "How do || and ?? treat a zero value differently?",
+    "challenge": "Convert the string false and the number zero to booleans. Use both || and ?? with zero and a fallback of eight.",
+    "quiz": {
+      "statement": "Boolean(\"false\") evaluates to ___.",
+      "answer": "true",
+      "distractors": [
+        "false",
+        "null"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which values survive the boolean and fallback expressions?"
+  },
+  "JavaScript Strings": {
+    "section": "Basics",
+    "icon": "format-letter-case",
+    "description": "Strings are immutable sequences of UTF-16 code units. Methods can trim, search and extract parts of the text.",
+    "syntax": "text.trim()\ntext.slice(start, end)\ntext.includes(piece)",
+    "example": "const raw = '  Bus-24  ';\nconst label = raw.trim();\nconsole.log(label.slice(0, 3));\nconsole.log(label.includes('24'));\nconsole.log(raw.length);",
+    "output": "Bus\ntrue\n10",
+    "explanation": "trim returns text without surrounding whitespace. slice takes positions zero through two. The source string still includes all four spaces.",
+    "notes": "String indexes and length count UTF-16 code units. Some visible characters take more than one unit.",
+    "question": "Which positions does slice include, and what happens to the original text after trim?",
+    "challenge": "Trim two spaces on each side of Bus-24. Show the first three letters, check for 24 and print the original length.",
+    "quiz": {
+      "statement": "The string \"book\".slice(1, 3) returns ___.",
+      "answer": "\"oo\"",
+      "distractors": [
+        "\"ook\"",
+        "\"bo\""
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which substring, truth value and length appear?"
+  },
+  "JavaScript Template Literals": {
+    "section": "Basics",
+    "icon": "code-braces",
+    "description": "Backticks delimit a template literal. Interpolate a variable or expression inside a dollar sign followed by braces.",
+    "syntax": "`Hello, ${name}!`",
+    "example": "const reader = 'Ria';\nconst pages = 3;\nconsole.log(`${reader} read ${pages * 2} pages.`);",
+    "output": "Ria read 6 pages.",
+    "explanation": "The first placeholder reads the name. The second evaluates a multiplication and inserts its result into the surrounding text.",
+    "notes": "A template literal can include line breaks. Spaces and indentation inside the backticks become part of the value.",
+    "question": "What can you place inside a template literal placeholder?",
+    "challenge": "Use a template literal to log how many pages Ria reads in two sessions of three pages each.",
+    "quiz": {
+      "statement": "A template literal is delimited by ___.",
+      "answer": "backticks",
+      "distractors": [
+        "single quotes",
+        "double quotes"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What sentence does interpolation build for Ria?"
+  },
+  "JavaScript Type Conversion": {
+    "section": "Basics",
+    "icon": "swap-horizontal",
+    "description": "Explicit conversions help distinguish numeric addition from string concatenation. Check a numeric conversion before using the result.",
+    "syntax": "Number(text)\nString(value)\nNumber.isFinite(value)",
+    "example": "const entry = ' 12 ';\nconst value = Number(entry);\nconsole.log(value + 3);\nconsole.log(String(value) + 3);\nconsole.log(Number.isFinite(Number('12px')));",
+    "output": "15\n123\nfalse",
+    "explanation": "Number accepts surrounding whitespace. String changes the left operand into text, so + joins the values. Converting 12px produces NaN, which fails the finite-number check.",
+    "notes": "Number converts an empty string to zero. Reject blank input separately when a value is required.",
+    "question": "Why should a required numeric field reject blank input before conversion?",
+    "challenge": "Convert space-padded 12 to a number. Compare adding three to the result and its string form, then check whether converted 12px is finite.",
+    "quiz": {
+      "statement": "Number(\"2\") + 3 evaluates to ___.",
+      "answer": "5",
+      "distractors": [
+        "\"23\"",
+        "NaN"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Where does addition produce text and where does it produce a number?"
   },
   "JavaScript Conditionals": {
-    "section": "Core concepts",
+    "section": "Control flow",
     "icon": "call-split",
     "description": "Use if and else to choose one branch. Two conditions joined with && must both be true.",
+    "syntax": "if (a && b) {\n  // Both conditions hold\n} else {\n  // Otherwise\n}",
     "example": "const score = 70;\nconst submitted = true;\nif (submitted && score >= 60) {\n  console.log('Pass');\n} else {\n  console.log('Review');\n}",
     "output": "Pass",
     "explanation": "The assignment was submitted and the score reaches the threshold. JavaScript runs only the first block.",
-    "notes": "Use || when either condition is enough. These operators skip the second operand if the first determines the result."
+    "notes": "Use || when either condition is enough. These operators skip the second operand if the first determines the result.",
+    "question": "When does a logical AND expression skip its second operand?",
+    "challenge": "Log Pass only for a submitted assignment scoring at least 60. Use a score of 70 and a submitted flag of true.",
+    "quiz": {
+      "statement": "When score is 7, score > 5 ? \"A\" : \"B\" yields ___.",
+      "answer": "\"A\"",
+      "distractors": [
+        "\"B\"",
+        "true"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which feedback label is selected?"
   },
-  "JavaScript Functions": {
-    "section": "Core concepts",
-    "icon": "function",
-    "description": "A function groups a calculation behind a name. Call it with arguments and use return to pass a value back.",
-    "example": "function cost(quantity, price = 3) {\n  return quantity * price;\n}\nconsole.log(cost(4));\nconsole.log(cost(4, 5));",
-    "output": "12\n20",
-    "explanation": "The first call uses the default price of 3. The second provides its own price. The caller decides how to use each result.",
-    "notes": "A function that reaches its end without returning a value produces undefined."
+  "JavaScript Switch": {
+    "section": "Control flow",
+    "icon": "swap-vertical",
+    "description": "A switch selects a matching case using strict equality. Several labels can share the same body.",
+    "syntax": "switch (value) {\n  case 1: break;\n  default: break;\n}",
+    "example": "const size = 'M';\nswitch (size) {\n  case 'S':\n  case 'M':\n    console.log('Small box');\n    break;\n  default:\n    console.log('Large box');\n}",
+    "output": "Small box",
+    "explanation": "The M label leads to the same output as S. The break ends the switch and prevents execution from entering the default branch.",
+    "notes": "A numeric case label will not match the same digits stored in a string.",
+    "question": "Why might a numeric case fail to match digits read as text?",
+    "challenge": "Use a switch to assign S and M to a small box and all other sizes to a large box. Try M.",
+    "quiz": {
+      "statement": "Switch case comparisons use ___.",
+      "answer": "strict equality",
+      "distractors": [
+        "loose equality",
+        "alphabetical order"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which box is chosen for this input?"
   },
-  "JavaScript Objects": {
-    "section": "Core concepts",
-    "icon": "code-json",
-    "description": "An object stores related values as named properties. Use dots for known names and brackets when the name comes from a variable.",
-    "example": "const book = { title: 'Emma', pages: 400 };\nconst field = 'pages';\nbook[field] += 12;\nconsole.log(book.title, book.pages);",
-    "output": "Emma 412",
-    "explanation": "The bracket expression resolves to book.pages. Updating that property leaves the title unchanged.",
-    "notes": "Reading a missing property usually produces undefined. Use the optional chaining operator ?. when an intermediate value may be null or undefined."
-  },
-  "JavaScript Arrays": {
-    "section": "Core concepts",
-    "icon": "code-array",
-    "description": "Arrays store ordered values. Their first index is zero and their length tells you the number of positions.",
-    "example": "const books = ['Dune', 'Emma'];\nbooks.push('Dracula');\nconsole.log(books[0]);\nconsole.log(books.length);\nconsole.log(books.slice(1).join(', '));",
-    "output": "Dune\n3\nEmma, Dracula",
-    "explanation": "push appends to the original array. slice creates a new array from index 1, and join turns its items into a single string.",
-    "notes": "An index beyond the end usually gives undefined. Use length - 1 to locate the last item of a nonempty array."
+  "JavaScript While Loop": {
+    "section": "Control flow",
+    "icon": "reload",
+    "description": "A while loop checks its condition before each pass. A do-while loop checks after its body has executed.",
+    "syntax": "while (condition) {\n  // Update state\n}\ndo {\n  // Update state\n} while (condition);",
+    "example": "let remaining = 3;\nwhile (remaining > 0) {\n  console.log(remaining);\n  remaining--;\n}\ndo {\n  console.log('Done');\n} while (remaining > 0);",
+    "output": "3\n2\n1\nDone",
+    "explanation": "Decrementing reaches zero and stops the first loop. The do-while body runs once before checking the same false condition.",
+    "notes": "Use a loop with a clear stopping rule. A long synchronous loop also delays browser interaction.",
+    "question": "How does the first condition check differ between while and do-while?",
+    "challenge": "Count down from three to one with while, then use do-while to log Done once.",
+    "quiz": {
+      "statement": "A while loop with a false initial condition executes its body ___ times.",
+      "answer": "zero",
+      "distractors": [
+        "one",
+        "two"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What is the countdown and which line follows the loop?"
   },
   "JavaScript Loops": {
-    "section": "Core concepts",
+    "section": "Control flow",
     "icon": "repeat",
     "description": "A for...of loop visits the values in an array. Use continue to skip a value or break to stop early.",
+    "syntax": "for (const value of items) {\n  // Process each value\n}",
     "example": "let total = 0;\nfor (const count of [2, -1, 4, 3]) {\n  if (count < 0) continue;\n  total += count;\n}\nconsole.log(total);",
     "output": "9",
     "explanation": "The loop skips the negative count and adds 2, 4 and 3 to total. The accumulator is declared outside the loop so its value survives each iteration.",
-    "notes": "Use a counted for loop or array.entries() when you also need the index."
+    "notes": "Use a counted for loop or array.entries() when you also need the index.",
+    "question": "How do continue and break change a for-of loop?",
+    "challenge": "Use a for-of loop to sum [2, -1, 4, 3] while skipping negative counts.",
+    "quiz": {
+      "statement": "To iterate directly over the values in an array, use ___.",
+      "answer": "for...of",
+      "distractors": [
+        "for...in",
+        "switch"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What total is accumulated by the loop?"
+  },
+  "JavaScript Break and Continue": {
+    "section": "Control flow",
+    "icon": "exit-run",
+    "description": "Use continue to skip one pass and break to stop iterating as soon as the result is known.",
+    "syntax": "for (let i = 0; i < limit; i++) {\n  if (skip) continue;\n  if (stop) break;\n}",
+    "example": "for (let i = 1; i <= 8; i++) {\n  if (i % 2 === 0) continue;\n  if (i > 5) break;\n  console.log(i);\n}",
+    "output": "1\n3\n5",
+    "explanation": "The update i++ still runs after continue. Even values are skipped, and reaching seven stops the loop before the print call.",
+    "notes": "An unlabeled break leaves only the nearest enclosing loop or switch.",
+    "question": "Does the update step still run after continue in a counted for loop?",
+    "challenge": "Count from one through eight. Skip even values, stop at the first odd value above five and print the other odd values.",
+    "quiz": {
+      "statement": "To move directly to the next iteration of a loop use ___.",
+      "answer": "continue",
+      "distractors": [
+        "break",
+        "return"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which values make it to the console?"
+  },
+  "JavaScript Functions": {
+    "section": "Functions and scope",
+    "icon": "function",
+    "description": "A function groups a calculation behind a name. Call it with arguments and use return to pass a value back.",
+    "syntax": "function double(n = 1) {\n  return n * 2;\n}",
+    "example": "function cost(quantity, price = 3) {\n  return quantity * price;\n}\nconsole.log(cost(4));\nconsole.log(cost(4, 5));",
+    "output": "12\n20",
+    "explanation": "The first call uses the default price of 3. The second provides its own price. The caller decides how to use each result.",
+    "notes": "A function that reaches its end without returning a value produces undefined.",
+    "question": "What value does a function produce if it reaches its end without a return statement?",
+    "challenge": "Calculate the cost of four items using a default price of three and again with an explicit price of five.",
+    "quiz": {
+      "statement": "A JavaScript function with no explicit return normally returns ___.",
+      "answer": "undefined",
+      "distractors": [
+        "null",
+        "false"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How do the two sets of arguments change the result?"
+  },
+  "JavaScript Arrow Functions": {
+    "section": "Functions and scope",
+    "icon": "function",
+    "description": "Arrow functions provide compact function expressions. An expression body returns its value automatically, while a block body uses return.",
+    "syntax": "const double = x => x * 2;\nconst total = (a, b) => { return a + b; };",
+    "example": "const square = n => n * n;\nconst makeRow = n => ({ number: n, square: square(n) });\nconsole.log(makeRow(5).square);",
+    "output": "25",
+    "explanation": "square returns the product directly. Parentheses around the object literal ensure the braces are interpreted as an expression.",
+    "notes": "An arrow captures this from its surrounding scope. Use a regular method when this should depend on how a method is called.",
+    "question": "Why wrap a returned object literal in parentheses in an arrow expression?",
+    "challenge": "Use arrow functions to create an object holding five and its square. Display its square property.",
+    "quiz": {
+      "statement": "An arrow function gets its this value from ___.",
+      "answer": "the surrounding scope",
+      "distractors": [
+        "the first argument",
+        "the call-site receiver"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which number is returned by the arrow expression?"
+  },
+  "JavaScript Scope and Hoisting": {
+    "section": "Functions and scope",
+    "icon": "eye-circle",
+    "description": "A let or const declaration belongs to its block. A var declaration belongs to the enclosing function or outer script scope.",
+    "syntax": "{\n  const local = 1;\n}\nfunction example() { var local = 2; }",
+    "example": "function show() {\n  console.log(count);\n  var count = 3;\n  if (true) {\n    let count = 7;\n    console.log(count);\n  }\n  console.log(count);\n}\nshow();",
+    "output": "undefined\n7\n3",
+    "explanation": "The var binding exists from function entry and initially holds undefined. The inner let hides it only inside the if block. After the block the outer value is visible again.",
+    "notes": "Reading a let or const binding before its declaration initializes it throws a ReferenceError. This period is called the temporal dead zone.",
+    "question": "How does early access to var compare with early access to let or const?",
+    "challenge": "Log a var before assigning three, hide it with a block-local seven, then log the outer value after the block.",
+    "quiz": {
+      "statement": "Reading a let binding before its declaration in the same block triggers ___.",
+      "answer": "ReferenceError",
+      "distractors": [
+        "undefined",
+        "null"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which values are visible before and after the declarations?"
+  },
+  "JavaScript Closures": {
+    "section": "Functions and scope",
+    "icon": "lock-outline",
+    "description": "A closure lets a function continue to use variables from the scope in which it was created.",
+    "syntax": "function outer(value) {\n  return () => value;\n}",
+    "example": "function counter() {\n  let n = 0;\n  return () => ++n;\n}\nconst first = counter();\nconst second = counter();\nconsole.log(first(), first(), second());",
+    "output": "1 2 1",
+    "explanation": "The first returned function remembers its own n across calls. Calling counter again creates a separate binding for the second function.",
+    "notes": "A closure captures a binding. If the value assigned to that binding changes, later calls observe the new value.",
+    "question": "Do two calls to a counter factory share one local count?",
+    "challenge": "Create two independent counters. Call the first twice and the second once, printing all results.",
+    "quiz": {
+      "statement": "After the outer function returns, a closure can still read its captured ___.",
+      "answer": "variables",
+      "distractors": [
+        "active call stack",
+        "call history log"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which counter retains its previous count across calls?"
+  },
+  "JavaScript Callbacks": {
+    "section": "Functions and scope",
+    "icon": "function",
+    "description": "A callback is a function passed to another function for it to invoke. A callback may run immediately or later.",
+    "syntax": "function apply(value, callback) {\n  return callback(value);\n}",
+    "example": "function repeat(action) {\n  action(1);\n  action(2);\n}\nrepeat(index => console.log('Step', index));",
+    "output": "Step 1\nStep 2",
+    "explanation": "The arrow is passed as a value. repeat calls it twice with different arguments before returning, so this callback runs synchronously.",
+    "notes": "Pass a function reference when the receiver should decide when to call it. Parentheses would invoke it at that point.",
+    "question": "Must a callback always run asynchronously?",
+    "challenge": "Write a function that invokes a supplied callback with one and then two. Use it to print numbered steps.",
+    "quiz": {
+      "statement": "To pass a function named save as a callback, supply ___ as the argument.",
+      "answer": "save",
+      "distractors": [
+        "save()",
+        "\"save\""
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "In what order do the two steps run?"
+  },
+  "JavaScript Recursion": {
+    "section": "Functions and scope",
+    "icon": "repeat-variant",
+    "description": "A recursive function solves a problem by calling itself with a smaller input. The base case ends the chain.",
+    "syntax": "if (n <= 0) return 0;\nreturn n + sum(n - 1);",
+    "example": "function sum(n) {\n  if (n <= 0) return 0;\n  return n + sum(n - 1);\n}\nconsole.log(sum(4));",
+    "output": "10",
+    "explanation": "Each call reduces the whole number by one. After the base case returns zero, the waiting calls add one, two, three and four.",
+    "notes": "Prefer iteration for very deep inputs because active calls consume stack space.",
+    "question": "What prevents recursive sum calls from continuing forever?",
+    "challenge": "Compute the sum of whole numbers from one through four using recursion.",
+    "quiz": {
+      "statement": "A recursive function’s stopping branch is called its ___.",
+      "answer": "base case",
+      "distractors": [
+        "callback queue",
+        "prototype"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What is the final sum when the recursive calls return?"
+  },
+  "JavaScript Objects": {
+    "section": "Data structures",
+    "icon": "code-json",
+    "description": "An object stores related values as named properties. Use dots for known names and brackets when the name comes from a variable.",
+    "syntax": "const item = { label: \"Red\" };\nitem.label\nitem[key]",
+    "example": "const book = { title: 'Emma', pages: 400 };\nconst field = 'pages';\nbook[field] += 12;\nconsole.log(book.title, book.pages);",
+    "output": "Emma 412",
+    "explanation": "The bracket expression resolves to book.pages. Updating that property leaves the title unchanged.",
+    "notes": "Reading a missing property usually produces undefined. Use the optional chaining operator ?. when an intermediate value may be null or undefined.",
+    "question": "How do you look up an object property whose name is stored in a variable?",
+    "challenge": "Create Emma with 400 pages. Add 12 pages using a variable holding the field name and log the title and new page count.",
+    "quiz": {
+      "statement": "Given const key = \"name\", use ___ to access a person object’s name dynamically.",
+      "answer": "person[key]",
+      "distractors": [
+        "person.key",
+        "person[\"key\"]"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What title and page count are read from the object?"
+  },
+  "JavaScript Destructuring": {
+    "section": "Data structures",
+    "icon": "code-brackets",
+    "description": "Destructuring binds values from object properties or array positions in one statement. Supply a default when an extracted value is undefined.",
+    "syntax": "const { id, label: name } = item;\nconst [first, second] = pair;",
+    "example": "const trip = { city: 'Pune', days: [2, 4] };\nconst { city: place, days, seats = 1 } = trip;\nconst [start, end] = days;\nconsole.log(place, end - start, seats);",
+    "output": "Pune 2 1",
+    "explanation": "The property city becomes the local variable place. The missing seats property takes its default. Array order determines which day goes to each variable.",
+    "notes": "An explicit null value does not trigger a destructuring default.",
+    "question": "When does a default value in object destructuring apply?",
+    "challenge": "Rename the city Pune to place, unpack days [2, 4] and default missing seats to one. Print the place, duration and seat count.",
+    "quiz": {
+      "statement": "In const {name: alias} = user, the new binding is named ___.",
+      "answer": "alias",
+      "distractors": [
+        "user",
+        "name"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which location and counts are unpacked?"
+  },
+  "JavaScript Spread and Rest": {
+    "section": "Data structures",
+    "icon": "code-array",
+    "description": "Spread expands values into a new collection or call. A rest parameter collects remaining arguments into an array.",
+    "syntax": "const copy = [...values];\nfunction sum(...numbers) { /* use numbers */ }",
+    "example": "function show(first, ...others) {\n  console.log(first, others.length);\n}\nconst queue = ['Sam', 'Kim'];\nconst next = [...queue, 'Pia'];\nshow(...next);\nconsole.log(queue.length);",
+    "output": "Sam 2\n2",
+    "explanation": "The new array adds Pia without changing queue. Spreading next passes three arguments, then rest groups the final two into others.",
+    "notes": "Spread makes a shallow copy. Nested objects remain shared unless you copy those objects separately.",
+    "question": "How does spread in a call differ from rest in a parameter list?",
+    "challenge": "Append Pia to a copy of the Sam and Kim queue. Pass the copy as arguments, then log the first name, remaining count and original length.",
+    "quiz": {
+      "statement": "Using ...items as a rest parameter collects arguments into ___.",
+      "answer": "an array",
+      "distractors": [
+        "a string",
+        "a Set"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What values are carried into the copy and how many arguments remain?"
+  },
+  "JavaScript Arrays": {
+    "section": "Data structures",
+    "icon": "code-array",
+    "description": "Arrays store ordered values. Their first index is zero and their length tells you the number of positions.",
+    "syntax": "const items = [1, 2];\nitems.push(3);\nitems[items.length - 1]",
+    "example": "const books = ['Dune', 'Emma'];\nbooks.push('Dracula');\nconsole.log(books[0]);\nconsole.log(books.length);\nconsole.log(books.slice(1).join(', '));",
+    "output": "Dune\n3\nEmma, Dracula",
+    "explanation": "push appends to the original array. slice creates a new array from index 1, and join turns its items into a single string.",
+    "notes": "An index beyond the end usually gives undefined. Use length - 1 to locate the last item of a nonempty array.",
+    "question": "How does slice affect the source array compared with push?",
+    "challenge": "Append Dracula to Dune and Emma. Log the first title, the length and the titles after the first joined by commas.",
+    "quiz": {
+      "statement": "The array method that removes and returns the last item is ___.",
+      "answer": "pop",
+      "distractors": [
+        "shift",
+        "push"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which title is read first, and how does the array change?"
   },
   "JavaScript Array Transformations": {
-    "section": "Core concepts",
+    "section": "Data structures",
     "icon": "filter",
     "description": "Use filter to select values, map to transform them and reduce to combine the results.",
+    "syntax": "values.filter(keep).map(transform).reduce(combine, initial);",
     "example": "const marks = [40, 70, 80];\nconst adjusted = marks\n  .filter(mark => mark >= 60)\n  .map(mark => mark + 5);\nconst sum = adjusted.reduce((a, b) => a + b, 0);\nconsole.log(adjusted.join(', '));\nconsole.log(sum);",
     "output": "75, 85\n160",
     "explanation": "The arrow functions keep two passing marks and add five to each. reduce starts at zero and adds the adjusted marks one at a time.",
-    "notes": "An initial accumulator of zero also gives a meaningful sum when the array is empty."
+    "notes": "An initial accumulator of zero also gives a meaningful sum when the array is empty.",
+    "question": "Why supply an initial accumulator when summing a filtered array?",
+    "challenge": "Keep scores of at least 60 from [40, 70, 80], add five to each and log the new scores and their sum.",
+    "quiz": {
+      "statement": "To return only items matching a predicate, call ___.",
+      "answer": "filter",
+      "distractors": [
+        "map",
+        "forEach"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which scores remain and what is their combined total?"
+  },
+  "JavaScript Sorting": {
+    "section": "Data structures",
+    "icon": "sort",
+    "description": "Array sort changes an array in place. The default compares string representations, so supply a comparison function for numeric order.",
+    "syntax": "const ordered = [...numbers].sort((a, b) => a - b);",
+    "example": "const scores = [10, 2, 7];\nconst ranked = [...scores].sort((a, b) => b - a);\nconsole.log(ranked.join(', '));\nconsole.log(scores.join(', '));",
+    "output": "10, 7, 2\n10, 2, 7",
+    "explanation": "When b is greater than a, b - a is positive and b moves before a. The spread copy lets the original order survive.",
+    "notes": "A comparator should return a negative value, zero or a positive value. A boolean alone cannot express all three outcomes.",
+    "question": "Why should numeric sorting use a comparator and why copy the array first?",
+    "challenge": "Sort [10, 2, 7] numerically in descending order. Display both the sorted copy and unchanged source.",
+    "quiz": {
+      "statement": "For ascending numeric order use the sort comparator ___.",
+      "answer": "(a, b) => a - b",
+      "distractors": [
+        "(a, b) => b - a",
+        "(a, b) => 0"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How does the sorted order compare with the original array?"
+  },
+  "JavaScript Maps and Sets": {
+    "section": "Data structures",
+    "icon": "format-list-bulleted",
+    "description": "A Map associates keys with values. A Set keeps unique values and retains the order of first insertion.",
+    "syntax": "const counts = new Map();\ncounts.set(key, value);\nconst unique = new Set(items);",
+    "example": "const tags = ['tea', 'lime', 'tea'];\nconst counts = new Map();\nfor (const tag of tags) {\n  counts.set(tag, (counts.get(tag) ?? 0) + 1);\n}\nconsole.log(counts.get('tea'));\nconsole.log([...new Set(tags)].join(', '));",
+    "output": "2\ntea, lime",
+    "explanation": "A missing key returns undefined, so the first count starts at zero. The Set discards the second tea while retaining the original order.",
+    "notes": "Maps accept objects as keys. Two distinct object instances remain separate keys even if their properties match.",
+    "question": "How do Map and Set represent repeated entries differently?",
+    "challenge": "Count tea in the sequence tea, lime, tea with a Map and log all unique tags in first-seen order.",
+    "quiz": {
+      "statement": "new Set([2, 2, 5]).size is ___.",
+      "answer": "2",
+      "distractors": [
+        "3",
+        "5"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What count and list of unique names result?"
+  },
+  "JavaScript JSON": {
+    "section": "Data structures",
+    "icon": "code-json",
+    "description": "JSON encodes common data values as text. Use stringify for serialization and parse to reconstruct a value.",
+    "syntax": "const text = JSON.stringify(value);\nconst decoded = JSON.parse(text);",
+    "example": "const book = { title: 'Emma', pages: 200 };\nconst text = JSON.stringify(book);\nconst copy = JSON.parse(text);\nconsole.log(text);\nconsole.log(copy.pages + 1);",
+    "output": "{\"title\":\"Emma\",\"pages\":200}\n201",
+    "explanation": "stringify emits quoted property names. Parsing restores a number for pages so addition is arithmetic.",
+    "notes": "JSON requires double quotes for strings. Invalid JSON causes parse to throw a SyntaxError. Functions and undefined are omitted from serialized object properties.",
+    "question": "How does JSON serialization handle object properties holding functions or undefined?",
+    "challenge": "Serialize a book titled Emma with 200 pages. Log the JSON text, parse it and print the page count plus one.",
+    "quiz": {
+      "statement": "The built-in method for turning JSON text into a JavaScript value is ___.",
+      "answer": "JSON.parse",
+      "distractors": [
+        "JSON.stringify",
+        "JSON.decode"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What text is serialized and what page count appears after parsing?"
+  },
+  "JavaScript This and Binding": {
+    "section": "Objects and modules",
+    "icon": "connection",
+    "description": "For a regular method call, this usually refers to the receiver before the dot. bind creates a function tied to a chosen receiver.",
+    "syntax": "const run = object.method.bind(object);",
+    "example": "const box = {\n  value: 4,\n  read() { return this.value; }\n};\nconst readBox = box.read.bind(box);\nbox.value = 9;\nconsole.log(readBox());\nconsole.log(box.read.call({ value: 2 }));",
+    "output": "9\n2",
+    "explanation": "The bound function keeps a reference to box, so it sees the updated value. call invokes the original method immediately with a different receiver.",
+    "notes": "Passing a bare method as a callback can lose its receiver. Bind it or wrap the method call in an arrow.",
+    "question": "How does bind differ from call when choosing a method receiver?",
+    "challenge": "Bind a reader to a box holding four, change its value to nine and call the reader. Invoke the original method with a second box holding two.",
+    "quiz": {
+      "statement": "To create a new function with a fixed this for ordinary calls, use ___.",
+      "answer": "bind",
+      "distractors": [
+        "call",
+        "apply"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How do the two receivers affect the returned values?"
+  },
+  "JavaScript Prototypes": {
+    "section": "Objects and modules",
+    "icon": "source-branch",
+    "description": "When a property is missing on an object, JavaScript follows its prototype chain to look for an inherited value.",
+    "syntax": "const child = Object.create(parent);",
+    "example": "const defaults = { color: 'blue' };\nconst tile = Object.create(defaults);\nconsole.log(tile.color);\ntile.color = 'red';\nconsole.log(tile.color, defaults.color);",
+    "output": "blue\nred blue",
+    "explanation": "The first lookup finds the inherited blue value. Assignment creates an own property on tile that hides the inherited one without changing defaults.",
+    "notes": "Object.keys lists an object’s own enumerable string keys and skips inherited properties.",
+    "question": "What happens when an own property has the same name as an inherited one?",
+    "challenge": "Create a tile inheriting blue from a defaults object. Log the inherited color, set red on the tile and show both colors.",
+    "quiz": {
+      "statement": "When an own property is absent, ordinary object lookup continues along the ___.",
+      "answer": "prototype chain",
+      "distractors": [
+        "call stack",
+        "event queue"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What color is read before and after shadowing the inherited property?"
+  },
+  "JavaScript Classes": {
+    "section": "Objects and modules",
+    "icon": "cube-outline",
+    "description": "A class groups an initializer and methods for objects with shared behavior. new creates a fresh instance and calls its constructor.",
+    "syntax": "class Item {\n  constructor(name) { this.name = name; }\n}",
+    "example": "class Counter {\n  constructor(start = 0) { this.count = start; }\n  next() { return ++this.count; }\n}\nconst a = new Counter(2);\nconst b = new Counter();\nconsole.log(a.next(), a.next(), b.next());",
+    "output": "3 4 1",
+    "explanation": "Each constructor call initializes its own count. Both objects use the same next method on the prototype and update separate state.",
+    "notes": "Call a class constructor with new. Calling it like a plain function raises a TypeError.",
+    "question": "Which parts of two instances are shared and which hold separate state?",
+    "challenge": "Create counters starting at two and zero. Increment the first twice and the second once, logging each result.",
+    "quiz": {
+      "statement": "The special class method that initializes an instance is ___.",
+      "answer": "constructor",
+      "distractors": [
+        "init",
+        "create"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What values do the separate instances retain?"
+  },
+  "JavaScript Inheritance": {
+    "section": "Objects and modules",
+    "icon": "source-branch",
+    "description": "The extends keyword links a subclass to a parent. A subclass can override a method and reuse the original through super.",
+    "syntax": "class Child extends Parent {\n  constructor(name) { super(name); }\n}",
+    "example": "class Person {\n  constructor(name) { this.name = name; }\n  label() { return this.name; }\n}\nclass Tutor extends Person {\n  label() { return 'Tutor ' + super.label(); }\n}\nconsole.log(new Tutor('Maya').label());",
+    "output": "Tutor Maya",
+    "explanation": "Tutor inherits the initialization behavior. Its override asks the parent method for a name and adds a role to the result.",
+    "notes": "If a subclass declares a constructor, call super before using this in that constructor.",
+    "question": "How can an overriding method reuse behavior from its parent?",
+    "challenge": "Extend a Person class with a Tutor whose label prefixes the parent name with Tutor. Try Maya.",
+    "quiz": {
+      "statement": "To derive class Dog from Animal write class Dog ___ Animal.",
+      "answer": "extends",
+      "distractors": [
+        "implements",
+        "inherits"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which role and name does the derived instance show?"
+  },
+  "JavaScript Modules": {
+    "section": "Objects and modules",
+    "icon": "package-variant",
+    "description": "An ES module can export named bindings and import them from another file. Run this browser example from a local web server.",
+    "syntax": "<script type=\"module\" src=\"./main.js\"></script>",
+    "example": "// pricing.js\nexport const tax = amount => amount * 0.1;\n\n// main.js\nimport { tax } from './pricing.js';\nconsole.log(tax(80));",
+    "output": "8",
+    "explanation": "Save the two labeled sections in separate files beside an HTML page containing the module script tag. main.js imports the named function and applies it to 80.",
+    "notes": "Resolve a relative import from the importing module’s URL. Module declarations have their own scope and run in strict mode.",
+    "question": "How is a relative import path resolved and where are module declarations scoped?",
+    "challenge": "Export a ten-percent tax function from pricing.js, import it into main.js and calculate tax on 80.",
+    "quiz": {
+      "statement": "An ES module exposes a named binding with ___.",
+      "answer": "export",
+      "distractors": [
+        "import",
+        "require"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which result does the imported function send to the console?"
+  },
+  "JavaScript Error Handling": {
+    "section": "Objects and modules",
+    "icon": "alert-circle-outline",
+    "description": "Use try to isolate an operation that might throw. Catch expected errors and put cleanup work in finally.",
+    "syntax": "try {\n  run();\n} catch (error) {\n  recover(error);\n} finally {\n  cleanup();\n}",
+    "example": "try {\n  const seats = -1;\n  if (seats < 0) throw new RangeError('Negative seats');\n  console.log(seats);\n} catch (error) {\n  if (!(error instanceof RangeError)) throw error;\n  console.log(error.message);\n} finally {\n  console.log('Finished');\n}",
+    "output": "Negative seats\nFinished",
+    "explanation": "The throw skips the remaining statement in try. The handler recognizes the range error and prints its message. finally runs as control leaves the statement.",
+    "notes": "Rethrow errors you cannot handle. This preserves their original context for the caller.",
+    "question": "Why rethrow an unexpected error from a catch handler?",
+    "challenge": "Raise a range error for negative one seat, display its message and print Finished on exit.",
+    "quiz": {
+      "statement": "An exception thrown inside try can be handled by ___.",
+      "answer": "catch",
+      "distractors": [
+        "finally",
+        "throw"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which messages appear if the supplied seat count is invalid?"
   },
   "JavaScript DOM": {
     "section": "Browser and DOM",
     "icon": "file-tree",
     "description": "The Document Object Model represents a web page as a tree of nodes. In a browser console, create a paragraph and add it to an open page.",
+    "syntax": "const node = document.createElement('p');\nnode.textContent = text;\ndocument.body.appendChild(node);",
     "example": "const note = document.createElement('p');\nnote.textContent = 'Chapter complete';\ndocument.body.appendChild(note);\nconsole.log(note.textContent);",
     "output": "Chapter complete",
     "explanation": "createElement creates a detached node. Setting textContent fills it with text. Appending the node makes it visible at the end of the page.",
-    "notes": "Use textContent when inserting plain text. Reload the page to discard these changes."
+    "notes": "Use textContent when inserting plain text. Reload the page to discard these changes.",
+    "question": "When does an element created by document.createElement become part of the visible page?",
+    "challenge": "Create and append a paragraph reading Chapter complete, then log its text.",
+    "quiz": {
+      "statement": "The document method returning the first matching element for a CSS selector is ___.",
+      "answer": "querySelector",
+      "distractors": [
+        "querySelectorAll",
+        "getElementsByClassName"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which text is visible after the DOM update?"
   },
   "JavaScript Events": {
     "section": "Browser and DOM",
     "icon": "gesture-tap",
     "description": "An event listener runs when something happens, such as a button click. Run this snippet in a browser console and click the new button twice.",
+    "syntax": "button.addEventListener('click', callback);",
     "example": "const button = document.createElement('button');\nlet clicks = 0;\nbutton.textContent = 'Count';\nbutton.addEventListener('click', () => {\n  clicks += 1;\n  button.textContent = 'Clicks: ' + clicks;\n});\ndocument.body.appendChild(button);",
     "output": "After two clicks, the button reads Clicks: 2.",
     "explanation": "addEventListener registers a callback. Each click invokes that callback, which updates both the count and the label.",
-    "notes": "Pass the callback itself. Calling it during registration would run the function immediately."
+    "notes": "Pass the callback itself. Calling it during registration would run the function immediately.",
+    "question": "Why pass a callback itself when registering an event listener?",
+    "challenge": "Add a Count button that displays the cumulative click count. Click it twice.",
+    "quiz": {
+      "statement": "The event method for canceling a cancelable default action is ___.",
+      "answer": "preventDefault",
+      "distractors": [
+        "stopPropagation",
+        "stopImmediatePropagation"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What does the button display after two clicks?"
   },
-  "JavaScript Closures": {
-    "section": "Advanced topics",
-    "icon": "lock-outline",
-    "description": "A closure lets a function continue to use variables from the scope in which it was created.",
-    "example": "function counter() {\n  let n = 0;\n  return () => ++n;\n}\nconst first = counter();\nconst second = counter();\nconsole.log(first(), first(), second());",
-    "output": "1 2 1",
-    "explanation": "The first returned function remembers its own n across calls. Calling counter again creates a separate binding for the second function.",
-    "notes": "A closure captures a binding. If the value assigned to that binding changes, later calls observe the new value."
+  "JavaScript Forms": {
+    "section": "Browser and DOM",
+    "icon": "keyboard",
+    "description": "Listen for submit on a form to handle both button clicks and keyboard submissions. Read named fields with FormData.",
+    "syntax": "form.addEventListener(\"submit\", event => {\n  event.preventDefault();\n  const values = new FormData(form);\n});",
+    "example": "const form = document.createElement('form');\nconst field = document.createElement('input');\nfield.name = 'student';\nfield.value = 'Ravi';\nform.append(field);\nform.addEventListener('submit', event => {\n  event.preventDefault();\n  console.log(new FormData(form).get('student'));\n});\ndocument.body.append(form);\nform.requestSubmit();",
+    "output": "Ravi",
+    "explanation": "requestSubmit triggers the submit event. The handler cancels the default navigation and retrieves the value using the input’s name.",
+    "notes": "Use a name on each field to include it in FormData. Disabled controls are excluded.",
+    "question": "Why does a form listener call preventDefault and how is a field identified in FormData?",
+    "challenge": "Create and submit a form with a student field set to Ravi. Prevent navigation and log the submitted name.",
+    "quiz": {
+      "statement": "A browser form fires the ___ event when a valid submission begins.",
+      "answer": "submit",
+      "distractors": [
+        "change",
+        "blur"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What value is displayed after the sample form submission?"
+  },
+  "JavaScript Web Storage": {
+    "section": "Browser and DOM",
+    "icon": "database",
+    "description": "Web storage saves strings under keys. sessionStorage keeps page-session data scoped to an origin and a browser tab, while localStorage can survive a browser restart.",
+    "syntax": "sessionStorage.setItem(key, text);\nsessionStorage.getItem(key);\nsessionStorage.removeItem(key);",
+    "example": "const key = 'brainbuilder.example.page';\nsessionStorage.setItem(key, String(4));\nconst page = Number(sessionStorage.getItem(key));\nconsole.log(page + 1);\nsessionStorage.removeItem(key);\nconsole.log(sessionStorage.getItem(key));",
+    "output": "5\nnull",
+    "explanation": "The stored string becomes a number before addition. Removing the example key makes the next lookup return null.",
+    "notes": "Use a page served over HTTP or HTTPS with storage enabled. Handle blocked storage or quota failures in production.",
+    "question": "How does sessionStorage differ from localStorage in lifetime and scope?",
+    "challenge": "Store page four in session storage, log the next page numerically, remove the example key and log the missing result.",
+    "quiz": {
+      "statement": "Values retrieved for existing localStorage keys are ___.",
+      "answer": "strings",
+      "distractors": [
+        "objects with methods",
+        "numbers"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What do the storage reads return before and after removal?"
+  },
+  "JavaScript File Reading": {
+    "section": "Browser and DOM",
+    "icon": "file-document-outline",
+    "description": "Browser pages can read a file selected through an input. Use File.text to read a small text file asynchronously.",
+    "syntax": "const file = input.files[0];\nconst text = await file.text();",
+    "example": "const picker = document.createElement('input');\npicker.type = 'file';\npicker.accept = '.txt';\npicker.addEventListener('change', async () => {\n  const file = picker.files[0];\n  if (!file) return;\n  console.log((await file.text()).trim());\n});\ndocument.body.append(picker);",
+    "output": "Read today",
+    "explanation": "Run the example in a browser and select a text file containing Read today. The change listener reads the first selected file, waits for its contents and removes surrounding whitespace.",
+    "notes": "The input provides access to the files selected by the user. Reading an entire large file as one string can consume considerable memory.",
+    "question": "What controls which local files a page can read through an input?",
+    "challenge": "Add a text file picker. Select a file containing Read today and log its contents without surrounding whitespace.",
+    "quiz": {
+      "statement": "For a browser File named file, the promise-based method for reading its text is ___.",
+      "answer": "file.text()",
+      "distractors": [
+        "file.size()",
+        "file.readText()"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What is logged after selecting a file containing only Read today?"
+  },
+  "JavaScript Event Loop": {
+    "section": "Asynchronous JavaScript",
+    "icon": "timer-outline",
+    "description": "Browser scripts finish their current work before queued callbacks can run. Promise reactions are microtasks and timers schedule later tasks.",
+    "syntax": "setTimeout(callback, 0);\nPromise.resolve().then(callback);",
+    "example": "console.log('Start');\nsetTimeout(() => console.log('Timer'), 0);\nPromise.resolve().then(() => console.log('Promise'));\nconsole.log('End');",
+    "output": "Start\nEnd\nPromise\nTimer",
+    "explanation": "The two direct logs finish first. The browser drains pending microtasks before running the timer task, so the promise message comes before the timer.",
+    "notes": "A zero delay schedules work for a later opportunity. It cannot interrupt the current synchronous script.",
+    "question": "Why does a resolved promise callback run before a zero-delay timer queued in the same script?",
+    "challenge": "Log Start and End around a zero-delay timer and a resolved promise. Print Timer and Promise from their callbacks.",
+    "quiz": {
+      "statement": "A resolved Promise reaction runs ___ a zero-delay timer scheduled in the same synchronous turn.",
+      "answer": "before",
+      "distractors": [
+        "after",
+        "at exactly the same instant as"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "In what order do the synchronous lines, promise and timer run?"
   },
   "JavaScript Promises": {
-    "section": "Advanced topics",
+    "section": "Asynchronous JavaScript",
     "icon": "timer-outline",
     "description": "A promise represents an operation that may fulfill with a value or reject with a reason. Use then to describe what happens after fulfillment.",
+    "syntax": "promise.then(onSuccess).catch(onError);",
     "example": "console.log('Start');\nPromise.resolve(4)\n  .then(n => n * 2)\n  .then(value => console.log(value))\n  .catch(error => console.log(error.message));\nconsole.log('End');",
     "output": "Start\nEnd\n8",
     "explanation": "The current script finishes first. Promise callbacks run later as microtasks. Returning the doubled value makes it available to the next callback.",
-    "notes": "Return a promise from a then callback when the next step should wait for that operation."
+    "notes": "Return a promise from a then callback when the next step should wait for that operation.",
+    "question": "How does returning a value from one then callback affect the next callback?",
+    "challenge": "Log Start and End synchronously. Resolve four, double it and log the result in a subsequent promise step.",
+    "quiz": {
+      "statement": "To transform the successful result of a promise, chain ___.",
+      "answer": "then",
+      "distractors": [
+        "catch",
+        "reject"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "When does the resolved value appear relative to the other messages?"
   },
   "JavaScript Async and Await": {
-    "section": "Advanced topics",
+    "section": "Asynchronous JavaScript",
     "icon": "clock-outline",
     "description": "An async function returns a promise. Inside it, await pauses the function until a value is available or a promise rejects.",
+    "syntax": "async function load() {\n  const result = await operation();\n  return result;\n}",
     "example": "async function showBooks() {\n  try {\n    const books = await Promise.resolve(['Emma', 'Dune']);\n    console.log(books.join(', '));\n  } catch (error) {\n    console.log(error.message);\n  }\n}\nshowBooks();",
     "output": "Emma, Dune",
     "explanation": "await unwraps the fulfilled value and lets the rest of the program continue while this function is paused. A rejection would enter the catch block.",
-    "notes": "Use Promise.all to await independent operations together when you need every result."
+    "notes": "Use Promise.all to await independent operations together when you need every result.",
+    "question": "What happens when an awaited promise rejects inside a try block?",
+    "challenge": "Await a promise containing Emma and Dune, then print the titles separated by a comma and a space. Handle failure.",
+    "quiz": {
+      "statement": "Calling an async function returns a ___.",
+      "answer": "Promise",
+      "distractors": [
+        "generator",
+        "timer ID"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "In what order do the titles appear after awaiting the results?"
+  },
+  "JavaScript Fetch API": {
+    "section": "Asynchronous JavaScript",
+    "icon": "file-code",
+    "description": "Use fetch to request a resource, inspect the response status and read the body. A data URL makes this example independent of an external server.",
+    "syntax": "const response = await fetch(url);\nif (!response.ok) throw new Error(String(response.status));\nconst data = await response.json();",
+    "example": "async function loadPage() {\n  const body = encodeURIComponent('{\"pages\":12}');\n  const response = await fetch('data:application/json,' + body);\n  if (!response.ok) throw new Error(String(response.status));\n  const book = await response.json();\n  console.log(book.pages);\n}\nloadPage().catch(error => console.log(error.message));",
+    "output": "12",
+    "explanation": "The first await yields a Response. A second await reads and parses its JSON body. The fulfilled object supplies the page count.",
+    "notes": "HTTP errors such as 404 can fulfill the fetch promise. Check response.ok separately. Run the example on a page where data URLs are permitted.",
+    "question": "Why must a fetch caller check response.ok even after awaiting a response?",
+    "challenge": "Fetch an inline JSON document with a pages field of 12. Check the response status, parse the body and log the page count.",
+    "quiz": {
+      "statement": "A fetch response property indicating an HTTP status from 200 through 299 is ___.",
+      "answer": "ok",
+      "distractors": [
+        "success",
+        "complete"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What value is extracted from the returned JSON?"
+  },
+  "JavaScript Math": {
+    "section": "Standard library",
+    "icon": "calculator",
+    "description": "Math provides functions for numerical calculations including rounding, powers, roots and limits.",
+    "syntax": "Math.ceil(value)\nMath.floor(value)\nMath.max(a, b)",
+    "example": "const pages = 17;\nconst size = 5;\nconsole.log(Math.floor(pages / size));\nconsole.log(Math.ceil(pages / size));\nconsole.log(Math.max(0, size - pages));",
+    "output": "3\n4\n0",
+    "explanation": "floor counts complete groups of five. ceil includes a partial final group. max keeps the subtraction from producing a negative count.",
+    "notes": "Rounding down moves toward negative infinity. Math.trunc discards the fraction toward zero instead.",
+    "question": "What is the difference between floor and ceil when a partial group remains?",
+    "challenge": "Divide 17 pages into groups of five. Print full groups, total groups and the larger of zero and five minus 17.",
+    "quiz": {
+      "statement": "Math.trunc(-2.7) evaluates to ___.",
+      "answer": "-2",
+      "distractors": [
+        "-3",
+        "2"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What numbers do the three math operations produce?"
+  },
+  "JavaScript Dates": {
+    "section": "Standard library",
+    "icon": "clock-outline",
+    "description": "A Date represents a moment in time. Use UTC methods to read and modify calendar parts independently of the device time zone.",
+    "syntax": "const date = new Date(isoString);\ndate.toISOString();",
+    "example": "const day = new Date('2024-02-28T00:00:00Z');\nday.setUTCDate(day.getUTCDate() + 1);\nconsole.log(day.toISOString());",
+    "output": "2024-02-29T00:00:00.000Z",
+    "explanation": "The Z suffix specifies UTC. Adding a calendar day reaches February 29 in a leap year. toISOString formats the resulting instant in UTC.",
+    "notes": "Date setters mutate the instance. Copy it with new Date(day.getTime()) to preserve the original.",
+    "question": "Does a Date setter modify the instance, and what does the Z suffix indicate?",
+    "challenge": "Add one UTC calendar day to midnight on February 28, 2024 and log the ISO timestamp.",
+    "quiz": {
+      "statement": "The month number returned by getMonth() for January is ___.",
+      "answer": "0",
+      "distractors": [
+        "1",
+        "12"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which timestamp results from the date calculation?"
+  },
+  "JavaScript Regular Expressions": {
+    "section": "Standard library",
+    "icon": "text-search",
+    "description": "Regular expressions describe patterns in text. Use test for a boolean answer or match with the global flag to collect occurrences.",
+    "syntax": "const pattern = /[0-9]+/;\npattern.test(text);",
+    "example": "const text = 'Row 12, seat 5';\nconsole.log(/^Row/.test(text));\nconst digits = text.match(/[0-9]+/g) ?? [];\nconsole.log(digits.join(', '));",
+    "output": "true\n12, 5",
+    "explanation": "The caret anchors Row at the start. The digit class with + matches each run of one or more digits. The g flag requests every match.",
+    "notes": "With a global pattern, match returns null when nothing matches. Use an empty array fallback before calling array methods.",
+    "question": "How do the caret and global flag affect pattern matching?",
+    "challenge": "Check whether Row 12, seat 5 begins with Row and extract all digit sequences.",
+    "quiz": {
+      "statement": "The RegExp method that returns a boolean for a match is ___.",
+      "answer": "test",
+      "distractors": [
+        "exec",
+        "matchAll"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which matches are found and what does the boolean check return?"
   }
 }

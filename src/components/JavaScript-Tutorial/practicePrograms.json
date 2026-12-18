@@ -88,5 +88,377 @@
     "category": "promises",
     "solution": "async function printTotal(prices) {\n  try {\n    const values = await Promise.all(prices);\n    const sum = values.reduce((a, b) => a + b, 0);\n    console.log(sum);\n  } catch (error) {\n    console.log('Could not total prices:', error);\n  }\n}\nprintTotal([Promise.resolve(8), Promise.resolve(12)]);",
     "explanation": "Promise.all fulfills when all prices arrive, preserving the input order. The sum prints 20. A rejection transfers control to the catch block and skips the calculation."
+  },
+  {
+    "id": 11,
+    "title": "Add a numeric form value",
+    "description": "A text field supplies the quantity 12. Add three and print 15 instead of joining digits.",
+    "difficulty": "easy",
+    "category": "conversion",
+    "kind": "Debug",
+    "starter": "const input = '12';\nconsole.log(input + 3);",
+    "solution": "const input = '12';\nconst quantity = Number(input);\nconsole.log(quantity + 3);",
+    "explanation": "The original + sees a string and joins text. Number converts the supplied numeric digits so addition uses two numbers."
+  },
+  {
+    "id": 12,
+    "title": "Keep a zero setting",
+    "description": "A volume of zero is valid. Use the fallback 50 only for a null or undefined setting.",
+    "difficulty": "easy",
+    "category": "operators",
+    "kind": "Debug",
+    "starter": "const volume = 0;\nconsole.log(volume || 50);",
+    "solution": "const volume = 0;\nconsole.log(volume ?? 50);",
+    "explanation": "Logical OR substitutes a fallback for all falsy values, including zero. Nullish coalescing checks only null and undefined."
+  },
+  {
+    "id": 13,
+    "title": "Return the new rows",
+    "description": "The mapping callback produces undefined entries. Return one object per name so the names print in order.",
+    "difficulty": "medium",
+    "category": "arrays",
+    "kind": "Debug",
+    "starter": "const rows = ['Raj', 'Mia'].map(name => { label: name });\nconsole.log(rows.map(row => row.label).join(', '));",
+    "solution": "const rows = ['Raj', 'Mia'].map(name => ({ label: name }));\nconsole.log(rows.map(row => row.label).join(', '));",
+    "explanation": "Parentheses turn the braces into an object expression. Without them the arrow body is a block with a label and no return statement."
+  },
+  {
+    "id": 14,
+    "title": "Preserve a method receiver",
+    "description": "Passing a method as a callback loses its original object. Ensure format uses the currency stored on the invoice and prints INR 5, INR 8.",
+    "difficulty": "medium",
+    "category": "objects",
+    "kind": "Debug",
+    "starter": "const invoice = {\n  currency: 'INR',\n  format(n) { return `${this.currency} ${n}`; }\n};\nconsole.log([5, 8].map(invoice.format).join(', '));",
+    "solution": "const invoice = {\n  currency: 'INR',\n  format(n) { return `${this.currency} ${n}`; }\n};\nconsole.log([5, 8].map(invoice.format.bind(invoice)).join(', '));",
+    "explanation": "The callback receives its own this value when invoked by map. Binding format to invoice keeps the intended object for every call."
+  },
+  {
+    "id": 15,
+    "title": "Give each action its own index",
+    "description": "Three delayed reads currently return the same value. Make the functions return 0, 1 and 2 in order.",
+    "difficulty": "medium",
+    "category": "closures",
+    "kind": "Debug",
+    "starter": "const readers = [];\nfor (var i = 0; i < 3; i++) {\n  readers.push(() => i);\n}\nconsole.log(readers.map(read => read()).join(', '));",
+    "solution": "const readers = [];\nfor (let i = 0; i < 3; i++) {\n  readers.push(() => i);\n}\nconsole.log(readers.map(read => read()).join(', '));",
+    "explanation": "A var loop shares one binding that ends at three. A loop-scoped let supplies a separate binding for each iteration, retained by its closure."
+  },
+  {
+    "id": 16,
+    "title": "Wait for every transformed value",
+    "description": "An async callback delayed by await leaves the result list empty at print time. Preserve input order and print 4, 8, 12 after all work completes.",
+    "difficulty": "hard",
+    "category": "promises",
+    "kind": "Debug",
+    "starter": "async function show() {\n  const results = [];\n  [2, 4, 6].forEach(async n => {\n    const value = await Promise.resolve(n);\n    results.push(value * 2);\n  });\n  console.log(results.join(', '));\n}\nshow();",
+    "solution": "async function show() {\n  const jobs = [2, 4, 6].map(async n => {\n    const value = await Promise.resolve(n);\n    return value * 2;\n  });\n  const results = await Promise.all(jobs);\n  console.log(results.join(', '));\n}\nshow();",
+    "explanation": "forEach ignores the promises its callback returns. map collects them, then Promise.all awaits fulfillment and preserves the original order."
+  },
+  {
+    "id": 17,
+    "title": "Read repeated query parameters",
+    "description": "Parse ?tag=js&tag=web&page=2. Display both tags in input order and the next numeric page.",
+    "difficulty": "medium",
+    "category": "web APIs",
+    "solution": "const params = new URLSearchParams('?tag=js&tag=web&page=2');\nconst tags = params.getAll('tag');\nconst page = Number(params.get('page') ?? '1');\nconsole.log(tags.join(', '));\nconsole.log(page + 1);",
+    "explanation": "getAll preserves both occurrences, while get returns one page value as text. Converting that text gives the next page number 3."
+  },
+  {
+    "id": 18,
+    "title": "Update a nested preference",
+    "description": "Change a copied theme from light to dark using object spread. Print both the original and updated themes to confirm the original is unchanged.",
+    "difficulty": "medium",
+    "category": "objects",
+    "solution": "const user = { name: 'Mia', prefs: { theme: 'light', font: 14 } };\nconst changed = {\n  ...user,\n  prefs: { ...user.prefs, theme: 'dark' }\n};\nconsole.log(user.prefs.theme, changed.prefs.theme);",
+    "explanation": "Each spread copies one level. Creating a new prefs object isolates the edit and preserves the font and name."
+  },
+  {
+    "id": 19,
+    "title": "Parse consecutive JSON messages",
+    "description": "Decode three input strings containing a valid title, malformed JSON and a valid empty object. Print the title, Invalid or Untitled for each case.",
+    "difficulty": "medium",
+    "category": "JSON",
+    "solution": "const messages = ['{\"title\":\"Intro\"}', 'oops', '{}'];\nfor (const message of messages) {\n  try {\n    const entry = JSON.parse(message);\n    console.log(entry?.title ?? 'Untitled');\n  } catch (error) {\n    if (!(error instanceof SyntaxError)) throw error;\n    console.log('Invalid');\n  }\n}",
+    "explanation": "A separate try block for each message prevents one parse failure from ending the loop. Nullish coalescing handles the missing title on an otherwise valid object."
+  },
+  {
+    "id": 20,
+    "title": "Delegate list clicks",
+    "description": "In a browser, attach one listener to a list before creating its items. Clicking a nested span in either item should log its item ID.",
+    "difficulty": "hard",
+    "category": "browser events",
+    "solution": "const list = document.createElement('ul');\nlist.addEventListener('click', event => {\n  if (!(event.target instanceof Element)) return;\n  const item = event.target.closest('li[data-id]');\n  if (item && list.contains(item)) console.log(item.dataset.id);\n});\nfor (const id of ['A', 'B']) {\n  const item = document.createElement('li');\n  item.dataset.id = id;\n  const label = document.createElement('span');\n  label.textContent = 'Item ' + id;\n  item.append(label);\n  list.append(item);\n}\ndocument.body.append(list);",
+    "explanation": "Clicks bubble from the nested label to the list. closest identifies the containing item, while contains keeps the lookup inside this list."
+  },
+  {
+    "id": 21,
+    "title": "Report partial promise results",
+    "description": "Process jobs that fulfill with 4, reject with Busy and fulfill with 9. Print each outcome in input order even when a job rejects.",
+    "difficulty": "hard",
+    "category": "promises",
+    "solution": "async function report() {\n  const jobs = [\n    Promise.resolve(4),\n    Promise.reject(new Error('Busy')),\n    Promise.resolve(9)\n  ];\n  const results = await Promise.allSettled(jobs);\n  for (const result of results) {\n    console.log(result.status === 'fulfilled'\n      ? result.value\n      : result.reason.message);\n  }\n}\nreport();",
+    "explanation": "allSettled reports a status for every job. Each result contains either a value or a rejection reason, so one failure leaves the other results available."
+  },
+  {
+    "id": 22,
+    "title": "Build a reusable event subscription",
+    "description": "Create a subscription function that returns an unsubscribe function. Register two listeners, notify both with A, remove the first and notify again with B.",
+    "difficulty": "hard",
+    "category": "closures",
+    "solution": "function createChannel() {\n  const listeners = new Set();\n  return {\n    subscribe(fn) {\n      listeners.add(fn);\n      return () => listeners.delete(fn);\n    },\n    send(value) {\n      for (const fn of [...listeners]) fn(value);\n    }\n  };\n}\nconst channel = createChannel();\nconst stop = channel.subscribe(v => console.log('First', v));\nchannel.subscribe(v => console.log('Second', v));\nchannel.send('A');\nstop();\nchannel.send('B');",
+    "explanation": "The closure holds a private Set. Each removal function remembers its listener. Sending to a copy prevents edits during delivery from changing that round of notifications."
+  },
+  {
+    "id": 23,
+    "title": "Check even or odd",
+    "description": "Classify -17 as even or odd. Use the same rule for positive numbers and zero.",
+    "difficulty": "easy",
+    "category": "conditions",
+    "solution": "const n = -17;\nconsole.log(n % 2 === 0 ? 'Even' : 'Odd');",
+    "explanation": "A remainder of zero after division by two identifies even numbers. Checking equality with zero also works when a negative odd number gives a negative remainder."
+  },
+  {
+    "id": 24,
+    "title": "Check a leap year",
+    "description": "Determine whether 1900, 2000 and 2024 are Gregorian leap years. Print each year and its boolean result.",
+    "difficulty": "easy",
+    "category": "conditions",
+    "solution": "for (const year of [1900, 2000, 2024]) {\n  const leap = year % 400 === 0 ||\n    (year % 4 === 0 && year % 100 !== 0);\n  console.log(year, leap);\n}",
+    "explanation": "A year divisible by 400 qualifies. Other centuries fail, even if divisible by four. The three outcomes are false, true and true."
+  },
+  {
+    "id": 25,
+    "title": "Convert Celsius to Fahrenheit",
+    "description": "Convert 25 degrees Celsius to Fahrenheit using the two temperature scales.",
+    "difficulty": "easy",
+    "category": "arithmetic",
+    "solution": "const celsius = 25;\nconst fahrenheit = celsius * 9 / 5 + 32;\nconsole.log(fahrenheit);",
+    "explanation": "Multiply by nine fifths, then add 32 for the different zero point. The sample yields 77 degrees Fahrenheit."
+  },
+  {
+    "id": 26,
+    "title": "Calculate a factorial",
+    "description": "Use a loop to compute 6 factorial. Initialize the product so the same logic returns one for zero.",
+    "difficulty": "easy",
+    "category": "loops",
+    "solution": "const n = 6;\nlet product = 1;\nfor (let i = 2; i <= n; i++) {\n  product *= i;\n}\nconsole.log(product);",
+    "explanation": "Every factor from two through six multiplies the running product, giving 720. For zero or one the loop makes no changes."
+  },
+  {
+    "id": 27,
+    "title": "Check a prime number",
+    "description": "Decide whether 29 is prime by trying divisors only through its square root. Treat every integer below two as nonprime.",
+    "difficulty": "medium",
+    "category": "numbers",
+    "solution": "const n = 29;\nlet prime = n >= 2;\nfor (let d = 2; d * d <= n; d++) {\n  if (n % d === 0) {\n    prime = false;\n    break;\n  }\n}\nconsole.log(prime);",
+    "explanation": "Any composite number has a factor at most its square root. No integer from two through five divides 29, so it is prime."
+  },
+  {
+    "id": 28,
+    "title": "List primes with a sieve",
+    "description": "Print every prime from two through 30 by marking multiples of discovered primes.",
+    "difficulty": "hard",
+    "category": "algorithms",
+    "solution": "const limit = 30;\nconst composite = Array(limit + 1).fill(false);\nfor (let p = 2; p * p <= limit; p++) {\n  if (composite[p]) continue;\n  for (let i = p * p; i <= limit; i += p) {\n    composite[i] = true;\n  }\n}\nfor (let i = 2; i <= limit; i++) {\n  if (!composite[i]) console.log(i);\n}",
+    "explanation": "Start marking at each prime squared because smaller multiples already have a smaller prime factor. The unmarked numbers are 2, 3, 5, 7, 11, 13, 17, 19, 23 and 29."
+  },
+  {
+    "id": 29,
+    "title": "Generate the Fibonacci series",
+    "description": "Print the first eight Fibonacci terms starting at zero and one, using constant extra space.",
+    "difficulty": "easy",
+    "category": "loops",
+    "solution": "let a = 0, b = 1;\nfor (let i = 0; i < 8; i++) {\n  console.log(a);\n  [a, b] = [b, a + b];\n}",
+    "explanation": "Print the current term, then advance the pair to the next term and their sum. This gives 0, 1, 1, 2, 3, 5, 8 and 13."
+  },
+  {
+    "id": 30,
+    "title": "Find the GCD and LCM",
+    "description": "Use the Euclidean algorithm on 18 and 24. Print their greatest common divisor and least common multiple.",
+    "difficulty": "medium",
+    "category": "numbers",
+    "solution": "const x = 18, y = 24;\nlet a = x, b = y;\nwhile (b !== 0) {\n  [a, b] = [b, a % b];\n}\nconsole.log(a);\nconsole.log(x / a * y);",
+    "explanation": "Replacing a pair with the second number and the remainder preserves the common divisors. The final nonzero divisor is six. Dividing the first number by six and then multiplying by 24 gives 72."
+  },
+  {
+    "id": 31,
+    "title": "Reverse an integer",
+    "description": "Reverse the digits of the positive integer 4020 using arithmetic only. Return the result as an integer.",
+    "difficulty": "easy",
+    "category": "numbers",
+    "solution": "let n = 4020;\nlet reversed = 0;\nwhile (n > 0) {\n  reversed = reversed * 10 + n % 10;\n  n = Math.trunc(n / 10);\n}\nconsole.log(reversed);",
+    "explanation": "Taking the remainder modulo ten extracts the final digit. Shift the accumulated result one place before appending that digit. The leading zero disappears, leaving 204."
+  },
+  {
+    "id": 32,
+    "title": "Recognize an Armstrong number",
+    "description": "Determine whether 9474 equals the sum of its digits each raised to the number of digits.",
+    "difficulty": "medium",
+    "category": "numbers",
+    "solution": "const n = 9474;\nconst digits = String(n);\nlet sum = 0;\nfor (const digit of digits) {\n  sum += Number(digit) ** digits.length;\n}\nconsole.log(sum === n);",
+    "explanation": "There are four digits. Their fourth powers are 6561, 256, 2401 and 256. They sum to 9474, so the comparison succeeds."
+  },
+  {
+    "id": 33,
+    "title": "Print a multiplication table",
+    "description": "Display the multiplication table of seven from 1 through 10. Show both factors and the product on every line.",
+    "difficulty": "easy",
+    "category": "loops",
+    "solution": "const n = 7;\nfor (let i = 1; i <= 10; i++) {\n  console.log(`${n} x ${i} = ${n * i}`);\n}",
+    "explanation": "The fixed factor stays at seven while the counter advances. The ten formatted lines begin with 7 x 1 = 7 and finish with 7 x 10 = 70."
+  },
+  {
+    "id": 34,
+    "title": "Sum the digits",
+    "description": "Add the decimal digits of 6805 using repeated division and remainder.",
+    "difficulty": "easy",
+    "category": "numbers",
+    "solution": "let n = 6805, total = 0;\nwhile (n > 0) {\n  total += n % 10;\n  n = Math.trunc(n / 10);\n}\nconsole.log(total);",
+    "explanation": "Each iteration removes one digit from the right and adds it to a running total. Five, zero, eight and six add up to 19."
+  },
+  {
+    "id": 35,
+    "title": "Draw a right-aligned star triangle",
+    "description": "Draw four rows of stars. Begin with one star and end with four, keeping the right edge aligned.",
+    "difficulty": "easy",
+    "category": "patterns",
+    "solution": "const height = 4;\nfor (let row = 1; row <= height; row++) {\n  console.log(' '.repeat(height - row) + '*'.repeat(row));\n}",
+    "explanation": "The number of leading spaces is the height minus the current row number. Spaces and stars together occupy four columns on every line."
+  },
+  {
+    "id": 36,
+    "title": "Build Floyd's triangle",
+    "description": "Print four rows of consecutive integers starting at one. Row one contains one number and row four contains four numbers.",
+    "difficulty": "medium",
+    "category": "patterns",
+    "solution": "let next = 1;\nfor (let row = 1; row <= 4; row++) {\n  const line = [];\n  for (let col = 0; col < row; col++) {\n    line.push(next++);\n  }\n  console.log(line.join(' '));\n}",
+    "explanation": "The counter lives outside the row loop so it continues where each preceding row stopped. The last line contains 7, 8, 9 and 10."
+  },
+  {
+    "id": 37,
+    "title": "Construct Pascal's triangle",
+    "description": "Generate the first five rows of Pascal’s triangle, beginning with a single one. Build each row from its predecessor.",
+    "difficulty": "medium",
+    "category": "patterns",
+    "solution": "let row = [1];\nfor (let i = 0; i < 5; i++) {\n  console.log(row.join(' '));\n  const next = Array(row.length + 1).fill(0);\n  row.forEach((value, j) => {\n    next[j] += value;\n    next[j + 1] += value;\n  });\n  row = next;\n}",
+    "explanation": "The first and last values of each row are one. Every interior value is the sum of the two entries directly above it. The fifth row is 1, 4, 6, 4, 1."
+  },
+  {
+    "id": 38,
+    "title": "Merge two sorted sequences",
+    "description": "Merge [1, 4, 8] and [2, 4, 7] into a sorted sequence without sorting again. Preserve repeated values.",
+    "difficulty": "medium",
+    "category": "arrays",
+    "solution": "const a = [1, 4, 8], b = [2, 4, 7];\nconst out = [];\nlet i = 0, j = 0;\nwhile (i < a.length && j < b.length) {\n  out.push(a[i] <= b[j] ? a[i++] : b[j++]);\n}\nconsole.log(out.concat(a.slice(i), b.slice(j)));",
+    "explanation": "Take the smaller available head at each step, then copy the remaining tail. Each element is handled once, producing [1, 2, 4, 4, 7, 8]."
+  },
+  {
+    "id": 39,
+    "title": "Rotate a sequence left",
+    "description": "Shift [1, 2, 3, 4, 5] seven places to the left, wrapping values to the end. Leave the source unchanged.",
+    "difficulty": "medium",
+    "category": "arrays",
+    "solution": "const items = [1, 2, 3, 4, 5];\nconst shift = 7 % items.length;\nconsole.log(items.slice(shift).concat(items.slice(0, shift)));",
+    "explanation": "A full rotation of five restores the sequence. Seven shifts therefore act like two, producing [3, 4, 5, 1, 2]."
+  },
+  {
+    "id": 40,
+    "title": "Implement bubble sort",
+    "description": "Sort [5, 1, 4, 2, 8] in ascending order using adjacent swaps. Stop early when an entire pass makes no swap.",
+    "difficulty": "medium",
+    "category": "sorting",
+    "solution": "const a = [5, 1, 4, 2, 8];\nfor (let end = a.length - 1; end > 0; end--) {\n  let changed = false;\n  for (let i = 0; i < end; i++) {\n    if (a[i] > a[i + 1]) {\n      [a[i], a[i + 1]] = [a[i + 1], a[i]];\n      changed = true;\n    }\n  }\n  if (!changed) break;\n}\nconsole.log(a);",
+    "explanation": "A left-to-right pass moves the largest remaining element to the right boundary. Shrink that boundary on each pass. No swaps means the sequence is sorted as [1, 2, 4, 5, 8]."
+  },
+  {
+    "id": 41,
+    "title": "Binary search for a target",
+    "description": "Use binary search to find 11 in [2, 5, 8, 11, 14]. Print its zero-based index or -1 if absent.",
+    "difficulty": "medium",
+    "category": "searching",
+    "solution": "const a = [2, 5, 8, 11, 14];\nconst target = 11;\nlet low = 0, high = a.length - 1, index = -1;\nwhile (low <= high) {\n  const mid = Math.floor((low + high) / 2);\n  if (a[mid] === target) {\n    index = mid;\n    break;\n  }\n  if (a[mid] < target) low = mid + 1;\n  else high = mid - 1;\n}\nconsole.log(index);",
+    "explanation": "A sorted sequence lets each comparison remove half of the candidates. The search first checks eight and then finds eleven at index three."
+  },
+  {
+    "id": 42,
+    "title": "Add two matrices",
+    "description": "Add [[1, 2], [3, 4]] and [[5, 6], [7, 8]] element by element. Print each result row.",
+    "difficulty": "medium",
+    "category": "matrices",
+    "solution": "const a = [[1, 2], [3, 4]];\nconst b = [[5, 6], [7, 8]];\nconst sum = a.map((row, i) =>\n  row.map((value, j) => value + b[i][j])\n);\nfor (const row of sum) console.log(row);",
+    "explanation": "Add entries at matching row and column positions. Equal matrix shapes give the two result rows [6, 8] and [10, 12]."
+  },
+  {
+    "id": 43,
+    "title": "Transpose a rectangular matrix",
+    "description": "Transpose [[1, 2, 3], [4, 5, 6]] so each original column becomes one result row.",
+    "difficulty": "medium",
+    "category": "matrices",
+    "solution": "const a = [[1, 2, 3], [4, 5, 6]];\nconst transposed = a[0].map((_, col) => a.map(row => row[col]));\nfor (const row of transposed) console.log(row);",
+    "explanation": "Exchanging the row and column coordinates turns a two-by-three matrix into three rows of two. The resulting rows are [1, 4], [2, 5] and [3, 6]."
+  },
+  {
+    "id": 44,
+    "title": "Multiply rectangular matrices",
+    "description": "Multiply [[1, 2, 3], [4, 5, 6]] by [[1, 2], [0, 1], [2, 0]]. Print the resulting rows.",
+    "difficulty": "hard",
+    "category": "matrices",
+    "solution": "const a = [[1, 2, 3], [4, 5, 6]];\nconst b = [[1, 2], [0, 1], [2, 0]];\nfor (const row of a) {\n  const result = b[0].map((_, col) =>\n    row.reduce((sum, value, k) => sum + value * b[k][col], 0)\n  );\n  console.log(result);\n}",
+    "explanation": "Take the dot product of each left row and right column. The first cell is 1 times 1 plus 2 times 0 plus 3 times 2, giving 7. The two result rows are [7, 4] and [16, 13]."
+  },
+  {
+    "id": 45,
+    "title": "Check a phrase palindrome",
+    "description": "Determine whether Never odd or even reads the same in both directions after ignoring spaces and letter case.",
+    "difficulty": "easy",
+    "category": "strings",
+    "solution": "const text = 'Never odd or even'.replace(/ /g, '').toLowerCase();\nconst reversed = [...text].reverse().join('');\nconsole.log(text === reversed);",
+    "explanation": "Removing the spaces and lowercasing yields neveroddoreven. Its reverse is identical, so the phrase passes the palindrome check."
+  },
+  {
+    "id": 46,
+    "title": "Compare anagrams",
+    "description": "Check whether listen and silent contain the same letters with the same multiplicities.",
+    "difficulty": "easy",
+    "category": "strings",
+    "solution": "const ordered = word => [...word].sort().join('');\nconsole.log(ordered('listen') === ordered('silent'));",
+    "explanation": "Sorting makes equal collections of characters appear in the same order. Both words reduce to eilnst and compare equal."
+  },
+  {
+    "id": 47,
+    "title": "Find the first unique letter",
+    "description": "Print the first character appearing exactly once in swiss. Display None if every letter repeats.",
+    "difficulty": "medium",
+    "category": "strings",
+    "solution": "const word = 'swiss';\nconst counts = new Map();\nfor (const c of word) counts.set(c, (counts.get(c) ?? 0) + 1);\nconsole.log([...word].find(c => counts.get(c) === 1) ?? 'None');",
+    "explanation": "Count all occurrences before checking candidates in the original order. The letter s repeats and w is the first character with count one."
+  },
+  {
+    "id": 48,
+    "title": "Validate nested brackets with a stack",
+    "description": "Check the bracket-only string {[()]} for matching round, square and curly brackets. Reject a misplaced closer or an unfinished pair.",
+    "difficulty": "hard",
+    "category": "data structures",
+    "solution": "function balanced(text) {\n  const pairs = new Map([['(', ')'], ['[', ']'], ['{', '}']]);\n  const stack = [];\n  for (const c of text) {\n    if (pairs.has(c)) stack.push(pairs.get(c));\n    else if (stack.pop() !== c) return false;\n  }\n  return stack.length === 0;\n}\nconsole.log(balanced('{[()]}'));",
+    "explanation": "Store the expected closing symbol for each opener. A closing symbol must match the most recent expectation. The sample matches at every step and finishes with an empty stack."
+  },
+  {
+    "id": 49,
+    "title": "Traverse a graph breadth first",
+    "description": "Start at A. Its neighbors are B and C in that order. Both lead to D, which leads back to A. Visit each vertex once and print the breadth-first order.",
+    "difficulty": "hard",
+    "category": "graphs",
+    "solution": "const graph = { A: ['B', 'C'], B: ['D'], C: ['D'], D: ['A'] };\nconst queue = ['A'];\nconst seen = new Set(queue);\nfor (let head = 0; head < queue.length; head++) {\n  const current = queue[head];\n  console.log(current);\n  for (const next of graph[current]) {\n    if (!seen.has(next)) {\n      seen.add(next);\n      queue.push(next);\n    }\n  }\n}",
+    "explanation": "The queue processes vertices in discovery order. Marking vertices as soon as they enter the queue prevents duplicate visits at D and breaks the cycle back to A. The order is A, B, C, D."
+  },
+  {
+    "id": 50,
+    "title": "Reverse a linked list",
+    "description": "Build a singly linked list containing 1, 2 and 3. Reverse its links in place using a loop and print the values from the new head.",
+    "difficulty": "hard",
+    "category": "data structures",
+    "solution": "const node = (value, next = null) => ({ value, next });\nlet current = node(1, node(2, node(3)));\nlet previous = null;\nwhile (current) {\n  const next = current.next;\n  current.next = previous;\n  previous = current;\n  current = next;\n}\nfor (let n = previous; n; n = n.next) console.log(n.value);",
+    "explanation": "Keep a reference to the next node before turning each link backward. Once the original chain ends, the previous node is the new head. Walking the reversed links prints 3, 2 and 1 using constant extra space."
   }
 ]

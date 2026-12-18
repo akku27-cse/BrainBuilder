@@ -3,162 +3,1012 @@
     "section": "Basics",
     "icon": "home",
     "description": "CSS controls the appearance and layout of HTML. Start by styling a page heading.",
+    "syntax": "selector { color: value; text-align: value; }",
     "example": "h1 {\n  color: #263575;\n  text-align: center;\n}",
     "output": "Every h1 is centered and dark blue.",
     "explanation": "The selector matches the headings. The two declarations set the foreground color and horizontal alignment of the text.",
-    "notes": "Try the examples inside a style element in the head of an HTML page."
+    "notes": "Try the examples inside a style element in the head of an HTML page.",
+    "question": "How can one CSS rule affect every top-level heading?",
+    "challenge": "Center every h1 and give it the dark blue color #263575.",
+    "quiz": {
+      "statement": "The property used to set foreground text color is ___.",
+      "answer": "color",
+      "distractors": [
+        "font-color",
+        "text-color"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What alignment and color do the headings receive?"
   },
   "CSS Intro": {
     "section": "Basics",
     "icon": "information",
     "description": "CSS stands for Cascading Style Sheets. A single stylesheet can supply a consistent font and spacing to a whole site.",
+    "syntax": "body {\n  font-family: family, fallback;\n  line-height: number;\n}",
     "example": "body {\n  font-family: system-ui, sans-serif;\n  line-height: 1.5;\n}",
     "output": "The page uses the system interface font where available. A 16px paragraph has a 24px line height.",
     "explanation": "The font and unitless line height pass to descendants through inheritance unless they set their own values.",
-    "notes": "Save shared rules in styles.css and link it with <link rel=\"stylesheet\" href=\"styles.css\"> inside the document head."
+    "notes": "Save shared rules in styles.css and link it with <link rel=\"stylesheet\" href=\"styles.css\"> inside the document head.",
+    "question": "Why does a unitless line height scale with the text size?",
+    "challenge": "Apply a system font with a sans-serif fallback and 1.5 line height to the page.",
+    "quiz": {
+      "statement": "CSS rules control a page’s ___.",
+      "answer": "presentation",
+      "distractors": [
+        "HTTP status",
+        "document encoding"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which font does the page use on a system with a UI font available?"
+  },
+  "CSS Get Started": {
+    "section": "Basics",
+    "icon": "rocket-launch",
+    "description": "Connect a CSS file to an HTML document and check that the browser applies a rule.",
+    "syntax": "<link rel=\"stylesheet\" href=\"styles.css\">",
+    "example": "/* styles.css */\nbody {\n  color: navy;\n  background-color: ivory;\n}",
+    "output": "The body has navy text on ivory.",
+    "explanation": "Add the link shown in Syntax inside the HTML head. Save the body rule in styles.css beside that document. The browser resolves the relative path and applies the sheet to the linked page.",
+    "notes": "Keep the HTML link separate from the CSS rule. If nothing changes, check the filename in the browser network panel.",
+    "question": "How does a browser locate a stylesheet linked by a relative path?",
+    "challenge": "Write a styles.css rule for navy body text on an ivory background.",
+    "quiz": {
+      "statement": "The conventional extension for a stylesheet file is ___.",
+      "answer": ".css",
+      "distractors": [
+        ".html",
+        ".js"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How do the page background and text colors change?"
   },
   "CSS Syntax": {
     "section": "Basics",
     "icon": "code-braces",
     "description": "A rule pairs a selector with a block of declarations. Each declaration assigns a value to a property.",
+    "syntax": "/* Comment */\n.selector {\n  property: value;\n}",
     "example": "/* Style the book title */\n.book-title {\n  font-size: 1.25rem;\n  font-weight: 700;\n}",
     "output": "An element with class=\"book-title\" uses bold text at 1.25 times the root font size.",
     "explanation": "The dot marks a class selector. Braces surround the declarations, and each semicolon ends a declaration.",
-    "notes": "Include the final semicolon so it is easy to append a new declaration."
+    "notes": "Include the final semicolon so it is easy to append a new declaration.",
+    "question": "What separates a selector from its declarations and where does each declaration end?",
+    "challenge": "Style the book-title class with bold text at 1.25 times the root size.",
+    "quiz": {
+      "statement": "The separator between a property and its value in a declaration is a ___.",
+      "answer": "colon",
+      "distractors": [
+        "comma",
+        "period"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How does the title appear with the matching class?"
   },
   "CSS Selectors": {
     "section": "Basics",
     "icon": "cursor-default-click",
     "description": "Select elements by tag, class, id or relationship to other elements.",
+    "syntax": "tag { property: value; }\n.class { property: value; }\n#id { property: value; }\nparent > child { property: value; }",
     "example": "p { color: #222; }\n.note { font-style: italic; }\n#intro { padding: 1rem; }\narticle > p { line-height: 1.6; }",
     "output": "A paragraph directly inside an article gets dark text and a 1.6 line height. It also becomes italic if it has class=\"note\".",
     "explanation": "The > combinator matches direct children. A space in article p would reach paragraphs at every depth inside the article.",
-    "notes": "Classes work well for repeated components. Keep ids unique in a document."
+    "notes": "Classes work well for repeated components. Keep ids unique in a document.",
+    "question": "How does article > p differ from article p?",
+    "challenge": "Style paragraphs, italic notes and a padded intro, and increase line height for direct article paragraphs.",
+    "quiz": {
+      "statement": "The selector targeting elements with class note is ___.",
+      "answer": ".note",
+      "distractors": [
+        "#note",
+        "note"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How is a direct paragraph child of the article styled?"
+  },
+  "CSS Combinators and Attributes": {
+    "section": "Basics",
+    "icon": "code-brackets",
+    "description": "A combinator narrows a match by relationship. An attribute selector narrows it by an attribute or its value.",
+    "syntax": "A + B { property: value; }\nA ~ B { property: value; }\n[attr=\"value\"] { property: value; }",
+    "example": "h2 + p { font-weight: bold; }\n.notice ~ p { color: navy; }\na[href$=\".pdf\"] { text-decoration: underline double; }",
+    "output": "A paragraph immediately after h2 is bold. Paragraphs after a sibling notice are navy. Links ending in .pdf receive a double underline.",
+    "explanation": "The plus sign selects the next element sibling. The tilde reaches all following matching siblings with the same parent. The $= operator checks a suffix.",
+    "notes": "Use ^= for a prefix or *= for a substring. A query string after .pdf prevents the suffix match.",
+    "question": "How do + and ~ differ when selecting siblings?",
+    "challenge": "Bold the paragraph immediately after h2, color later notice siblings and double-underline PDF links.",
+    "quiz": {
+      "statement": "To target direct children use the ___ combinator.",
+      "answer": ">",
+      "distractors": [
+        "+",
+        "~"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What happens to the paragraph immediately following an h2?"
+  },
+  "CSS Pseudo-classes": {
+    "section": "Basics",
+    "icon": "cursor-default-click",
+    "description": "Pseudo-classes match a state or a position within a parent’s children.",
+    "syntax": "selector:state { property: value; }\nselector:nth-child(pattern) { property: value; }",
+    "example": "li:nth-child(even) { background: #e8f0fa; }\nli:first-child { font-weight: bold; }\ninput:checked + label { color: teal; }",
+    "output": "In a simple list the first item is bold and even rows are shaded. A checked input colors its next label teal.",
+    "explanation": "The nth-child calculation starts at one and counts element siblings. The checked state changes as a user selects or clears a control.",
+    "notes": "When a label wraps an input, the siblings selector no longer matches. Inspect the document structure first.",
+    "question": "What does nth-child count when matching even list rows?",
+    "challenge": "Shade even list items, bold the first one and color a checked input’s adjacent label teal.",
+    "quiz": {
+      "statement": "The selector for a checked checkbox is ___.",
+      "answer": "input:checked",
+      "distractors": [
+        "input::checked",
+        "input:active"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which list rows change and when is the label highlighted?"
+  },
+  "CSS Pseudo-elements": {
+    "section": "Basics",
+    "icon": "format-letter-case",
+    "description": "Pseudo-elements let you style part of an element or add decorative content to it.",
+    "syntax": "selector::before { content: \"…\"; }\nselector::first-letter { property: value; }",
+    "example": ".story::first-letter { font-size: 2em; }\n.story::after {\n  content: \"\";\n  display: block;\n  width: 3rem;\n  border-bottom: 2px solid teal;\n}",
+    "output": "The story opens with a large first letter and ends with a short teal rule.",
+    "explanation": "On a block of text, first-letter targets the initial letter. The after pseudo-element needs content to generate a box, even when its only purpose is a border.",
+    "notes": "Keep essential wording in the HTML. Generated content can be handled differently by assistive technology.",
+    "question": "Why supply an empty content string for a decorative ::after rule?",
+    "challenge": "Double the first letter of a story and add a short teal line at its end.",
+    "quiz": {
+      "statement": "The pseudo-element before an element’s regular content is ___.",
+      "answer": "::before",
+      "distractors": [
+        "::after",
+        "::marker"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How does the story begin and what is added after it?"
   },
   "CSS Cascade": {
     "section": "Basics",
     "icon": "layers-outline",
     "description": "The cascade decides which declaration supplies a property when several rules apply.",
+    "syntax": "selector { property: first; }\nselector { property: second; }",
     "example": ".notice { color: navy; }\np { color: black; }\n.notice { color: purple; }",
     "output": "A <p class=\"notice\"> appears purple.",
     "explanation": "In the same layer and origin, with equal importance, the class selector has higher specificity than p. The two class rules tie, so the later one wins.",
-    "notes": "Inspect a property in browser developer tools to see which competing declarations were overridden."
+    "notes": "Inspect a property in browser developer tools to see which competing declarations were overridden.",
+    "question": "How does the cascade resolve two equally specific class rules in the same layer and origin?",
+    "challenge": "Use competing paragraph and notice rules so a notice paragraph ends up purple.",
+    "quiz": {
+      "statement": "For two equally specific ordinary author rules in the same scope and layer, the ___ declaration wins.",
+      "answer": "later",
+      "distractors": [
+        "earlier",
+        "shorter"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which text color wins for a paragraph with the notice class?"
+  },
+  "CSS Inheritance and Resets": {
+    "section": "Basics",
+    "icon": "family-tree",
+    "description": "Some property values pass from parents to children. Explicit inheritance is useful for controls with browser-provided styles.",
+    "syntax": "selector { property: inherit; }\nselector { property: initial; }\nselector { property: unset; }",
+    "example": ".panel { color: navy; padding: 1rem; }\n.panel button {\n  color: inherit;\n  font: inherit;\n  padding: 0.5rem;\n}",
+    "output": "A button directly inside the panel uses its navy text and font, with half a rem of its own padding.",
+    "explanation": "The inherit keyword takes the parent’s computed value. Padding usually starts at zero instead of inheriting. Here the button gets its own spacing.",
+    "notes": "Initial restores the property’s CSS initial value. Unset inherits for inherited properties and uses the initial value for others.",
+    "question": "How do inherit, initial and unset affect the value a child receives?",
+    "challenge": "Make panel buttons inherit the surrounding font and color while keeping their own half-rem of padding.",
+    "quiz": {
+      "statement": "Of these properties, the one inherited by default is ___.",
+      "answer": "color",
+      "distractors": [
+        "margin",
+        "border-width"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which properties does the panel button inherit?"
   },
   "CSS Colors": {
     "section": "Styling",
     "icon": "palette",
     "description": "Use a color keyword, a hex value or a function such as rgb() or hsl() to describe a color.",
+    "syntax": "color: #rrggbb;\nbackground-color: rgb(R G B / alpha);",
     "example": ".badge {\n  color: #fff;\n  background-color: rgb(27 71 130);\n  box-shadow: 0 2px 5px rgb(0 0 0 / 20%);\n}",
     "output": "White text on dark blue with a translucent shadow.",
     "explanation": "The rgb channels control red, green and blue. The slash adds an alpha value that affects only the shadow color.",
-    "notes": "Pair color cues with meaningful labels or symbols, especially for warnings and status messages."
+    "notes": "Pair color cues with meaningful labels or symbols, especially for warnings and status messages.",
+    "question": "How can the shadow alone be translucent on an opaque badge?",
+    "challenge": "Create a dark blue badge with white text and a faint black shadow.",
+    "quiz": {
+      "statement": "The hexadecimal sRGB color #00ff00 is pure ___.",
+      "answer": "green",
+      "distractors": [
+        "blue",
+        "red"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What is the foreground and how does the shadow look?"
   },
   "CSS Backgrounds": {
     "section": "Styling",
     "icon": "format-color-fill",
     "description": "Layer a decorative image or gradient over a fallback background color.",
+    "syntax": "background-color: color;\nbackground-image: linear-gradient(angle, start, end);",
     "example": ".banner {\n  color: white;\n  background-color: #153360;\n  background-image: linear-gradient(\n    120deg, #153360, #145754\n  );\n}",
     "output": "The banner fades from navy to dark teal behind white text.",
     "explanation": "The browser paints the color beneath the gradient. If the gradient declaration is unavailable, the solid color remains.",
-    "notes": "Put images that carry important information in the HTML so they can have text alternatives."
+    "notes": "Put images that carry important information in the HTML so they can have text alternatives.",
+    "question": "What shows beneath a gradient if the gradient rule is unavailable?",
+    "challenge": "Give a banner white text, a navy fallback and a diagonal navy-to-teal gradient.",
+    "quiz": {
+      "statement": "The CSS property for a solid background color is ___.",
+      "answer": "background-color",
+      "distractors": [
+        "background-image",
+        "background-clip"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How does the color change across the banner?"
+  },
+  "CSS Background Images and Sizing": {
+    "section": "Styling",
+    "icon": "image-size-select-large",
+    "description": "Control the position, repetition and scaling of a decorative image separately.",
+    "syntax": "background: color url(\"path\") position / size repeat;",
+    "example": ".cover {\n  background: #e3ebf3 url(\"books.jpg\")\n              center / cover no-repeat;\n  min-height: 12rem;\n}",
+    "output": "The centered photo fills the banner without stretching or tiling. Some edges may be cropped.",
+    "explanation": "Cover scales the image until both axes fill the box. Contain shows the entire image and can leave unused space on one axis.",
+    "notes": "A relative url() in a stylesheet resolves from the location of that stylesheet.",
+    "question": "How does cover differ from contain for a background image?",
+    "challenge": "Fill a 12rem-tall banner with a centered photo without tiling and supply a fallback color.",
+    "quiz": {
+      "statement": "To fill a background area without distorting an image, accepting cropping, use background-size: ___.",
+      "answer": "cover",
+      "distractors": [
+        "contain",
+        "100% 100%"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What happens to an image that is wider than its banner?"
   },
   "CSS Borders": {
     "section": "Styling",
     "icon": "border-all",
     "description": "The border shorthand sets the width, style and color of a box edge.",
+    "syntax": "border: width style color;\nborder-radius: radius;",
     "example": ".note {\n  border: 1px solid #a2b6cf;\n  border-left: 5px solid #305798;\n  border-radius: 8px;\n}",
     "output": "A thin outline surrounds the note, with a thicker left edge and rounded corners.",
     "explanation": "The first declaration sets all four edges. The next overrides just the left edge. The radius rounds the corners.",
-    "notes": "Specify a border style such as solid, dashed or dotted so the border is visible."
+    "notes": "Specify a border style such as solid, dashed or dotted so the border is visible.",
+    "question": "Why can a border have a width and color yet remain invisible?",
+    "challenge": "Round a note’s corners and make its left border five times thicker than the other edges.",
+    "quiz": {
+      "statement": "A nonzero border width still draws no line if border-style is ___.",
+      "answer": "none",
+      "distractors": [
+        "solid",
+        "dotted"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which edge looks different from the other three?"
+  },
+  "CSS Shadows and Opacity": {
+    "section": "Styling",
+    "icon": "box-shadow",
+    "description": "Use shadows to separate surfaces visually. Control transparency on a color or on the entire element.",
+    "syntax": "box-shadow: offset-x offset-y blur spread color;\nopacity: number;",
+    "example": ".card {\n  background: rgb(255 255 255 / 90%);\n  box-shadow: 0 4px 12px 0 rgb(0 0 0 / 18%);\n}\n.card img { opacity: 0.8; }",
+    "output": "The card has a translucent white background with a soft shadow below it. Images render at 80% opacity.",
+    "explanation": "The background color’s alpha affects its paint alone. An opacity value on the card would fade the text and images together. The shadow adds no layout space.",
+    "notes": "An opacity of zero can leave an invisible control clickable or focusable. Hide unavailable actions appropriately.",
+    "question": "Why would applying opacity to a card also fade its text?",
+    "challenge": "Use a 90% white card background, a soft shadow and 80% opacity on its images alone.",
+    "quiz": {
+      "statement": "The opacity value that makes an element fully transparent is ___.",
+      "answer": "0",
+      "distractors": [
+        "1",
+        "100%"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What happens to the card background and the opacity of its contents?"
+  },
+  "CSS Units and Relative Sizing": {
+    "section": "Styling",
+    "icon": "ruler",
+    "description": "Choose a reference for a measurement. A rem uses the root font size. An em on padding uses the element’s own font size.",
+    "syntax": "font-size: 1rem;\npadding: 1em;\nwidth: 50%;",
+    "example": ".badge {\n  font-size: 1.25rem;\n  padding: 0.5em;\n  max-width: 100%;\n}",
+    "output": "With a 16px root font the badge has a 20px font and 10px padding on each side.",
+    "explanation": "Multiplying 16 by 1.25 gives 20. The padding uses the resulting 20px as its reference, so it follows changes in the badge font.",
+    "notes": "A percentage reference depends on the property. For width it is typically the width of the containing block.",
+    "question": "Which font sizes determine rem on a badge and em on its padding?",
+    "challenge": "Size a badge font at 1.25rem and give it padding equal to half its own font size.",
+    "quiz": {
+      "statement": "For a paragraph, the unit based on the root font size is ___.",
+      "answer": "rem",
+      "distractors": [
+        "vh",
+        "px"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "At a 16px root size, what are the badge font size and padding in pixels?"
+  },
+  "CSS Typography and Web Fonts": {
+    "section": "Styling",
+    "icon": "format-font",
+    "description": "Set a readable family, size, weight and line height. Supply a fallback while a web font loads.",
+    "syntax": "@font-face {\n  font-family: \"Name\";\n  src: url(\"file.woff2\") format(\"woff2\");\n}",
+    "example": "@font-face {\n  font-family: \"Reader\";\n  src: url(\"reader.woff2\") format(\"woff2\");\n  font-display: swap;\n}\n.story {\n  font: 400 1rem/1.6 \"Reader\", Georgia, serif;\n  max-width: 65ch;\n}",
+    "output": "The story uses Reader when available and otherwise a serif fallback. Line height is 1.6 times the font size.",
+    "explanation": "Font-display swap allows fallback text to appear while Reader downloads. The shorthand sets weight, size, line height and family. The ch unit uses the advance of the zero glyph.",
+    "notes": "Check the text with the fallback font too. Different font metrics can change line breaks.",
+    "question": "What does font-display swap allow while a web font downloads?",
+    "challenge": "Load Reader from a WOFF2 file with fallback fonts, a 1.6 line height and a 65ch reading width.",
+    "quiz": {
+      "statement": "The at-rule that declares a downloadable font is ___.",
+      "answer": "@font-face",
+      "distractors": [
+        "@font",
+        "@import-font"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which font appears when Reader is unavailable?"
+  },
+  "CSS Text Alignment and Wrapping": {
+    "section": "Styling",
+    "icon": "format-align-left",
+    "description": "Use text alignment, spacing and line-break rules to keep titles and long links readable.",
+    "syntax": "text-align: start;\nletter-spacing: length;\noverflow-wrap: anywhere;",
+    "example": ".heading {\n  text-align: start;\n  letter-spacing: 0.03em;\n}\n.summary { overflow-wrap: anywhere; }",
+    "output": "The heading has slightly wider letters aligned to the start of the line. Long URLs can break inside the summary.",
+    "explanation": "Start follows the writing direction, aligning to the right for right-to-left text. The wrapping rule allows extra breaks when an unbroken string would overflow.",
+    "notes": "Avoid forcing all text onto one line in narrow layouts. Check what happens when someone enlarges the font.",
+    "question": "How does start alignment respond to a change in text direction?",
+    "challenge": "Align a heading to the reading start, add slight letter spacing and allow long URLs to wrap in summaries.",
+    "quiz": {
+      "statement": "To let an unbroken URL wrap where necessary use overflow-wrap: ___.",
+      "answer": "anywhere",
+      "distractors": [
+        "nowrap",
+        "hidden"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What happens to a narrow heading and an unusually long word?"
+  },
+  "CSS Links and Lists": {
+    "section": "Styling",
+    "icon": "format-list-bulleted",
+    "description": "Style navigation and reading lists while preserving recognizable links and list markers.",
+    "syntax": "list-style: type position;\ntext-underline-offset: length;",
+    "example": ".reading { list-style: square outside; }\n.reading li::marker { color: teal; }\n.reading a { text-underline-offset: 0.2em; }\n.reading a:hover,\n.reading a:focus-visible { text-decoration-thickness: 2px; }",
+    "output": "Square teal markers sit outside the list text. Link underlines move slightly below the text and thicken on hover or visible focus.",
+    "explanation": "The marker pseudo-element affects the bullet separately from the item text. Both pointer and keyboard interactions receive feedback.",
+    "notes": "Leave an additional cue such as an underline so users do not need color alone to identify links.",
+    "question": "How can a list marker have a different color from its text?",
+    "challenge": "Use teal square bullets and thicken link underlines for both hover and keyboard focus.",
+    "quiz": {
+      "statement": "The property controlling a list’s marker style is ___.",
+      "answer": "list-style-type",
+      "distractors": [
+        "marker-type",
+        "bullet"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Where are the list markers and how are the links styled?"
+  },
+  "CSS Tables": {
+    "section": "Styling",
+    "icon": "table",
+    "description": "Make a data table easier to scan with shared borders, cell spacing and alternating row shading.",
+    "syntax": "table { border-collapse: collapse; }\nth, td { padding: length; }",
+    "example": "table { border-collapse: collapse; }\nth, td {\n  border: 1px solid #9aa8b8;\n  padding: 0.5rem;\n  text-align: start;\n}\ntbody tr:nth-child(even) { background: #eef5ff; }",
+    "output": "Cells share single grid lines. Even rows of the table body are pale blue.",
+    "explanation": "Collapse merges touching cell borders. The padding creates room inside each cell, and tbody limits the stripe pattern to the data.",
+    "notes": "Wrap a wide table in a container with overflow-x: auto to allow horizontal scrolling on small screens.",
+    "question": "How can adjacent table cells share a single grid line?",
+    "challenge": "Style a table with shared borders, padded cells and alternating pale blue body rows.",
+    "quiz": {
+      "statement": "To merge adjoining table cell borders use border-collapse: ___.",
+      "answer": "collapse",
+      "distractors": [
+        "separate",
+        "hidden"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Do neighboring cells have double lines, and which rows get a background?"
   },
   "CSS Margins": {
     "section": "Layout and box model",
     "icon": "arrow-expand-all",
     "description": "Margins create space outside a box. Auto margins can center a narrower block within a wider parent.",
+    "syntax": "margin: vertical horizontal;\nmargin: top right bottom left;",
     "example": ".article {\n  max-width: 40rem;\n  margin: 2rem auto;\n}",
     "output": "A block article grows to 40rem and then stays centered with 2rem above and below.",
     "explanation": "The first value supplies the vertical margins. The left and right auto margins split the remaining horizontal space.",
-    "notes": "Vertical margins between neighboring blocks in normal flow can collapse. Use gap in flex and grid layouts for predictable spacing."
+    "notes": "Vertical margins between neighboring blocks in normal flow can collapse. Use gap in flex and grid layouts for predictable spacing.",
+    "question": "How can a narrow block stay centered as its parent grows?",
+    "challenge": "Limit an article to 40rem and center it with 2rem above and below.",
+    "quiz": {
+      "statement": "The space outside the border of a box is its ___.",
+      "answer": "margin",
+      "distractors": [
+        "padding",
+        "content"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What happens to the article as the available width exceeds 40rem?"
   },
   "CSS Padding": {
     "section": "Layout and box model",
     "icon": "arrow-collapse-all",
     "description": "Padding separates the contents of a box from its border.",
+    "syntax": "padding: vertical horizontal;\npadding: top right bottom left;",
     "example": ".button {\n  padding: 0.75rem 1.5rem;\n  background-color: #e0ebfc;\n}",
     "output": "The button gets more horizontal than vertical space around its label.",
     "explanation": "The background extends under the padding. On an interactive element, padding can also increase the area a person can press.",
-    "notes": "Four shorthand values follow top, right, bottom and left order."
+    "notes": "Four shorthand values follow top, right, bottom and left order.",
+    "question": "In what order do four padding shorthand values apply?",
+    "challenge": "Give a button twice as much horizontal as vertical padding and a pale blue background.",
+    "quiz": {
+      "statement": "The space between content and border is called ___.",
+      "answer": "padding",
+      "distractors": [
+        "margin",
+        "outline"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How does the horizontal spacing compare with the vertical spacing?"
   },
   "CSS Box Model": {
     "section": "Layout and box model",
     "icon": "cube-outline",
     "description": "A box has content, padding and a border. Margins sit outside these areas.",
+    "syntax": "box-sizing: border-box;\nwidth: length;\npadding: length;\nborder: width style color;",
     "example": ".card {\n  box-sizing: border-box;\n  width: 240px;\n  padding: 16px;\n  border: 2px solid navy;\n}",
     "output": "Border box: 240px\nContent width: 204px",
     "explanation": "With border-box, the declared width includes both 16px padding edges and both 2px borders. Subtracting those four values leaves 204px.",
-    "notes": "With content-box, the same dimensions would produce a 276px border box."
+    "notes": "With content-box, the same dimensions would produce a 276px border box.",
+    "question": "How much content room remains in a 240px border box with 16px padding and 2px borders?",
+    "challenge": "Keep the total card width at 240px with 16px padding and a 2px navy border.",
+    "quiz": {
+      "statement": "With box-sizing: border-box, width includes both padding and ___.",
+      "answer": "borders",
+      "distractors": [
+        "margins",
+        "outlines"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What are the total width and the remaining content width?"
   },
   "CSS Display": {
     "section": "Layout and box model",
     "icon": "view-grid-outline",
     "description": "Display controls how an element takes part in layout and how it arranges its children.",
+    "syntax": "display: block | inline | inline-block | none;",
     "example": ".tag {\n  display: inline-block;\n  width: 6rem;\n}\n.dismissed {\n  display: none;\n}",
     "output": "Tags can sit beside text while keeping a fixed width. A dismissed element leaves no gap.",
     "explanation": "Inline-block participates in a line while accepting a width. An element with display set to none generates no layout box.",
-    "notes": "Use visibility: hidden when the hidden box should still reserve its space."
+    "notes": "Use visibility: hidden when the hidden box should still reserve its space.",
+    "question": "Which display mode lets a label stay in a line while accepting a width?",
+    "challenge": "Keep 6rem tags inline and remove dismissed elements from the layout.",
+    "quiz": {
+      "statement": "To remove an element and its box from layout use display: ___.",
+      "answer": "none",
+      "distractors": [
+        "hidden",
+        "invisible"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which tags keep a width and which boxes disappear?"
+  },
+  "CSS Width, Height and Overflow": {
+    "section": "Layout and box model",
+    "icon": "arrow-expand",
+    "description": "Constrain a panel to the available space and decide what happens to content that exceeds its bounds.",
+    "syntax": "width: percentage;\nmax-width: length;\nmax-height: length;\noverflow: auto;",
+    "example": ".results {\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 36rem;\n  max-height: 14rem;\n  overflow: auto;\n}",
+    "output": "Results fill up to 36rem of width. A list taller than 14rem can scroll inside the panel.",
+    "explanation": "The maximum width caps the percentage size. The maximum height lets a short list use less room. Auto enables scrolling only where needed.",
+    "notes": "Check keyboard access to a scrollable region. Hidden overflow can make important content hard to reach.",
+    "question": "How can a short list take less room while a tall one scrolls?",
+    "challenge": "Cap results at 36rem wide and 14rem high with scrolling when necessary.",
+    "quiz": {
+      "statement": "To allow scrolling only when content overflows, set overflow: ___.",
+      "answer": "auto",
+      "distractors": [
+        "visible",
+        "clip"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "When do the results stop growing and become scrollable?"
+  },
+  "CSS Logical Properties": {
+    "section": "Layout and box model",
+    "icon": "format-horizontal-align-left",
+    "description": "Use the reading direction to choose where spacing begins and ends in multilingual layouts.",
+    "syntax": "margin-inline: start end;\npadding-block: start end;\nborder-inline-start: width style color;",
+    "example": ".notice {\n  border-inline-start: 4px solid teal;\n  padding-inline-start: 1rem;\n  margin-block: 0.5rem 1rem;\n}",
+    "output": "In horizontal writing the accent and padding appear on the left for English and on the right for Arabic.",
+    "explanation": "Inline follows text along a line. Block follows the progression of lines. The two block margins apply above and below in horizontal writing.",
+    "notes": "Set the correct dir attribute in HTML so logical spacing follows the document’s direction.",
+    "question": "How do logical properties place an accent on the reading side in both English and Arabic?",
+    "challenge": "Style a notice with a teal starting edge, matching directional padding and vertical margins.",
+    "quiz": {
+      "statement": "The logical property that sets padding at the start of the inline axis is ___.",
+      "answer": "padding-inline-start",
+      "distractors": [
+        "padding-block-end",
+        "margin-inline-start"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How does the accent edge change between left-to-right and right-to-left text?"
+  },
+  "CSS Floats and Flow Roots": {
+    "section": "Layout and box model",
+    "icon": "format-float-left",
+    "description": "Use a float to wrap paragraph lines around a small illustration. Give the containing block its own formatting context.",
+    "syntax": "float: left;\ndisplay: flow-root;",
+    "example": ".review { display: flow-root; }\n.review img {\n  float: left;\n  width: 6rem;\n  margin: 0 1rem 0.5rem 0;\n}",
+    "output": "Text wraps to the right of the image. The review remains tall enough to contain the floated image.",
+    "explanation": "A float shortens adjacent text lines. Flow-root creates a block formatting context that accounts for its internal floats when calculating automatic height.",
+    "notes": "Use clear: both on a following block when it should start below earlier floats in the same formatting context.",
+    "question": "How does flow-root help a parent contain a tall floating image?",
+    "challenge": "Wrap a review around a 6rem left image and keep the floated image inside the review.",
+    "quiz": {
+      "statement": "A block that should establish a new block formatting context can use display: ___.",
+      "answer": "flow-root",
+      "distractors": [
+        "contents",
+        "inline"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Where does the text wrap and what happens to the parent’s height?"
+  },
+  "CSS Positioning": {
+    "section": "Layout and box model",
+    "icon": "map-marker-outline",
+    "description": "Use relative positioning to establish a reference box for an absolutely positioned child.",
+    "syntax": "parent { position: relative; }\nchild { position: absolute; top: length; right: length; }",
+    "example": ".cover { position: relative; }\n.cover .label {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}",
+    "output": "The label sits inside the upper-right corner of its cover.",
+    "explanation": "The cover keeps its place in normal flow. The label leaves normal flow and uses the nearest positioning container for its offsets.",
+    "notes": "Allow enough room for long labels or enlarged text so they do not cover essential content.",
+    "question": "Which box determines the offsets of an absolutely positioned label?",
+    "challenge": "Place a label 8px inside the upper-right corner of its cover.",
+    "quiz": {
+      "statement": "With position: ___, an offset moves a box while keeping its original place in normal flow.",
+      "answer": "relative",
+      "distractors": [
+        "absolute",
+        "fixed"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which corner of the cover contains the label?"
+  },
+  "CSS Sticky and Fixed Positioning": {
+    "section": "Layout and box model",
+    "icon": "pin-outline",
+    "description": "Keep a header visible as its panel scrolls or anchor a control to the viewport.",
+    "syntax": "position: sticky;\ntop: 0;\n/* Or use position: fixed; */",
+    "example": ".catalogue { max-height: 18rem; overflow: auto; }\n.catalogue h2 {\n  position: sticky;\n  top: 0;\n  background: white;\n}\n.help { position: fixed; right: 1rem; bottom: 1rem; }",
+    "output": "The heading sticks at the top of its scrolling catalogue. Help remains near the viewport’s lower-right corner in a normal page.",
+    "explanation": "The sticky heading starts in flow and needs an inset such as top to pin along that axis. A fixed element leaves flow and ordinarily uses the viewport.",
+    "notes": "Some ancestors, including transformed elements, can create a different containing block for a fixed descendant.",
+    "question": "Why does a sticky heading need an inset such as top?",
+    "challenge": "Pin a heading inside a scrolling catalogue and fix Help near the viewport’s lower-right corner.",
+    "quiz": {
+      "statement": "To scroll normally until a top inset is reached within a scroll container use position: ___.",
+      "answer": "sticky",
+      "distractors": [
+        "static",
+        "absolute"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How does each element move as the catalogue scrolls?"
+  },
+  "CSS Stacking and z-index": {
+    "section": "Layout and box model",
+    "icon": "layers-triple-outline",
+    "description": "A stacking context groups descendants into a single unit for painting against surrounding content.",
+    "syntax": "position: relative;\nz-index: integer;",
+    "example": ".panel { position: relative; z-index: 1; }\n.panel .tip { position: absolute; z-index: 99; }\n.banner { position: relative; z-index: 2; }",
+    "output": "Where sibling panel and banner overlap, the banner covers the tip even with the tip at 99.",
+    "explanation": "The panel and banner form separate contexts at 1 and 2. The tip’s 99 affects only its order within the panel, which is painted below the banner.",
+    "notes": "Compare the nearest competing ancestor contexts first. Opacity below one and transformations can also create stacking contexts.",
+    "question": "How can a panel’s stacking context restrict the effect of a child’s z-index?",
+    "challenge": "Place a panel under a sibling banner even when a tip inside the panel has z-index 99.",
+    "quiz": {
+      "statement": "The property ordering overlapping positioned siblings in the same stacking context is ___.",
+      "answer": "z-index",
+      "distractors": [
+        "order",
+        "depth"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which element covers the other where the siblings overlap?"
   },
   "CSS Flexbox": {
     "section": "Responsive layout",
     "icon": "view-week-outline",
     "description": "Flexbox distributes items along a primary axis and aligns them on the cross axis.",
+    "syntax": "display: flex;\nflex-direction: row;\nflex-wrap: wrap;\nalign-items: center;\ngap: length;",
     "example": ".toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.75rem;\n  align-items: center;\n}\n.toolbar .help { margin-left: auto; }",
     "output": "In a left-to-right row, the Help item moves toward the right edge. Items can wrap onto another line.",
     "explanation": "Flex items are the direct children. The auto margin on Help absorbs unused horizontal space in its line.",
-    "notes": "Try flex-direction: column and watch how the main and cross axes change."
+    "notes": "Try flex-direction: column and watch how the main and cross axes change.",
+    "question": "How can an individual flex item absorb the remaining space on its line?",
+    "challenge": "Create a wrapping toolbar with centered items and push Help to the right in a left-to-right row.",
+    "quiz": {
+      "statement": "The property distributing free space along a flex container’s main axis is ___.",
+      "answer": "justify-content",
+      "distractors": [
+        "align-items",
+        "align-self"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Where does Help move in a left-to-right toolbar?"
+  },
+  "CSS Flex Sizing": {
+    "section": "Responsive layout",
+    "icon": "arrow-expand-horizontal",
+    "description": "The flex shorthand sets how an item grows, shrinks and chooses its starting size.",
+    "syntax": "flex: grow shrink basis;",
+    "example": ".row { display: flex; gap: 12px; }\n.main { flex: 2 1 0; min-width: 0; }\n.side { flex: 1 1 0; min-width: 0; }\n.row > * { overflow-wrap: anywhere; }",
+    "output": "With a 612px row and no item margins, borders or padding, the main area gets 400px and the side gets 200px.",
+    "explanation": "A 12px gap leaves 600px. The zero bases and 2 to 1 grow factors divide that space into three equal shares. A zero minimum lets the items shrink below their content sizes.",
+    "notes": "With nonzero starting sizes, grow factors divide the remaining free space, so final widths may have a different ratio.",
+    "question": "When do flex grow factors divide available width in an exact two-to-one ratio?",
+    "challenge": "Split a flex row two to one after a 12px gap and let long words wrap.",
+    "quiz": {
+      "statement": "The flex factor used to distribute positive free space is ___.",
+      "answer": "flex-grow",
+      "distractors": [
+        "flex-shrink",
+        "flex-basis"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How is a 612px row divided if the items have no margins, padding or borders?"
   },
   "CSS Grid": {
     "section": "Responsive layout",
     "icon": "view-grid-outline",
     "description": "Grid arranges items in rows and columns. Fractional tracks share the space that remains after gaps and fixed tracks.",
+    "syntax": "display: grid;\ngrid-template-columns: repeat(count, minmax(0, 1fr));\ngap: length;",
     "example": ".books {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n}",
     "output": "In a 624px content area the three columns are each 200px wide.",
     "explanation": "Two gaps take 24px. The three equal tracks split the remaining 600px. A zero minimum lets tracks shrink below the natural width of their contents.",
-    "notes": "Use overflow-wrap: anywhere on text that could otherwise spill out of a narrow track."
+    "notes": "Use overflow-wrap: anywhere on text that could otherwise spill out of a narrow track.",
+    "question": "How does a grid divide 624px among three equal tracks with two 12px gaps?",
+    "challenge": "Make three equal columns with 12px gaps and allow tracks to shrink below their content width.",
+    "quiz": {
+      "statement": "Three equal flexible grid columns can be declared with grid-template-columns: ___.",
+      "answer": "repeat(3, 1fr)",
+      "distractors": [
+        "repeat(1, 3fr)",
+        "3fr"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How wide is each column in a 624px content area?"
   },
-  "CSS Positioning": {
+  "CSS Grid Areas and Placement": {
     "section": "Responsive layout",
-    "icon": "map-marker-outline",
-    "description": "Use relative positioning to establish a reference box for an absolutely positioned child.",
-    "example": ".cover { position: relative; }\n.cover .label {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}",
-    "output": "The label sits inside the upper-right corner of its cover.",
-    "explanation": "The cover keeps its place in normal flow. The label leaves normal flow and uses the nearest positioning container for its offsets.",
-    "notes": "Allow enough room for long labels or enlarged text so they do not cover essential content."
+    "icon": "view-dashboard-outline",
+    "description": "Name parts of a grid to describe the layout visually and place direct children into those regions.",
+    "syntax": "grid-template-areas: \"a a\" \"b c\";\n/* On a child */\ngrid-area: a;",
+    "example": ".layout {\n  display: grid;\n  grid-template-columns: 12rem 1fr;\n  grid-template-areas: \"head head\" \"nav content\";\n}\n.layout > header { grid-area: head; }\n.layout > nav { grid-area: nav; }\n.layout > main { grid-area: content; }",
+    "output": "The header spans both columns. Navigation occupies the first column under it and main takes the rest.",
+    "explanation": "Repeating head across the first row gives that area both cells. Grid-area links each child to the matching name. A named area must form a rectangle.",
+    "notes": "Keep the HTML in logical reading order because visual rearrangement can leave keyboard order unchanged.",
+    "question": "How can a named grid area span two columns?",
+    "challenge": "Place a full-width header above 12rem navigation and a flexible main area using named regions.",
+    "quiz": {
+      "statement": "Assign an item to a named grid area using ___.",
+      "answer": "grid-area",
+      "distractors": [
+        "grid-gap",
+        "grid-auto-flow"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which regions span columns and where is navigation placed?"
+  },
+  "CSS Auto-fit Grids": {
+    "section": "Responsive layout",
+    "icon": "view-grid-plus-outline",
+    "description": "Let the grid choose the number of columns from its available width and a minimum useful card size.",
+    "syntax": "grid-template-columns: repeat(auto-fit, minmax(minimum, 1fr));",
+    "example": ".gallery {\n  display: grid;\n  gap: 1rem;\n  grid-template-columns:\n    repeat(auto-fit, minmax(min(100%, 14rem), 1fr));\n}",
+    "output": "A 46rem gallery with at least three cards fits three columns. A gallery narrower than 14rem uses one narrow column.",
+    "explanation": "Three 14rem tracks plus two 1rem gaps need 44rem. Auto-fit collapses unused repeated tracks. The inner min allows the minimum to shrink in very narrow containers.",
+    "notes": "Use auto-fill when empty tracks should stay reserved even with only a few items.",
+    "question": "How can a grid keep a preferred card size without overflowing a narrower container?",
+    "challenge": "Fit as many 14rem cards as possible, shrink the minimum on narrow screens and collapse empty tracks.",
+    "quiz": {
+      "statement": "The repeat keyword that collapses unoccupied repeated tracks is ___.",
+      "answer": "auto-fit",
+      "distractors": [
+        "auto-fill",
+        "auto-flow"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How many columns fit at 46rem when at least three cards are present?"
+  },
+  "CSS Aspect Ratio and Object Fit": {
+    "section": "Responsive layout",
+    "icon": "aspect-ratio",
+    "description": "Give mixed image sizes a consistent frame and control how each picture fills it.",
+    "syntax": "aspect-ratio: width / height;\nobject-fit: cover;\nobject-position: x y;",
+    "example": ".thumb {\n  width: 100%;\n  height: auto;\n  aspect-ratio: 4 / 3;\n  object-fit: cover;\n  object-position: center top;\n}",
+    "output": "A 320px-wide thumbnail has a 240px height. The picture fills its frame while favoring the top center when cropping.",
+    "explanation": "The declared ratio calculates the height from the width. Cover preserves the image proportions and crops any excess. Object-position chooses the visible portion.",
+    "notes": "Use contain for logos or diagrams where every part needs to remain visible.",
+    "question": "How does object-position influence an image cropped with cover?",
+    "challenge": "Size a fluid thumbnail to 4 by 3 and favor the top center of a cropped photo.",
+    "quiz": {
+      "statement": "To display an entire image within a fixed box without cropping or stretching, use object-fit: ___.",
+      "answer": "contain",
+      "distractors": [
+        "cover",
+        "fill"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What height does a 320px thumbnail get, and how does its picture fit?"
   },
   "CSS Media Queries": {
     "section": "Responsive layout",
     "icon": "cellphone",
     "description": "Start with styles for a narrow screen and use a media query to add columns when there is room.",
+    "syntax": "@media (min-width: breakpoint) {\n  selector { property: value; }\n}",
     "example": ".shelf {\n  display: grid;\n  gap: 1rem;\n  grid-template-columns: 1fr;\n}\n@media (min-width: 48rem) {\n  .shelf { grid-template-columns: 1fr 1fr; }\n}",
     "output": "The shelf uses one column below 48rem and two columns at or above it.",
     "explanation": "The media condition limits when the second rule applies. The gap stays the same because the later rule only changes the columns.",
-    "notes": "Choose the breakpoint where your content needs extra space."
+    "notes": "Choose the breakpoint where your content needs extra space.",
+    "question": "What happens to existing declarations that a matching media query leaves untouched?",
+    "challenge": "Switch a shelf from one column to two at 48rem while keeping the same gap.",
+    "quiz": {
+      "statement": "A media feature targeting viewports at least 700px wide is ___.",
+      "answer": "(min-width: 700px)",
+      "distractors": [
+        "(max-width: 700px)",
+        "(width: 700px)"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How many columns appear just below 48rem and at 48rem?"
+  },
+  "CSS Fluid Sizing with calc and clamp": {
+    "section": "Responsive layout",
+    "icon": "calculator",
+    "description": "Combine units with calc and keep a flexible value between readable limits with clamp.",
+    "syntax": "width: calc(percentage - length);\nfont-size: clamp(minimum, preferred, maximum);",
+    "example": ".article {\n  width: calc(100% - 2rem);\n  margin-inline: auto;\n}\n.article h1 {\n  font-size: clamp(1.5rem, 1rem + 2vw, 3rem);\n}",
+    "output": "With a 16px root size, 800px viewport and 800px parent, the article is 768px wide and the heading is 32px.",
+    "explanation": "Removing 32px leaves a 16px margin on both sides. The preferred heading size is 16px plus 16px. It stays within 24px and 48px.",
+    "notes": "Leave whitespace on both sides of plus and minus operators in CSS calculations.",
+    "question": "How does clamp constrain a viewport-dependent font size?",
+    "challenge": "Inset an article by 1rem per side and scale its heading between 1.5rem and 3rem.",
+    "quiz": {
+      "statement": "The middle argument to clamp() is the ___ value.",
+      "answer": "preferred",
+      "distractors": [
+        "minimum",
+        "maximum"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "For an 800px viewport and parent with a 16px root font, what widths and sizes result?"
+  },
+  "CSS Container Queries": {
+    "section": "Responsive layout",
+    "icon": "resize",
+    "description": "Adapt a reusable component to the room supplied by its parent even when the viewport stays the same.",
+    "syntax": "parent { container-type: inline-size; }\n@container (min-width: length) {\n  child { property: value; }\n}",
+    "example": ".slot { container-type: inline-size; }\n.book { display: grid; gap: 1rem; }\n@container (min-width: 28rem) {\n  .book { grid-template-columns: 8rem 1fr; }\n}",
+    "output": "A book stacks in a narrow slot. A slot at least 28rem wide gives it two columns.",
+    "explanation": "The slot becomes a size query container. The rule changes a descendant based on the nearest eligible container’s width.",
+    "notes": "Use a viewport media query for page-wide layout and a container query when a component may sit in different regions.",
+    "question": "Why might the same book component need different layouts in two regions of one screen?",
+    "challenge": "Show an 8rem cover column beside the text only when a book’s slot reaches 28rem.",
+    "quiz": {
+      "statement": "To query a container’s inline size use container-type: ___.",
+      "answer": "inline-size",
+      "distractors": [
+        "width",
+        "normal"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How does the layout change when the containing slot reaches 28rem?"
   },
   "CSS Custom Properties": {
     "section": "Advanced topics",
     "icon": "tune",
     "description": "Custom properties give reusable names to values and can change for one branch of a document.",
+    "syntax": ":root { --name: value; }\nselector { property: var(--name, fallback); }",
     "example": ":root { --accent: #264699; }\n.events { --accent: #853440; }\na { color: var(--accent, navy); }",
     "output": "Links inside .events use a deep red. Other links are blue.",
     "explanation": "The custom property inherits from the nearest ancestor that supplies it. The var() function reads it where the link color is computed.",
-    "notes": "The fallback applies when the property is missing or has a guaranteed-invalid value. It does not fix every invalid color."
+    "notes": "The fallback applies when the property is missing or has a guaranteed-invalid value. It does not fix every invalid color.",
+    "question": "When does the fallback passed to var() apply?",
+    "challenge": "Define a default link accent, override it in events and provide navy as a fallback.",
+    "quiz": {
+      "statement": "A CSS custom property name starts with ___.",
+      "answer": "--",
+      "distractors": [
+        "$",
+        "@"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How do links inside .events differ from other links?"
+  },
+  "CSS Specificity and Cascade Layers": {
+    "section": "Advanced topics",
+    "icon": "layers-outline",
+    "description": "Use named layers to give groups of rules a predictable priority before comparing selector specificity.",
+    "syntax": "@layer base, components;\n@layer base { selector { property: value; } }",
+    "example": "@layer defaults, components;\n@layer defaults {\n  #catalogue a { color: gray; }\n}\n@layer components {\n  .book-link { color: navy; }\n}",
+    "output": "A book-link anchor under #catalogue appears navy when these are the only color rules.",
+    "explanation": "For normal declarations in the same origin, later layers win over earlier ones. Components comes after defaults, so the id selector in defaults cannot win on specificity.",
+    "notes": "Unlayered normal rules outrank normal layered rules in the same origin. Important declarations reverse layer priority.",
+    "question": "How can a normal class rule beat a normal id rule in another cascade layer?",
+    "challenge": "Make book links navy despite a more specific gray rule in the defaults layer.",
+    "quiz": {
+      "statement": "Between otherwise matching normal author rules in the same context, the ___ rule takes precedence.",
+      "answer": "unlayered",
+      "distractors": [
+        "first explicitly layered",
+        "last explicitly layered"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What color wins on a book-link anchor under #catalogue?"
+  },
+  "CSS Relational Selectors": {
+    "section": "Advanced topics",
+    "icon": "select-group",
+    "description": "Use :has() to match an element according to its relatives. Group related selectors with :is() or :where().",
+    "syntax": ":where(A, B) { property: value; }\nparent:has(> child) { property: value; }",
+    "example": ":where(.form, .settings) label { display: block; }\nlabel:has(> input:checked) {\n  font-weight: bold;\n  color: navy;\n}",
+    "output": "Labels inside forms with the specified classes become blocks. A label containing a directly nested checked input becomes bold and navy.",
+    "explanation": "The label itself matches when its child input is checked. The selectors inside :where() add no specificity. The :is() and :has() functions take the specificity of their most specific argument.",
+    "notes": "Keep the basic control useful when the extra styling is unavailable.",
+    "question": "How can you style a label based on the state of a nested input?",
+    "challenge": "Group form and settings labels without adding class specificity and emphasize labels with checked input children.",
+    "quiz": {
+      "statement": "To match articles that contain an image, append ___ to the article selector.",
+      "answer": ":has(img)",
+      "distractors": [
+        ":is(img)",
+        ":not(img)"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which labels change when their inputs are checked?"
+  },
+  "CSS Transforms and Transitions": {
+    "section": "Advanced topics",
+    "icon": "rotate-right",
+    "description": "Transform a box without rearranging its siblings and let a transition interpolate changes over time.",
+    "syntax": "transform: translateY(length) rotate(angle);\ntransition: property duration easing;",
+    "example": "@media (prefers-reduced-motion: no-preference) {\n  .tile { transition: transform 180ms ease-out; }\n  .tile:hover, .tile:focus-visible {\n    transform: translateY(-4px) rotate(1deg);\n  }\n}",
+    "output": "An interactive tile lifts and tilts on hover or visible focus when motion is welcome. Moving away reverses the effect.",
+    "explanation": "The transform changes the painted position while reserving the original space. Defining transition on the base state smooths movement in both directions.",
+    "notes": "Name the properties to animate so unrelated changes remain immediate.",
+    "question": "Why put the transition on the base style of a tile?",
+    "challenge": "Lift and tilt a tile smoothly on hover or visible focus when motion is welcome.",
+    "quiz": {
+      "statement": "To move a box along the x axis using transform, use ___.",
+      "answer": "translateX(12px)",
+      "distractors": [
+        "rotate(12deg)",
+        "scaleX(2)"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What motion occurs as the tile is hovered or focused?"
+  },
+  "CSS Keyframe Animations": {
+    "section": "Advanced topics",
+    "icon": "animation-outline",
+    "description": "Define named stages with keyframes and attach the animation to an element for a specific duration.",
+    "syntax": "@keyframes name {\n  from { property: value; }\n  to { property: value; }\n}\nselector { animation: name duration easing; }",
+    "example": "@keyframes arrive {\n  from { opacity: 0; transform: translateY(6px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .notice { animation: arrive 220ms ease-out; }\n}",
+    "output": "A new notice fades in and moves up 6px once when motion is welcome. Otherwise it appears immediately.",
+    "explanation": "The animation moves from the starting values to the final values in 220 milliseconds. Its default iteration count is one. The unanimated notice is already visible.",
+    "notes": "Additional stages such as 50% can define a midpoint. Avoid making essential information depend on an animation finishing.",
+    "question": "How can a keyframe animation start below its final position and play only once?",
+    "challenge": "Fade in a notice while moving it up 6px over 220ms when the user welcomes motion.",
+    "quiz": {
+      "statement": "A named CSS animation sequence is defined with ___.",
+      "answer": "@keyframes",
+      "distractors": [
+        "@media",
+        "@transition"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How does the notice enter when motion is allowed?"
   },
   "CSS Focus and Motion": {
     "section": "Advanced topics",
     "icon": "eye-outline",
     "description": "Make keyboard focus easy to see and offer optional animation only when motion is welcome.",
+    "syntax": "selector:focus-visible { outline: width style color; }\n@media (prefers-reduced-motion: no-preference) {\n  /* Optional motion */\n}",
     "example": "button:focus-visible {\n  outline: 3px solid #2146a0;\n  outline-offset: 4px;\n}\n@media (prefers-reduced-motion: no-preference) {\n  button { transition: transform 160ms ease; }\n  button:hover { transform: translateY(-2px); }\n}",
     "output": "Focused buttons show an outline when the browser requests a visible indicator. The hover lift is skipped for reduced motion.",
     "explanation": "An outline does not change the size of the box. The media query encloses both the transition and the movement.",
-    "notes": "Keep each action usable without hover or animation."
+    "notes": "Keep each action usable without hover or animation.",
+    "question": "Why does an outline work as a focus indicator without changing box dimensions?",
+    "challenge": "Add an offset focus outline and enable a small hover lift only when motion is welcome.",
+    "quiz": {
+      "statement": "A media feature for users who request fewer animations is ___.",
+      "answer": "prefers-reduced-motion",
+      "distractors": [
+        "prefers-color-scheme",
+        "hover"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What changes with keyboard focus and with reduced motion enabled?"
+  },
+  "CSS Feature Queries and Print Styles": {
+    "section": "Advanced topics",
+    "icon": "printer-outline",
+    "description": "Give browsers a usable baseline, then customize presentation for a supported property or an output medium.",
+    "syntax": "@supports (property: value) { /* Rules */ }\n@media print { /* Rules */ }",
+    "example": ".results { display: block; }\n@supports (display: grid) {\n  .results { display: grid; gap: 1rem; }\n}\n@media print {\n  .results { display: block; }\n  .toolbar { display: none; }\n  .result { break-inside: avoid; }\n}",
+    "output": "Results stack by default and use a grid when supported. Print removes the toolbar and returns to block layout.",
+    "explanation": "A feature query looks for support for a declaration. The later print rules apply during printing and ask the browser to avoid breaking individual results across pages.",
+    "notes": "Review print preview with long items. A result taller than a page can still break.",
+    "question": "How does a feature query differ from a print media query?",
+    "challenge": "Use a grid when supported, then remove toolbars and avoid splitting individual results in print.",
+    "quiz": {
+      "statement": "The at-rule for checking support for a CSS declaration is ___.",
+      "answer": "@supports",
+      "distractors": [
+        "@print",
+        "@feature"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How do the default, grid-capable and print layouts differ?"
   }
 }

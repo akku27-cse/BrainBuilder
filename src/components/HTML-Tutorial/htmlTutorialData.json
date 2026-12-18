@@ -3,153 +3,1012 @@
     "section": "Basics",
     "icon": "home",
     "description": "HTML gives web content structure. Build a tiny reading list to see how the browser turns markup into a page.",
+    "syntax": "<h1>Title</h1>\n<p>Text</p>",
     "example": "<h1>Reading list</h1>\n<p>Next up: The Time Machine</p>",
     "output": "Reading list\nNext up: The Time Machine",
     "explanation": "The heading names the page. The paragraph below it contains the next book to read.",
-    "notes": "Save this as index.html and open it in a browser. The next lesson shows where these elements belong in a full document."
+    "notes": "Save this as index.html and open it in a browser. The next lesson shows where these elements belong in a full document.",
+    "question": "How do a heading and a paragraph organize a reading list?",
+    "challenge": "Create a Reading list heading with a paragraph naming The Time Machine as the next book.",
+    "quiz": {
+      "statement": "To mark the first-level heading in a reading list, use ___.",
+      "answer": "<h1>",
+      "distractors": [
+        "<p>",
+        "<head>"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What heading and paragraph does the browser render?"
   },
   "HTML Intro": {
     "section": "Basics",
     "icon": "information",
     "description": "HTML stands for HyperText Markup Language. Start a document with a doctype, a language, metadata and a body.",
+    "syntax": "<!doctype html>\n<html lang=\"en\">\n  <head><title>Title</title></head>\n  <body>Content</body>\n</html>",
     "example": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\"\n      content=\"width=device-width, initial-scale=1\">\n    <title>Book club</title>\n  </head>\n  <body>\n    <h1>Reading list</h1>\n  </body>\n</html>",
     "output": "Browser tab: Book club\nPage heading: Reading list",
     "explanation": "The doctype enables standards mode. The head describes the document, and the body holds the content people see.",
-    "notes": "Set lang to the language of the page to help screen readers pronounce its text."
+    "notes": "Set lang to the language of the page to help screen readers pronounce its text.",
+    "question": "How do the head and body divide responsibility in a document?",
+    "challenge": "Create an English document with a Book club tab title, a mobile viewport and a Reading list heading.",
+    "quiz": {
+      "statement": "HTML describes the ___ of web content.",
+      "answer": "structure",
+      "distractors": [
+        "network latency",
+        "database schema"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Compare the browser tab text with the visible heading."
+  },
+  "HTML Get Started": {
+    "section": "Basics",
+    "icon": "rocket-launch",
+    "description": "Create a folder for your book club and save a plain text file named index.html. Open that file in a browser to preview changes.",
+    "syntax": "<!-- Save this file as index.html -->\n<!doctype html>\n<html lang=\"en\">...</html>",
+    "example": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Book club</title>\n</head>\n<body>\n  <h1>Friday readers</h1>\n  <p>We meet at 6 pm.</p>\n</body>\n</html>",
+    "output": "Friday readers\nWe meet at 6 pm.",
+    "explanation": "Edit 6 pm to 7 pm, save and reload. The browser reads the updated file and displays the new time.",
+    "notes": "Check that the file ends in .html. Some editors silently add .txt.",
+    "question": "How can you preview a local HTML file after editing it?",
+    "challenge": "Build an index.html page announcing a Friday readers meeting at 6 pm.",
+    "quiz": {
+      "statement": "A conventional filename for a static home page is ___.",
+      "answer": "index.html",
+      "distractors": [
+        "style.css",
+        "app.js"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which meeting details appear when the file opens?"
   },
   "HTML Syntax": {
     "section": "Basics",
     "icon": "code-tags",
     "description": "A start tag and an end tag enclose the contents of most elements.",
+    "syntax": "<p>Text with <strong>important words</strong></p>",
     "example": "<p>Bring a <strong>signed</strong> form.</p>\n<p>Room A &amp; Room B</p>",
     "output": "Bring a signed form.\nRoom A & Room B",
     "explanation": "The strong element marks a word as important inside the paragraph. Close the inner element first. The character reference &amp; represents a literal ampersand.",
-    "notes": "Use &lt; and &gt; to show angle brackets as text."
+    "notes": "Use &lt; and &gt; to show angle brackets as text.",
+    "question": "In which order should nested HTML elements close?",
+    "challenge": "Mark signed as important inside a paragraph and show an ampersand between two room names.",
+    "quiz": {
+      "statement": "The matching end tag for <section> is ___.",
+      "answer": "</section>",
+      "distractors": [
+        "<section/>",
+        "<end section>"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which words are emphasized and what symbol connects the room names?"
   },
   "HTML Elements": {
     "section": "Basics",
     "icon": "shape-outline",
     "description": "Choose elements that express the role of the content. An article can group a heading, text and a divider.",
+    "syntax": "<article>Content</article>\n<hr>",
     "example": "<article>\n  <h2>Club news</h2>\n  <p>We have a new venue.</p>\n  <hr>\n  <p>Our next book arrives Friday.</p>\n</article>",
     "output": "An article with a heading and two paragraphs separated by a thematic break.",
     "explanation": "The article groups related information. The hr element marks a change of topic.",
-    "notes": "Void elements such as hr, br and img have no end tag."
+    "notes": "Void elements such as hr, br and img have no end tag.",
+    "question": "What does hr represent, and why does it need no closing tag?",
+    "challenge": "Create a news article with two updates separated by a thematic break.",
+    "quiz": {
+      "statement": "The void element among these is ___.",
+      "answer": "img",
+      "distractors": [
+        "div",
+        "a"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What separates the two paragraphs in the article?"
   },
   "HTML Attributes": {
     "section": "Basics",
     "icon": "tag-outline",
     "description": "Attributes add information or behavior in the opening tag.",
+    "syntax": "<element name=\"value\">Content</element>\n<button disabled>Label</button>",
     "example": "<p id=\"notice\" class=\"status urgent\">\n  Registration ends today.\n</p>\n<button type=\"button\" disabled>Booked</button>",
     "output": "Registration ends today.\nA disabled Booked button.",
     "explanation": "The id identifies this paragraph. Its class attribute assigns two reusable names. The disabled attribute prevents the button from being activated.",
-    "notes": "A boolean attribute is true when present. Remove disabled to re-enable the button."
+    "notes": "A boolean attribute is true when present. Remove disabled to re-enable the button.",
+    "question": "How can you re-enable a button that has a disabled attribute?",
+    "challenge": "Give a notice two classes and add a disabled Booked button below it.",
+    "quiz": {
+      "statement": "An attribute is written inside the element’s ___.",
+      "answer": "start tag",
+      "distractors": [
+        "end tag",
+        "text node"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Can the Booked button be activated, and what text appears above it?"
+  },
+  "HTML Comments and Entities": {
+    "section": "Basics",
+    "icon": "comment-text-outline",
+    "description": "Leave an editing reminder in the source or display characters that would otherwise start markup.",
+    "syntax": "<!-- note -->\n&lt; &gt; &amp;",
+    "example": "<!-- Confirm room with librarian -->\n<p>Use &lt;h1&gt; for A &amp; B.</p>",
+    "output": "Use <h1> for A & B.",
+    "explanation": "The browser skips the comment when displaying the page. It decodes the character references into text instead of creating a heading.",
+    "notes": "Anyone can read HTML comments in the source. Keep credentials out of them.",
+    "question": "How do you display an HTML tag as literal text?",
+    "challenge": "Show a literal h1 tag and an ampersand while keeping a room reminder out of the rendered text.",
+    "quiz": {
+      "statement": "To display a literal less-than sign, the named character reference is ___.",
+      "answer": "&lt;",
+      "distractors": [
+        "&gt;",
+        "&amp;"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which markup is shown as text and which part stays hidden?"
+  },
+  "HTML Head and Metadata": {
+    "section": "Basics",
+    "icon": "file-document-outline",
+    "description": "The head supplies a page title, character encoding and information about the page for browsers and search tools.",
+    "syntax": "<head>\n  <meta charset=\"utf-8\">\n  <title>Page title</title>\n  <meta name=\"description\" content=\"Summary\">\n</head>",
+    "example": "<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\"\n    content=\"width=device-width, initial-scale=1\">\n  <title>April schedule | Book club</title>\n  <meta name=\"description\"\n    content=\"Dates for April reading groups.\">\n  <link rel=\"icon\" href=\"book.png\">\n</head>",
+    "output": "The browser tab shows April schedule | Book club and can show the book icon if book.png exists.",
+    "explanation": "The title distinguishes open tabs. The viewport directive helps mobile browsers lay out the page at the device width. The description summarizes the content.",
+    "notes": "Place the character encoding declaration near the start of the file so the browser can decode it early.",
+    "question": "How does viewport metadata affect a mobile page?",
+    "challenge": "Set the encoding, viewport, title, summary and icon for an April schedule page.",
+    "quiz": {
+      "statement": "The element that supplies a browser tab label is ___.",
+      "answer": "title",
+      "distractors": [
+        "h1",
+        "header"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which tab title is shown and where does the metadata appear?"
+  },
+  "HTML Styles and Stylesheets": {
+    "section": "Basics",
+    "icon": "palette",
+    "description": "Connect a shared CSS file to the page or put page-specific rules in a style element.",
+    "syntax": "<link rel=\"stylesheet\" href=\"file.css\">\n<style>selector { property: value; }</style>",
+    "example": "<head>\n  <title>Loan desk</title>\n  <link rel=\"stylesheet\" href=\"club.css\">\n  <style>\n    .due { color: maroon; }\n  </style>\n</head>\n<body>\n  <p class=\"due\">Return by Friday</p>\n</body>",
+    "output": "Return by Friday appears in maroon unless another rule takes priority.",
+    "explanation": "The link loads club.css relative to the document. The embedded class rule targets every element with the due class.",
+    "notes": "Put recurring rules in the shared stylesheet to update many pages together.",
+    "question": "How can several pages share styles while one has a local override?",
+    "challenge": "Load club.css and add a page rule to make a due date maroon.",
+    "quiz": {
+      "statement": "A link to an external CSS file uses rel=\"___\".",
+      "answer": "stylesheet",
+      "distractors": [
+        "style",
+        "external-css"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What color is the reminder if no other rule overrides it?"
   },
   "HTML Headings": {
-    "section": "Content and media",
+    "section": "Text and links",
     "icon": "format-header-1",
     "description": "Heading levels h1 through h6 organize a page into sections and subsections.",
+    "syntax": "<h1>Page title</h1>\n<h2>Section title</h2>\n<h3>Subsection title</h3>",
     "example": "<h1>Book club</h1>\n<h2>Meetings</h2>\n<h3>April</h3>\n<h2>Members</h2>",
     "output": "Book club\n  Meetings\n    April\n  Members",
     "explanation": "April belongs to Meetings. Members starts a new section at the same level as Meetings.",
-    "notes": "Choose levels by structure. Use CSS to change the size of a heading."
+    "notes": "Choose levels by structure. Use CSS to change the size of a heading.",
+    "question": "How should heading levels represent a section and a subsection?",
+    "challenge": "Create a Book club outline with April under Meetings and Members beside Meetings.",
+    "quiz": {
+      "statement": "The highest-ranked HTML heading is ___.",
+      "answer": "h1",
+      "distractors": [
+        "h6",
+        "header"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which headings are siblings in the page outline?"
   },
   "HTML Paragraphs": {
-    "section": "Content and media",
+    "section": "Text and links",
     "icon": "format-paragraph",
     "description": "Use a paragraph for each distinct thought. A line break can separate lines of an address or poem.",
+    "syntax": "<p>First thought.</p>\n<p>Line one<br>Line two</p>",
     "example": "<p>Meet us at the library.</p>\n<p>City Library<br>12 Oak Lane</p>",
     "output": "Meet us at the library.\n\nCity Library\n12 Oak Lane",
     "explanation": "The second paragraph contains a line break. In ordinary text, the browser collapses runs of spaces and line breaks into one space.",
-    "notes": "Control spacing between paragraphs with CSS margins."
+    "notes": "Control spacing between paragraphs with CSS margins.",
+    "question": "When should a line break appear inside a paragraph?",
+    "challenge": "Show a meeting invitation followed by a two-line library address.",
+    "quiz": {
+      "statement": "A single line break within a postal address can use ___.",
+      "answer": "<br>",
+      "distractors": [
+        "<hr>",
+        "<p>"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which lines have paragraph spacing and which have only a line break?"
+  },
+  "HTML Text Formatting": {
+    "section": "Text and links",
+    "icon": "format-bold",
+    "description": "Mark stress, importance and highlighted passages so their purpose survives changes in visual style.",
+    "syntax": "<em>Stressed phrase</em>\n<strong>Important text</strong>\n<mark>Match</mark>",
+    "example": "<p><strong>Deadline today.</strong>\n  Please return <em>all</em> loans.</p>\n<p>Search result: The <mark>Moon</mark> Book</p>",
+    "output": "Deadline today. Please return all loans.\nSearch result: The Moon Book",
+    "explanation": "The deadline has importance, all receives stress and Moon identifies the matching term. Typical browsers use bold, italics and a highlight respectively.",
+    "notes": "Use CSS for purely visual changes. Subscripts and superscripts have dedicated sub and sup elements.",
+    "question": "How do strong, em and mark convey different meanings?",
+    "challenge": "Mark an important deadline, emphasize all and highlight Moon in a search result.",
+    "quiz": {
+      "statement": "The element that conveys strong importance is ___.",
+      "answer": "strong",
+      "distractors": [
+        "small",
+        "mark"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What words and emphasis will a reader encounter?"
+  },
+  "HTML Quotations and Citations": {
+    "section": "Text and links",
+    "icon": "format-quote-close",
+    "description": "Identify quoted material and separate the title of a cited work from its author.",
+    "syntax": "<q>Short quotation</q>\n<blockquote cite=\"source-url\">...</blockquote>\n<cite>Title</cite>",
+    "example": "<blockquote cite=\"/minutes/april\">\n  <p>The room opens at six.</p>\n</blockquote>\n<p>From <a href=\"/minutes/april\">\n  <cite>April Minutes</cite></a></p>",
+    "output": "An indented quotation followed by a link to April Minutes.",
+    "explanation": "The blockquote groups the quotation. Its cite attribute records a URL, while the cite element marks the title of the source in visible text.",
+    "notes": "Use q for a quotation inside a sentence. Browsers usually supply punctuation around it.",
+    "question": "How do the cite attribute and the cite element differ?",
+    "challenge": "Quote a meeting announcement and link the visible source title to the April minutes.",
+    "quiz": {
+      "statement": "An extended quotation can be marked up with ___.",
+      "answer": "blockquote",
+      "distractors": [
+        "cite",
+        "abbr"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "How is the cited source presented after the quote?"
+  },
+  "HTML Code and Preformatted Text": {
+    "section": "Text and links",
+    "icon": "code-braces",
+    "description": "Display a code sample with its original indentation and line breaks.",
+    "syntax": "<pre><code>Source text</code></pre>\n<kbd>Key</kbd>",
+    "example": "<p>Press <kbd>Enter</kbd> to run.</p>\n<pre><code>if (books &lt; 3) {\n  borrow();\n}</code></pre>",
+    "output": "Press Enter to run.\nif (books < 3) {\n  borrow();\n}",
+    "explanation": "The code element identifies source text, pre preserves spaces and kbd marks keyboard input. Escaping the less-than sign keeps it in the displayed sample.",
+    "notes": "Use CSS to wrap or scroll long lines on narrow screens.",
+    "question": "Why combine pre with code when showing a program?",
+    "challenge": "Display an indented conditional with a literal less-than sign and identify the Enter key.",
+    "quiz": {
+      "statement": "The element that preserves whitespace by default is ___.",
+      "answer": "pre",
+      "distractors": [
+        "span",
+        "samp"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What indentation and symbols are preserved in the code?"
+  },
+  "HTML Dates and Language": {
+    "section": "Text and links",
+    "icon": "translate",
+    "description": "Add machine-readable dates and tell readers when a phrase switches language or text direction.",
+    "syntax": "<time datetime=\"YYYY-MM-DD\">Date</time>\n<span lang=\"fr\">Texte</span>",
+    "example": "<p>Next meeting:\n  <time datetime=\"2027-04-08\">8 April 2027</time>\n</p>\n<p lang=\"fr\">Bienvenue au club.</p>\n<p>Guest: <bdi>ليلى</bdi></p>",
+    "output": "Next meeting: 8 April 2027\nBienvenue au club.\nGuest: ليلى",
+    "explanation": "The datetime attribute uses year, month and day in a predictable order. The French paragraph can be pronounced accordingly. The bdi element isolates the name from surrounding text direction.",
+    "notes": "Use dir=\"rtl\" on a block written right to left, or dir=\"auto\" when the direction depends on user text.",
+    "question": "How can a page pair a localized date with a machine-readable value?",
+    "challenge": "Show 8 April 2027, a French greeting and an isolated right-to-left guest name.",
+    "quiz": {
+      "statement": "On a time element, the machine-readable date goes in ___.",
+      "answer": "datetime",
+      "distractors": [
+        "lang",
+        "title"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Which date is visible to the reader and which words use a separate language?"
   },
   "HTML Links": {
-    "section": "Content and media",
+    "section": "Text and links",
     "icon": "link",
     "description": "An anchor with an href lets people open another page or jump to a named part of this one.",
+    "syntax": "<a href=\"path\">Link text</a>\n<a href=\"#target\">Jump</a>\n<h2 id=\"target\">Destination</h2>",
     "example": "<a href=\"books.html\">Browse books</a>\n<a href=\"#hours\">Opening hours</a>\n<h2 id=\"hours\">Opening hours</h2>",
     "output": "Two links. The second jumps to the Opening hours heading.",
     "explanation": "The browser resolves books.html relative to the page URL. A leading # points to an id within the document.",
-    "notes": "Give every destination a unique id and use link text that describes where it goes."
+    "notes": "Give every destination a unique id and use link text that describes where it goes.",
+    "question": "How does a fragment link reach a heading on the same page?",
+    "challenge": "Add a link to books.html and a second link that jumps to the Opening hours heading.",
+    "quiz": {
+      "statement": "The destination of an anchor is specified with ___.",
+      "answer": "href",
+      "distractors": [
+        "src",
+        "action"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "Where does activating the second link take you?"
   },
-  "HTML Images": {
-    "section": "Content and media",
-    "icon": "image-outline",
-    "description": "An image needs a source and a suitable text alternative. The alternative depends on the purpose of the image.",
-    "example": "<img src=\"entrance.jpg\"\n     alt=\"The entrance is beside a red mailbox\"\n     width=\"640\" height=\"480\">",
-    "output": "The entrance photo appears when entrance.jpg is available. Its alternative text conveys the landmark.",
-    "explanation": "Width and height supply an aspect ratio so the browser can reserve space while the image loads.",
-    "notes": "Use alt=\"\" for purely decorative images. If an image is the only content of a link, describe the destination."
+  "HTML File Paths and URLs": {
+    "section": "Text and links",
+    "icon": "folder-outline",
+    "description": "A relative path starts at the current document folder. A leading slash starts at the site root on a web server.",
+    "syntax": "<a href=\"../file.html\">Parent folder</a>\n<a href=\"/file.html\">Site root</a>",
+    "example": "<!-- Page URL: https://example.org/club/events/april.html -->\n<a href=\"may.html\">May</a>\n<a href=\"../index.html\">Club home</a>\n<a href=\"/help/\">Help</a>",
+    "output": "May → /club/events/may.html\nClub home → /club/index.html\nHelp → /help/",
+    "explanation": "Each ../ moves up one folder. With no base element, the current page URL is the starting point for resolving these links.",
+    "notes": "Use a full URL with scheme and host to link to another website. Check filename case when moving a site between servers.",
+    "question": "How does a parent-folder link differ from a site-root link?",
+    "challenge": "Link an April events page to May in the same folder, its parent index and the site help page.",
+    "quiz": {
+      "statement": "A relative URL that starts one folder above the current directory begins with ___.",
+      "answer": "../",
+      "distractors": [
+        "./",
+        "#"
+      ]
+    },
+    "difficulty": "easy",
+    "prediction": "What do the relative links resolve to from the example directory?"
+  },
+  "HTML Classes, IDs and Data Attributes": {
+    "section": "Page structure",
+    "icon": "tag-multiple-outline",
+    "description": "Use a class to identify related elements, an id to target one of them and data attributes to attach custom values.",
+    "syntax": "<div id=\"unique\" class=\"group\" data-key=\"value\">...</div>",
+    "example": "<article id=\"book-7\" class=\"card\" data-loan-days=\"21\">\n  <h2>North Wind</h2>\n</article>\n<article id=\"book-8\" class=\"card\" data-loan-days=\"14\">\n  <h2>East Coast</h2>\n</article>",
+    "output": "North Wind\nEast Coast",
+    "explanation": "Both books can share .card styles. A fragment link to #book-7 reaches the first. A script can read its loan period as the string \"21\" via element.dataset.loanDays.",
+    "notes": "Show important information as ordinary text too. Data attributes alone do not create a visible label.",
+    "question": "How can JavaScript read a data-loan-days value from a book card?",
+    "challenge": "Give two book cards unique ids, a common class and loan periods of 21 and 14 days.",
+    "quiz": {
+      "statement": "For several elements sharing a styling hook, reuse a ___ value.",
+      "answer": "class",
+      "distractors": [
+        "unique id",
+        "doctype"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which labels appear in the page instead of the custom data attributes?"
+  },
+  "HTML Div and Span": {
+    "section": "Page structure",
+    "icon": "view-agenda-outline",
+    "description": "Use neutral wrappers when a group or phrase needs styling and no element with a more specific meaning fits.",
+    "syntax": "<div class=\"group\">\n  <p>Text <span class=\"label\">phrase</span></p>\n</div>",
+    "example": "<div class=\"shelf\">\n  <p>Desk <span class=\"room\">A2</span></p>\n  <p>Desk <span class=\"room\">B4</span></p>\n</div>",
+    "output": "Desk A2\nDesk B4",
+    "explanation": "By default a div starts a block. A span stays in the text flow. Both room labels can share a CSS rule.",
+    "notes": "Prefer nav for navigation and button for an action so users receive the expected semantics and behavior.",
+    "question": "How can two room labels share styling while staying within paragraphs?",
+    "challenge": "Group two desk paragraphs and wrap only A2 and B4 with the room class.",
+    "quiz": {
+      "statement": "A generic inline wrapper in a paragraph is ___.",
+      "answer": "span",
+      "distractors": [
+        "div",
+        "article"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which desk identifiers appear when the wrappers are rendered?"
   },
   "HTML Lists": {
     "section": "Page structure",
     "icon": "format-list-bulleted",
     "description": "Use ul for a collection and ol for steps whose sequence matters.",
+    "syntax": "<ul><li>Item</li></ul>\n<ol><li>First step</li></ol>",
     "example": "<ul>\n  <li>Pen</li>\n  <li>Notebook</li>\n</ul>\n<ol>\n  <li>Read the chapter.</li>\n  <li>Write a summary.</li>\n</ol>",
     "output": "• Pen\n• Notebook\n\n1. Read the chapter.\n2. Write a summary.",
     "explanation": "Each li creates one item. The browser supplies bullets or numbers and exposes the list structure to assistive technology.",
-    "notes": "Nest a sublist inside the li it belongs to."
+    "notes": "Nest a sublist inside the li it belongs to.",
+    "question": "Where should a nested list go inside an existing list?",
+    "challenge": "Show supplies as a bulleted list and two reading tasks as numbered steps.",
+    "quiz": {
+      "statement": "A numbered sequence of steps is best represented by ___.",
+      "answer": "ol",
+      "distractors": [
+        "ul",
+        "dl"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which items receive bullets and which are numbered?"
+  },
+  "HTML Description Lists": {
+    "section": "Page structure",
+    "icon": "format-list-bulleted",
+    "description": "Pair terms with definitions or display names and values in a compact list.",
+    "syntax": "<dl>\n  <dt>Term</dt>\n  <dd>Definition</dd>\n</dl>",
+    "example": "<dl>\n  <dt>Genre</dt><dd>Mystery</dd>\n  <dt>Authors</dt>\n  <dd>J. Lee</dd><dd>A. Patel</dd>\n</dl>",
+    "output": "Genre\n  Mystery\nAuthors\n  J. Lee\n  A. Patel",
+    "explanation": "A dt starts a term. The dd entries after it supply the associated descriptions. Authors has two values.",
+    "notes": "Choose an ordered list for steps and a description list for name and value pairs.",
+    "question": "How can one term have two descriptions in a description list?",
+    "challenge": "Pair a book genre with Mystery and list two authors for the same book.",
+    "quiz": {
+      "statement": "Inside a description list, the explanation of a term goes inside ___.",
+      "answer": "dd",
+      "distractors": [
+        "dt",
+        "li"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which term is associated with more than one description?"
   },
   "HTML Tables": {
     "section": "Page structure",
     "icon": "table",
     "description": "Use a table when row and column headings explain the meaning of each value.",
+    "syntax": "<table>\n  <caption>Title</caption>\n  <tr><th scope=\"col\">Column</th></tr>\n  <tr><td>Value</td></tr>\n</table>",
     "example": "<table>\n  <caption>Books borrowed</caption>\n  <thead>\n    <tr><th scope=\"col\">Month</th><th scope=\"col\">Books</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">April</th><td>18</td></tr>\n  </tbody>\n</table>",
     "output": "Books borrowed\nMonth   Books\nApril   18",
     "explanation": "A tr groups cells into a row. The th cells identify the column and row for the data cell containing 18.",
-    "notes": "Use CSS Grid or Flexbox for page layout."
+    "notes": "Use CSS Grid or Flexbox for page layout.",
+    "question": "How can a data cell be associated with row and column headings?",
+    "challenge": "Build a captioned borrowing table with April as a row header and 18 under Books.",
+    "quiz": {
+      "statement": "A cell that labels a column uses th with scope=\"___\".",
+      "answer": "col",
+      "distractors": [
+        "row",
+        "cell"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What caption and row of borrowing data appear?"
+  },
+  "HTML Table Spans": {
+    "section": "Page structure",
+    "icon": "table-merge-cells",
+    "description": "A table cell can occupy several rows or columns when a heading or value applies to multiple positions.",
+    "syntax": "<th colspan=\"2\">Group</th>\n<td rowspan=\"2\">Value</td>",
+    "example": "<table>\n  <caption>Desk shifts</caption>\n  <tr><th scope=\"col\">Desk</th>\n      <th scope=\"col\">Day</th></tr>\n  <tr><td rowspan=\"2\">A</td><td>Mon</td></tr>\n  <tr><td>Tue</td></tr>\n  <tr><td colspan=\"2\">Closed Wednesday</td></tr>\n</table>",
+    "output": "Desk  Day\nA     Mon\n      Tue\nClosed Wednesday",
+    "explanation": "The A cell continues into the Tuesday row, so that row needs only one new cell. The closure notice fills both columns.",
+    "notes": "Favor simple headers. For complex relationships, link data cells to the ids of their headers with the headers attribute.",
+    "question": "Why does the next row need fewer cells after a rowspan of two?",
+    "challenge": "Let desk A span Monday and Tuesday and make a Wednesday closure span both columns.",
+    "quiz": {
+      "statement": "To extend a header across two columns, use ___.",
+      "answer": "colspan=\"2\"",
+      "distractors": [
+        "rowspan=\"2\"",
+        "span=\"2\""
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which cell covers both days and which entry spans the table width?"
   },
   "HTML Landmarks": {
     "section": "Page structure",
     "icon": "map-marker-outline",
     "description": "Landmarks help readers find navigation, primary content and supporting information.",
+    "syntax": "<header>...</header>\n<nav>...</nav>\n<main>...</main>\n<footer>...</footer>",
     "example": "<header>\n  <nav aria-label=\"Books\">\n    <a href=\"#new\">New arrivals</a>\n  </nav>\n</header>\n<main>\n  <h1>Catalogue</h1>\n  <h2 id=\"new\">New arrivals</h2>\n</main>\n<footer>City Library</footer>",
     "output": "A navigation link, the catalogue and a footer.",
     "explanation": "The main element marks the central content. The page header and footer provide surrounding context.",
-    "notes": "Use one visible main element. Distinguish multiple navigation areas with meaningful labels."
+    "notes": "Use one visible main element. Distinguish multiple navigation areas with meaningful labels.",
+    "question": "How can readers distinguish multiple navigation regions?",
+    "challenge": "Build a catalogue with labeled navigation, main content and a library footer.",
+    "quiz": {
+      "statement": "A group of primary navigation links belongs in ___.",
+      "answer": "nav",
+      "distractors": [
+        "main-only",
+        "address"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "In what order do the navigation, main content and footer occur?"
+  },
+  "HTML Articles, Sections and Asides": {
+    "section": "Page structure",
+    "icon": "newspaper-variant-outline",
+    "description": "Group a page by topic, identify entries that can stand alone and set aside related material.",
+    "syntax": "<section>\n  <h2>Topic</h2>\n  <article>...</article>\n</section>\n<aside>Related content</aside>",
+    "example": "<section>\n  <h2>Reviews</h2>\n  <article>\n    <h3>Night Train</h3>\n    <p>A fast mystery with a gentle ending.</p>\n  </article>\n</section>\n<aside><h2>More by this author</h2>\n  <a href=\"dawn.html\">Dawn</a>\n</aside>",
+    "output": "Reviews\n  Night Train\n  A fast mystery with a gentle ending.\nMore by this author\n  Dawn",
+    "explanation": "Reviews groups related posts. The Night Train review could appear on its own, and the aside adds a related reading suggestion.",
+    "notes": "Use headings that describe each section so a reader can navigate by scanning the heading list.",
+    "question": "When should a review be an article within a section, and where should related links go?",
+    "challenge": "Mark up a Reviews section containing a Night Train review and a related author link.",
+    "quiz": {
+      "statement": "A self-contained news story suitable for syndication is an ___.",
+      "answer": "article",
+      "distractors": [
+        "aside",
+        "footer"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "How is the review grouped with its surrounding page content?"
+  },
+  "HTML Images": {
+    "section": "Images and media",
+    "icon": "image-outline",
+    "description": "An image needs a source and a suitable text alternative. The alternative depends on the purpose of the image.",
+    "syntax": "<img src=\"path\" alt=\"Description\" width=\"640\" height=\"480\">",
+    "example": "<img src=\"entrance.jpg\"\n     alt=\"The entrance is beside a red mailbox\"\n     width=\"640\" height=\"480\">",
+    "output": "The entrance photo appears when entrance.jpg is available. Its alternative text conveys the landmark.",
+    "explanation": "Width and height supply an aspect ratio so the browser can reserve space while the image loads.",
+    "notes": "Use alt=\"\" for purely decorative images. If an image is the only content of a link, describe the destination.",
+    "question": "How do image dimensions reduce layout movement during loading?",
+    "challenge": "Show a 640 by 480 entrance photo with text that identifies the red mailbox.",
+    "quiz": {
+      "statement": "An image that is purely decorative should usually have ___.",
+      "answer": "alt=\"\"",
+      "distractors": [
+        "alt=\"picture\"",
+        "no alt attribute"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What happens when entrance.jpg loads and what if it is unavailable?"
+  },
+  "HTML Figures and Captions": {
+    "section": "Images and media",
+    "icon": "image-text",
+    "description": "Group a self-contained illustration, code listing or diagram with its visible caption.",
+    "syntax": "<figure>\n  <img src=\"path\" alt=\"Description\">\n  <figcaption>Caption</figcaption>\n</figure>",
+    "example": "<figure>\n  <img src=\"shelf.jpg\" alt=\"Blue labels mark history books\">\n  <figcaption>Reference area, second floor</figcaption>\n</figure>",
+    "output": "A shelf image with the caption “Reference area, second floor”.",
+    "explanation": "The caption gives everyone location context. The alternative text describes the visual clue needed to find the history books.",
+    "notes": "Make figcaption the first or last child of figure and avoid repeating the same sentence in alt and the caption.",
+    "question": "What different information can a figure caption and an image alternative convey?",
+    "challenge": "Caption a shelf photo with its location and describe its blue labels for nonvisual readers.",
+    "quiz": {
+      "statement": "Inside figure, the dedicated caption element is ___.",
+      "answer": "figcaption",
+      "distractors": [
+        "caption",
+        "legend"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What caption is associated with the shelf image?"
+  },
+  "HTML Responsive Images": {
+    "section": "Images and media",
+    "icon": "image-multiple-outline",
+    "description": "Provide multiple image sources so the browser can choose a composition that fits the available space.",
+    "syntax": "<picture>\n  <source media=\"(min-width: 48rem)\" srcset=\"wide.jpg\">\n  <img src=\"small.jpg\" alt=\"Description\">\n</picture>",
+    "example": "<picture>\n  <source media=\"(min-width: 48rem)\"\n          srcset=\"library-wide.jpg\">\n  <img src=\"library-close.jpg\"\n       alt=\"Readers gathered around a table\">\n</picture>",
+    "output": "At 48rem or wider the browser selects the wide image. Smaller screens get the close view.",
+    "explanation": "The browser evaluates source elements in order. The img supplies the default source and the text alternative for the picture.",
+    "notes": "Use width descriptors and sizes on img when the same composition is available at multiple resolutions.",
+    "question": "Which element supplies the fallback and alternative text inside picture?",
+    "challenge": "Use a wide library photo from 48rem up and a close view below that width.",
+    "quiz": {
+      "statement": "A list of image candidates with width descriptors goes in ___.",
+      "answer": "srcset",
+      "distractors": [
+        "sizes",
+        "alt"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which source is selected above and below 48rem?"
+  },
+  "HTML Audio": {
+    "section": "Images and media",
+    "icon": "volume-high",
+    "description": "Embed an audio recording with playback controls and provide a text version.",
+    "syntax": "<audio controls src=\"recording.mp3\"></audio>",
+    "example": "<audio controls preload=\"metadata\">\n  <source src=\"review.ogg\" type=\"audio/ogg\">\n  <source src=\"review.mp3\" type=\"audio/mpeg\">\n</audio>\n<a href=\"review.html\">Read the transcript</a>",
+    "output": "An audio player followed by a transcript link.",
+    "explanation": "The browser can choose the first source it supports. The controls attribute adds play and pause actions. The transcript link stays available even if playback fails.",
+    "notes": "The preload attribute is a hint about initial fetching. Let people choose when to play sound.",
+    "question": "How can an audio player offer more than one format and a text alternative?",
+    "challenge": "Offer Ogg and MP3 versions of a review with native controls and a transcript link.",
+    "quiz": {
+      "statement": "The boolean attribute that exposes native audio playback controls is ___.",
+      "answer": "controls",
+      "distractors": [
+        "loop",
+        "autoplay"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What controls and alternative content can a listener access?"
+  },
+  "HTML Video and Captions": {
+    "section": "Images and media",
+    "icon": "video-outline",
+    "description": "Add a video player with a preview image and timed captions for speech and other important sounds.",
+    "syntax": "<video controls src=\"video.mp4\">\n  <track kind=\"captions\" src=\"captions.vtt\" srclang=\"en\">\n</video>",
+    "example": "<video controls width=\"320\" poster=\"tour.jpg\">\n  <source src=\"tour.mp4\" type=\"video/mp4\">\n  <track kind=\"captions\" src=\"tour-en.vtt\"\n         srclang=\"en\" label=\"English\" default>\n</video>",
+    "output": "A video player with a tour preview and an English caption option when the files are available.",
+    "explanation": "The poster supplies the initial image. A WebVTT file contains text cues with start and end times. The track label identifies the option in the player.",
+    "notes": "Use captions for dialogue and sounds, and add a transcript or audio description for important visual information.",
+    "question": "How does a WebVTT file supply timed text for a video?",
+    "challenge": "Embed a 320-pixel library tour player with a poster and default English captions.",
+    "quiz": {
+      "statement": "To identify a timed text track as closed captions, set kind=\"___\".",
+      "answer": "captions",
+      "distractors": [
+        "chapters",
+        "metadata"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What appears before playback and which timed text is available?"
+  },
+  "HTML Iframes": {
+    "section": "Images and media",
+    "icon": "application-outline",
+    "description": "An iframe embeds a separate document with its own browsing context.",
+    "syntax": "<iframe src=\"page.html\" title=\"Purpose\"></iframe>",
+    "example": "<iframe src=\"map.html\" title=\"Library floor map\"\n        sandbox loading=\"lazy\"></iframe>\n<a href=\"map.html\">Open floor map</a>",
+    "output": "An embedded map with a separate link to its page.",
+    "explanation": "The title tells screen reader users what the frame contains. An empty sandbox enables restrictions, including blocking scripts in the frame. Lazy loading can delay an offscreen request.",
+    "notes": "Grant only the sandbox capabilities an embed needs. The destination may also forbid embedding.",
+    "question": "What happens when an iframe has a sandbox attribute with no permissions?",
+    "challenge": "Embed a named, sandboxed floor map that loads lazily and provide a direct link.",
+    "quiz": {
+      "statement": "The element for embedding a separate browsing context is ___.",
+      "answer": "iframe",
+      "distractors": [
+        "canvas",
+        "picture"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What is embedded and what opens separately?"
+  },
+  "HTML SVG Graphics": {
+    "section": "Images and media",
+    "icon": "vector-circle",
+    "description": "Inline SVG draws shapes in a coordinate system that scales with the displayed image.",
+    "syntax": "<svg viewBox=\"0 0 100 100\">\n  <circle cx=\"50\" cy=\"50\" r=\"40\" />\n</svg>",
+    "example": "<svg role=\"img\" aria-labelledby=\"dot-title\"\n     width=\"48\" height=\"48\" viewBox=\"0 0 24 24\">\n  <title id=\"dot-title\">Available</title>\n  <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"green\" />\n</svg>\n<span>Available</span>",
+    "output": "A green circle 36 pixels across in a 48-pixel square, followed by Available.",
+    "explanation": "The viewBox maps 24 coordinate units to 48 CSS pixels on each axis. The radius of 9 becomes 18 pixels. The title gives the graphic an accessible name.",
+    "notes": "If nearby text already conveys the entire meaning, hide a purely decorative SVG from assistive technology with aria-hidden=\"true\".",
+    "question": "How does a viewBox change the displayed size of a circle?",
+    "challenge": "Draw a green circle of radius 9 in a 24-unit viewBox scaled to 48 pixels and label its meaning.",
+    "quiz": {
+      "statement": "On an SVG circle the radius attribute is ___.",
+      "answer": "r",
+      "distractors": [
+        "cx",
+        "d"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What size and color is the drawn circle?"
+  },
+  "HTML Canvas": {
+    "section": "Images and media",
+    "icon": "draw",
+    "description": "Use a canvas and JavaScript to draw pixels for custom charts or sketches.",
+    "syntax": "<canvas id=\"chart\" width=\"200\" height=\"100\"></canvas>\n<script>\n  const ctx = document.getElementById(\"chart\").getContext(\"2d\");\n</script>",
+    "example": "<canvas id=\"loans\" width=\"200\" height=\"32\" aria-hidden=\"true\"></canvas>\n<p>Loans today: 15 of 20</p>\n<script>\n  const chart = document.getElementById(\"loans\");\n  const ctx = chart.getContext(\"2d\");\n  ctx.fillStyle = \"teal\";\n  ctx.fillRect(0, 0, 200 * 15 / 20, 32);\n</script>",
+    "output": "A teal bar fills 150 of 200 pixels. The paragraph reads “Loans today: 15 of 20”.",
+    "explanation": "Drawing starts at the top left. The last two fillRect arguments give the rectangle width and height. The paragraph conveys the same data without depending on the drawing.",
+    "notes": "Set the drawing buffer size with the width and height attributes. CSS alone can stretch the resulting bitmap.",
+    "question": "How do the last two arguments of fillRect size a canvas bar?",
+    "challenge": "Draw a teal bar representing 15 of 20 loans and include the same values as text.",
+    "quiz": {
+      "statement": "A canvas method for obtaining a 2D drawing context is ___.",
+      "answer": "getContext",
+      "distractors": [
+        "fillRect",
+        "drawImage"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How much of the canvas does the bar fill?"
   },
   "HTML Forms": {
     "section": "Forms",
     "icon": "form-textbox",
     "description": "A form gathers values from controls and submits them as named fields.",
+    "syntax": "<form action=\"/path\" method=\"get\">\n  <label for=\"field\">Label</label>\n  <input id=\"field\" name=\"key\">\n  <button type=\"submit\">Send</button>\n</form>",
     "example": "<form action=\"/books\" method=\"get\">\n  <label for=\"query\">Book title</label>\n  <input id=\"query\" name=\"title\" type=\"search\">\n  <button type=\"submit\">Search</button>\n</form>",
     "output": "Entering Dune and submitting requests /books?title=Dune.",
     "explanation": "The label points to the input id. The name determines the parameter sent to the server. GET puts the field in the URL.",
-    "notes": "The action needs a matching server endpoint to return results."
+    "notes": "The action needs a matching server endpoint to return results.",
+    "question": "How does GET send the value from a named search control?",
+    "challenge": "Build a labeled book search that sends a title parameter to /books.",
+    "quiz": {
+      "statement": "For an explicit label, the for attribute matches the input’s ___.",
+      "answer": "id",
+      "distractors": [
+        "name",
+        "placeholder"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What URL is requested when you submit the title Dune?"
+  },
+  "HTML Input Types and Autocomplete": {
+    "section": "Forms",
+    "icon": "form-textbox",
+    "description": "Choose an input type for the kind of data requested and an autocomplete token for its purpose.",
+    "syntax": "<input type=\"email\" name=\"contact\" autocomplete=\"email\">",
+    "example": "<label>Phone\n  <input type=\"tel\" name=\"phone\" autocomplete=\"tel\">\n</label>\n<label>Copies\n  <input type=\"number\" name=\"copies\" min=\"1\" max=\"5\" value=\"1\">\n</label>",
+    "output": "A phone field and a numeric field initially showing 1.",
+    "explanation": "A phone value can contain a plus sign or leading zero. A tel field can request a phone keypad. Copies is a measurable count, so number supports bounds and stepping.",
+    "notes": "Use a text input with inputmode=\"numeric\" for digit-only identifiers when arithmetic and stepping make no sense.",
+    "question": "Why use a telephone field for a phone number and a number field for a count?",
+    "challenge": "Ask for a phone number with autocomplete and one to five copies, starting at one.",
+    "quiz": {
+      "statement": "To request native email format validation choose type=\"___\".",
+      "answer": "email",
+      "distractors": [
+        "text",
+        "url"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What values and controls appear when the form first loads?"
+  },
+  "HTML Radio Buttons and Checkboxes": {
+    "section": "Forms",
+    "icon": "radiobox-marked",
+    "description": "Group related choices under a shared question and decide whether a person can select several answers.",
+    "syntax": "<fieldset>\n  <legend>Question</legend>\n  <label><input type=\"radio\" name=\"group\" value=\"a\"> A</label>\n</fieldset>",
+    "example": "<fieldset>\n  <legend>Meeting</legend>\n  <label><input type=\"radio\" name=\"day\" value=\"sat\" checked> Saturday</label>\n  <label><input type=\"radio\" name=\"day\" value=\"sun\"> Sunday</label>\n</fieldset>\n<label><input type=\"checkbox\" name=\"reminder\" value=\"yes\"> Send reminder</label>",
+    "output": "Saturday starts selected. Choosing Sunday clears Saturday. The reminder toggles independently.",
+    "explanation": "The radios share a name and form owner, so only one can be checked at a time. A checkbox can change without affecting the group. Unchecked boxes contribute no value on submission.",
+    "notes": "A legend names the whole group while each label names an individual choice.",
+    "question": "What makes a group of radio buttons mutually exclusive?",
+    "challenge": "Offer Saturday or Sunday with Saturday selected initially, plus an independent reminder checkbox.",
+    "quiz": {
+      "statement": "Radio buttons in one form are grouped by the same ___.",
+      "answer": "name",
+      "distractors": [
+        "id",
+        "value"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What happens to Saturday when Sunday is selected?"
+  },
+  "HTML Select and Textarea": {
+    "section": "Forms",
+    "icon": "form-dropdown",
+    "description": "Use select for a known set of choices and textarea for free-form text that may span several lines.",
+    "syntax": "<select name=\"field\"><option value=\"key\">Label</option></select>\n<textarea name=\"message\" rows=\"3\"></textarea>",
+    "example": "<label>Branch\n  <select name=\"branch\">\n    <option value=\"n\">North</option>\n    <option value=\"s\" selected>South</option>\n  </select>\n</label>\n<label>Request\n  <textarea name=\"request\" rows=\"3\">Large print</textarea>\n</label>",
+    "output": "South is selected and the request contains Large print.",
+    "explanation": "The selected option contributes s as its value. The initial text for a textarea goes between its opening and closing tags.",
+    "notes": "When multiple selection is allowed, a select can submit repeated values under the same field name.",
+    "question": "How do you specify initial values for a select and a textarea?",
+    "challenge": "Offer two branches with South selected and prefill a multiline request with Large print.",
+    "quiz": {
+      "statement": "A multiline plain text field uses the ___ element.",
+      "answer": "textarea",
+      "distractors": [
+        "select",
+        "input"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "Which option and request text are present before editing?"
   },
   "HTML Form Validation": {
     "section": "Forms",
     "icon": "check-circle-outline",
     "description": "Built-in validation can catch missing or malformed fields before submission.",
+    "syntax": "<input type=\"email\" name=\"contact\" required>\n<input type=\"number\" name=\"count\" min=\"1\" max=\"5\">",
     "example": "<form action=\"/join\" method=\"post\">\n  <label for=\"email\">Email (required)</label>\n  <input id=\"email\" name=\"email\"\n         type=\"email\" required>\n  <button type=\"submit\">Join</button>\n</form>",
     "output": "The browser blocks a blank field or a value such as “reader” when the form is submitted.",
     "explanation": "The required attribute checks that a value exists. The email input checks its format. Neither verifies that the mailbox exists.",
-    "notes": "Validate submitted data on the server as well."
+    "notes": "Validate submitted data on the server as well.",
+    "question": "What can a required email field verify about a submission?",
+    "challenge": "Build a POST form that blocks blank or malformed email addresses before joining.",
+    "quiz": {
+      "statement": "An input that must have a value before submission can use ___.",
+      "answer": "required",
+      "distractors": [
+        "readonly",
+        "autofocus"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What happens when the user submits a blank or malformed value?"
   },
-  "HTML Responsive Images": {
-    "section": "Advanced topics",
-    "icon": "image-multiple-outline",
-    "description": "Provide multiple image sources so the browser can choose a composition that fits the available space.",
-    "example": "<picture>\n  <source media=\"(min-width: 48rem)\"\n          srcset=\"library-wide.jpg\">\n  <img src=\"library-close.jpg\"\n       alt=\"Readers gathered around a table\">\n</picture>",
-    "output": "At 48rem or wider the browser selects the wide image. Smaller screens get the close view.",
-    "explanation": "The browser evaluates source elements in order. The img supplies the default source and the text alternative for the picture.",
-    "notes": "Use width descriptors and sizes on img when the same composition is available at multiple resolutions."
+  "HTML Form Submission and File Uploads": {
+    "section": "Forms",
+    "icon": "upload-outline",
+    "description": "Form submission combines the target URL, method and encoding with values from the form controls.",
+    "syntax": "<form method=\"post\" enctype=\"multipart/form-data\">\n  <input type=\"file\" name=\"document\">\n</form>",
+    "example": "<form action=\"/reviews\" method=\"post\"\n      enctype=\"multipart/form-data\">\n  <label>Review PDF\n    <input type=\"file\" name=\"review\" accept=\".pdf\" required>\n  </label>\n  <button type=\"submit\">Upload</button>\n</form>",
+    "output": "Selecting a file and pressing Upload sends a POST request to /reviews with a part named review.",
+    "explanation": "Multipart encoding carries file data alongside ordinary fields. The accept attribute guides the picker and cannot guarantee the file contents.",
+    "notes": "The server must handle the upload and check its size, type and contents. Use HTTPS for data in transit.",
+    "question": "Why does a file upload need multipart encoding and a server-side check?",
+    "challenge": "Send a required PDF review to /reviews as a file in a POST form.",
+    "quiz": {
+      "statement": "A POST form uploading file contents uses the encoding ___.",
+      "answer": "multipart/form-data",
+      "distractors": [
+        "text/plain",
+        "application/x-www-form-urlencoded"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "How is the file sent after you select it and press Upload?"
+  },
+  "HTML Progress and Meter": {
+    "section": "Forms",
+    "icon": "progress-check",
+    "description": "Show the completion of a task with progress, or display a measurement within a known range with meter.",
+    "syntax": "<progress value=\"3\" max=\"5\"></progress>\n<meter min=\"0\" max=\"10\" value=\"7\"></meter>",
+    "example": "<label>Reading progress\n  <progress max=\"200\" value=\"50\">25%</progress>\n</label>\n<label>Shelf capacity\n  <meter min=\"0\" max=\"10\" value=\"8\">8 of 10</meter>\n</label>",
+    "output": "A progress indicator at 25% and a capacity gauge at 80%.",
+    "explanation": "Reading has a completion target of 200 pages. Shelf capacity describes a current measurement. The labels state what each indicator means.",
+    "notes": "Omit the value attribute from progress to indicate ongoing work with unknown completion.",
+    "question": "When is a meter more appropriate than a progress indicator?",
+    "challenge": "Show 50 of 200 pages read and 8 of 10 shelf slots occupied.",
+    "quiz": {
+      "statement": "For the completion of a running download choose the ___ element.",
+      "answer": "progress",
+      "distractors": [
+        "meter",
+        "output"
+      ]
+    },
+    "difficulty": "medium",
+    "prediction": "What percentage does each indicator represent?"
   },
   "HTML Interactive Details": {
     "section": "Advanced topics",
     "icon": "chevron-down",
     "description": "Add a disclosure control with details and summary. It works with a keyboard and requires no script.",
+    "syntax": "<details>\n  <summary>Question</summary>\n  <p>Answer</p>\n</details>",
     "example": "<details>\n  <summary>How long is a loan?</summary>\n  <p>Three weeks.</p>\n</details>",
     "output": "The question is visible. Activating it reveals or hides “Three weeks.”",
     "explanation": "The first summary labels the disclosure. The browser tracks whether the content is open.",
-    "notes": "Add the open attribute to start expanded."
+    "notes": "Add the open attribute to start expanded.",
+    "question": "How can a disclosure start expanded without JavaScript?",
+    "challenge": "Make the loan duration a collapsible answer that starts hidden.",
+    "quiz": {
+      "statement": "The built-in label that toggles a details element is ___.",
+      "answer": "summary",
+      "distractors": [
+        "legend",
+        "caption"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which content is visible initially and what changes on activation?"
+  },
+  "HTML Accessible Names and Keyboard Use": {
+    "section": "Advanced topics",
+    "icon": "keyboard-outline",
+    "description": "Start with native buttons and links so their roles and keyboard interactions work immediately. Provide a name for any action shown only as an icon.",
+    "syntax": "<button type=\"button\" aria-label=\"Action\">Icon</button>",
+    "example": "<button type=\"button\" aria-label=\"Close preview\">\n  <span aria-hidden=\"true\">×</span>\n</button>\n<a href=\"catalogue.html\">Browse catalogue</a>",
+    "output": "A × button named Close preview and a link named Browse catalogue.",
+    "explanation": "The button can receive focus and activate with Space or Enter. Its aria-label supplies the name. The symbol is decorative. The anchor receives its name from visible text and opens a destination.",
+    "notes": "Prefer visible text when possible. Add a click handler for the close action and keep focus indicators visible.",
+    "question": "How can an icon-only button expose a useful name to screen readers?",
+    "challenge": "Create a keyboard-friendly × button named Close preview and a catalogue link.",
+    "quiz": {
+      "statement": "A native control with keyboard activation for an action is ___.",
+      "answer": "button",
+      "distractors": [
+        "span",
+        "div"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which names are announced for the two controls?"
   },
   "HTML Script Loading": {
     "section": "Advanced topics",
     "icon": "script-text-outline",
     "description": "Use defer on external classic scripts that need access to the parsed page.",
+    "syntax": "<script defer src=\"first.js\"></script>\n<script defer src=\"second.js\"></script>",
     "example": "<script defer src=\"catalogue.js\"></script>\n<script defer src=\"filters.js\"></script>",
     "output": "catalogue.js executes before filters.js after the document has been parsed.",
     "explanation": "The browser can download both scripts as it parses the HTML. Deferred classic scripts keep their document order and run before DOMContentLoaded.",
-    "notes": "Use async for independent scripts that can run as soon as they finish downloading."
+    "notes": "Use async for independent scripts that can run as soon as they finish downloading.",
+    "question": "How can two external classic scripts run in order after HTML parsing?",
+    "challenge": "Load catalogue.js before filters.js while letting HTML parsing continue.",
+    "quiz": {
+      "statement": "An external classic script that should execute in document order after parsing can use ___.",
+      "answer": "defer",
+      "distractors": [
+        "async",
+        "preload"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "Which script executes first, and when does it run?"
+  },
+  "HTML Modal Dialogs": {
+    "section": "Advanced topics",
+    "icon": "message-outline",
+    "description": "Keep a brief decision or notice inside a dialog that temporarily blocks interaction with the rest of the page.",
+    "syntax": "<dialog id=\"popup\">Content</dialog>\n<script>document.getElementById(\"popup\").showModal();</script>",
+    "example": "<button id=\"help\" type=\"button\">Loan terms</button>\n<dialog id=\"terms\" aria-labelledby=\"terms-title\">\n  <h2 id=\"terms-title\">Loan terms</h2>\n  <p>Return within 21 days.</p>\n  <form method=\"dialog\"><button>Close</button></form>\n</dialog>\n<script>\n  const terms = document.getElementById(\"terms\");\n  document.getElementById(\"help\").addEventListener(\"click\", () => {\n    terms.showModal();\n  });\n</script>",
+    "output": "Activating Loan terms opens a modal notice. Close dismisses it.",
+    "explanation": "The showModal method opens the dialog and makes the rest of the document inert. A form with method=\"dialog\" closes the dialog without sending a network request.",
+    "notes": "Use a heading to name the dialog and provide a visible close action that works from the keyboard.",
+    "question": "How can a dialog close without sending a request to a server?",
+    "challenge": "Open a named Loan terms modal from a button and provide a Close action.",
+    "quiz": {
+      "statement": "The dialog method that opens a modal is ___.",
+      "answer": "showModal()",
+      "distractors": [
+        "show()",
+        "open()"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What happens when Loan terms is activated and then closed?"
+  },
+  "HTML Templates and the DOM": {
+    "section": "Advanced topics",
+    "icon": "content-copy",
+    "description": "A template holds markup that a script can copy into the visible document when data becomes available.",
+    "syntax": "<template id=\"row\"><li></li></template>\n<script>\n  const copy = document.getElementById(\"row\").content.cloneNode(true);\n</script>",
+    "example": "<ul id=\"books\"></ul>\n<template id=\"entry\"><li></li></template>\n<script>\n  const list = document.getElementById(\"books\");\n  const entry = document.getElementById(\"entry\");\n  for (const title of [\"Dune\", \"Emma\"]) {\n    const copy = entry.content.cloneNode(true);\n    copy.querySelector(\"li\").textContent = title;\n    list.append(copy);\n  }\n</script>",
+    "output": "• Dune\n• Emma",
+    "explanation": "The template content stays out of the rendered page until appended. A deep clone copies the li for each book. The textContent assignment inserts a title as text.",
+    "notes": "Avoid fixed ids inside templates that will appear more than once.",
+    "question": "Why clone a template deeply for every item in a list?",
+    "challenge": "Use one reusable list item template to show Dune and Emma from a JavaScript array.",
+    "quiz": {
+      "statement": "The inert document fragment of a template is exposed through ___.",
+      "answer": "content",
+      "distractors": [
+        "innerText",
+        "value"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What list items exist once the script has run?"
+  },
+  "HTML Page Review and Validation": {
+    "section": "Advanced topics",
+    "icon": "check-circle-outline",
+    "description": "Review a page as both a reader and a keyboard user. Check its structure, names and destinations before publishing.",
+    "syntax": "<a href=\"#main\">Skip to content</a>\n<main id=\"main\">...</main>",
+    "example": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Reading room</title>\n</head>\n<body>\n  <a href=\"#main\">Skip to content</a>\n  <nav><a href=\"books.html\">Books</a></nav>\n  <main id=\"main\">\n    <h1>Reading room</h1>\n    <p>Open daily.</p>\n  </main>\n</body>\n</html>",
+    "output": "Skip to content\nBooks\nReading room\nOpen daily.",
+    "explanation": "Activating the first link takes the reader to main, bypassing navigation. Its fragment matches a unique id. The heading names the content and the tab title identifies the page.",
+    "notes": "Use an HTML validator to catch malformed markup, then use Tab and Enter to check focus order and links. A validator cannot judge whether a label is helpful.",
+    "question": "How does a skip link let keyboard users bypass navigation?",
+    "challenge": "Build a Reading room page with a skip link targeting main content after navigation.",
+    "quiz": {
+      "statement": "Two unrelated elements in one document must have distinct ___ values when that attribute is used.",
+      "answer": "id",
+      "distractors": [
+        "class",
+        "lang"
+      ]
+    },
+    "difficulty": "hard",
+    "prediction": "What order of content and keyboard navigation does the page provide?"
   }
 }

@@ -9,6 +9,8 @@ import {
 import {useRoute, type RouteProp} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import type {RootStackParamList} from '../../App';
+import SqlSetup from './SqlSetup';
+import {activityIds} from './activities';
 import {courses, CourseProps} from './courses';
 import {useLibrary} from './Library';
 import {useStudyNavigation} from '../navigation/useStudyNavigation';
@@ -56,6 +58,7 @@ export default function TopicDetailView({courseId}: CourseProps) {
       </Page>
     );
   }
+  const ids = activityIds(course.lessons.indexOf(lesson));
   const previous = lessons[index - 1];
   const next = lessons[index + 1];
   const saved = bookmarks.includes(lesson.key);
@@ -84,6 +87,7 @@ export default function TopicDetailView({courseId}: CourseProps) {
             </Text>
           )}
         </View>
+        {courseId === 'SQL' && <SqlSetup topic={lesson.title} />}
         {lesson.syntax && <Code label="Syntax" code={lesson.syntax} />}
         {lesson.example && <Code label="Example" code={lesson.example} />}
         {lesson.output && <Code label="Output" code={lesson.output} />}
@@ -108,6 +112,23 @@ export default function TopicDetailView({courseId}: CourseProps) {
             </Text>
           </View>
         )}
+        <View style={ui.section}>
+          <Text style={[ui.title, {color: colors.text}]}>
+            Practice this topic
+          </Text>
+          <Action
+            secondary
+            icon="chat-question-outline"
+            label="Take a quick quiz"
+            onPress={() => nav.problem(courseId, ids.quiz)}
+          />
+          <Action
+            secondary
+            icon="code-tags"
+            label="Try the coding task"
+            onPress={() => nav.problem(courseId, ids.build)}
+          />
+        </View>
         <Action
           label={done ? 'Completed · Undo' : 'Mark as complete'}
           icon={done ? 'check-circle' : 'check-circle-outline'}

@@ -970,7 +970,115 @@
         "category": "Data Structures",
         "solution": "#include <stdio.h>\n\nvoid heapify(int arr[], int n, int i) {\n    int largest = i, l = 2*i+1, r = 2*i+2;\n    if(l < n && arr[l] > arr[largest]) largest = l;\n    if(r < n && arr[r] > arr[largest]) largest = r;\n    if(largest != i) {\n        int temp = arr[i]; arr[i] = arr[largest]; arr[largest] = temp;\n        heapify(arr, n, largest);\n    }\n}\nvoid heapSort(int arr[], int n) {\n    for(int i = n/2 - 1; i >= 0; i--) heapify(arr, n, i);\n    for(int i = n-1; i > 0; i--) {\n        int temp = arr[0]; arr[0] = arr[i]; arr[i] = temp;\n        heapify(arr, i, 0);\n    }\n}\n\nint main(void) {\n    int values[] = {4, 9, 2, 8, 1};\n    int n = sizeof values / sizeof values[0];\n    heapSort(values, n);\n    for (int i = 0; i < n; i++) printf(\"%d \", values[i]);\n    putchar('\\n');\n    return 0;\n}",
         "explanation": "Heap sort builds a max-heap and repeatedly places the root at the end, then re-heapifies."
-      }
-
-  ]
-  
+      },
+    {
+      "id": 109,
+      "title": "Keep the decimal average",
+      "description": "Fix the expression so seven pages over two days displays 3.50.",
+      "difficulty": "easy",
+      "category": "arithmetic",
+      "kind": "Debug",
+      "starter": "int pages = 7, days = 2;\ndouble pace = pages / days;",
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int pages = 7, days = 2;\n    double pace = (double)pages / days;\n    printf(\"%.2f\\n\", pace);\n    return 0;\n}",
+      "explanation": "Casting the numerator to double makes division floating point. Assigning an integer quotient to a double cannot restore the missing fraction."
+    },
+    {
+      "id": 110,
+      "title": "Repair a range check",
+      "description": "Check whether 12 lies strictly between zero and ten. It should be rejected.",
+      "difficulty": "easy",
+      "category": "conditions",
+      "kind": "Debug",
+      "starter": "int x = 12;\nif (0 < x < 10) puts(\"Inside\");",
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int x = 12;\n    if (0 < x && x < 10) puts(\"Inside\");\n    else puts(\"Outside\");\n    return 0;\n}",
+      "explanation": "The first comparison produces an integer 0 or 1. Both are less than ten. Join two comparisons with logical AND instead."
+    },
+    {
+      "id": 111,
+      "title": "Fix a loop that never stops",
+      "description": "Print the numbers 3, 2, 1 once each and stop.",
+      "difficulty": "easy",
+      "category": "loops",
+      "kind": "Debug",
+      "starter": "int left = 3;\nwhile (left > 0) {\n    printf(\"%d\\n\", left);\n}",
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int left = 3;\n    while (left > 0) {\n        printf(\"%d\\n\", left);\n        --left;\n    }\n    return 0;\n}",
+      "explanation": "Each step reduces the count. After printing 1 the counter reaches zero, making the condition false."
+    },
+    {
+      "id": 112,
+      "title": "Reserve space for the terminator",
+      "description": "Store the three letters of cat safely as a null-terminated string, then print it.",
+      "difficulty": "easy",
+      "category": "strings",
+      "kind": "Debug",
+      "starter": "char pet[3] = \"cat\";\nputs(pet);",
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    char pet[] = \"cat\";\n    puts(pet);\n    return 0;\n}",
+      "explanation": "When the size is inferred, the array includes a fourth byte for the null terminator. With only three bytes, puts could read beyond the array."
+    },
+    {
+      "id": 113,
+      "title": "Calculate the real element count",
+      "description": "The loop uses a byte count as an element count. Print all four scores without leaving the array.",
+      "difficulty": "medium",
+      "category": "arrays",
+      "kind": "Debug",
+      "starter": "int a[] = {5, 9, 1, 7};\nfor (size_t i = 0; i < sizeof a; ++i)\n    printf(\"%d \", a[i]);",
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {5, 9, 1, 7};\n    size_t length = sizeof a / sizeof a[0];\n    for (size_t i = 0; i < length; ++i)\n        printf(\"%d \", a[i]);\n    return 0;\n}",
+      "explanation": "Dividing the storage size of this actual array by the size of one element yields its length. Pass the length separately when passing an array to a function."
+    },
+    {
+      "id": 114,
+      "title": "Update the caller’s score",
+      "description": "Fix the function so calling it changes score from 9 to 10.",
+      "difficulty": "medium",
+      "category": "functions",
+      "kind": "Debug",
+      "starter": "void earn(int n) { ++n; }\n// In main\nint score = 9;\nearn(score);",
+      "solution": "#include <stdio.h>\n\nvoid earn(int *n) {\n    ++*n;\n}\n\nint main(void) {\n    int score = 9;\n    earn(&score);\n    printf(\"%d\\n\", score);\n    return 0;\n}",
+      "explanation": "A value parameter holds a copy. Passing the address lets earn dereference the pointer and update the caller’s object."
+    },
+    {
+      "id": 115,
+      "title": "Reject invalid numeric input",
+      "description": "Read a whole number safely within int range. Reject a nonnumeric token before using the variable. Assume numeric input fits in int.",
+      "difficulty": "medium",
+      "category": "input",
+      "kind": "Debug",
+      "starter": "int count;\nscanf(\"%d\", count);\nprintf(\"%d\", count);",
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int count;\n    if (scanf(\"%d\", &count) != 1) {\n        puts(\"Invalid number\");\n        return 1;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}",
+      "explanation": "The conversion needs a pointer. The return value must equal the expected number of successful assignments."
+    },
+    {
+      "id": 116,
+      "title": "Compare two word buffers",
+      "description": "Make two separate arrays containing the word ready compare equal by content.",
+      "difficulty": "medium",
+      "category": "strings",
+      "kind": "Debug",
+      "starter": "char a[] = \"ready\", b[] = \"ready\";\nif (a == b) puts(\"Match\");",
+      "solution": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char a[] = \"ready\", b[] = \"ready\";\n    if (strcmp(a, b) == 0) puts(\"Match\");\n    return 0;\n}",
+      "explanation": "The equality operator on these expressions compares addresses. strcmp checks successive bytes and returns zero for equal strings."
+    },
+    {
+      "id": 117,
+      "title": "Preserve the original allocation",
+      "description": "The program can lose the only pointer to allocated storage. Grow the array from two to four integers, keeping the first element and handling allocation failures.",
+      "difficulty": "hard",
+      "category": "memory",
+      "kind": "Debug",
+      "starter": "int *a = malloc(2 * sizeof *a);\na[0] = 8;\na = realloc(a, 4 * sizeof *a);\nif (!a) return 1;",
+      "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *a = malloc(2 * sizeof *a);\n    if (!a) return 1;\n    a[0] = 8;\n    int *larger = realloc(a, 4 * sizeof *a);\n    if (!larger) {\n        free(a);\n        return 1;\n    }\n    a = larger;\n    printf(\"%d\\n\", a[0]);\n    free(a);\n    return 0;\n}",
+      "explanation": "For this positive size, failure leaves the old allocation intact. A temporary pointer keeps that storage reachable. On success the returned pointer is the one to keep."
+    },
+    {
+      "id": 118,
+      "title": "Stop at the last byte",
+      "description": "Avoid printing an extra character at end of file or confusing a valid byte with EOF. Copy an existing input.txt to standard output.",
+      "difficulty": "hard",
+      "category": "files",
+      "kind": "Debug",
+      "starter": "char c;\nwhile (!feof(in)) {\n    c = fgetc(in);\n    putchar(c);\n}",
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    FILE *in = fopen(\"input.txt\", \"rb\");\n    if (!in) return 1;\n    int c;\n    while ((c = fgetc(in)) != EOF) {\n        if (putchar(c) == EOF) {\n            fclose(in);\n            return 1;\n        }\n    }\n    int failed = ferror(in);\n    if (fclose(in) != 0 || failed) return 1;\n    return 0;\n}",
+      "explanation": "fgetc returns an int. Check that result before printing, then inspect ferror to tell a read failure from an ordinary end of file."
+    }
+]

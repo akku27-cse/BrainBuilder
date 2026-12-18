@@ -79,5 +79,217 @@
     "category": "state history",
     "solution": "import {useState} from 'react';\n\nexport default function Score() {\n  const [history, setHistory] = useState([0]);\n  const [index, setIndex] = useState(0);\n\n  function addPoint() {\n    const past = history.slice(0, index + 1);\n    setHistory([...past, history[index] + 1]);\n    setIndex(index + 1);\n  }\n\n  return (\n    <>\n      <p>Score: {history[index]}</p>\n      <button onClick={addPoint}>Point</button>\n      <button disabled={index === 0}\n        onClick={() => setIndex(index - 1)}>\n        Undo\n      </button>\n      <button disabled={index === history.length - 1}\n        onClick={() => setIndex(index + 1)}>\n        Redo\n      </button>\n    </>\n  );\n}",
     "explanation": "The index selects the visible snapshot. Undo and redo move that index without copying the history. A new point slices away every snapshot after the selection and appends a fresh score."
+  },
+  {
+    "id": 10,
+    "title": "Fix an Eager Click Handler",
+    "description": "The answer appears before any click. Pass a callback so only clicking Reveal shows the answer.",
+    "difficulty": "easy",
+    "category": "events",
+    "solution": "import {useState} from 'react';\n\nexport default function App() {\n  const [open, setOpen] = useState(false);\n  function reveal() { setOpen(true); }\n  return (\n    <div>\n      <button onClick={reveal}>Reveal</button>\n      {open && <p>Mercury</p>}\n    </div>\n  );\n}",
+    "explanation": "Calling reveal while rendering triggers another render immediately. Passing reveal itself schedules the action for a click.",
+    "kind": "Debug",
+    "starter": "import {useState} from 'react';\n\nexport default function App() {\n  const [open, setOpen] = useState(false);\n  function reveal() { setOpen(true); }\n  return (\n    <div>\n      <button onClick={reveal()}>Reveal</button>\n      {open && <p>Mercury</p>}\n    </div>\n  );\n}"
+  },
+  {
+    "id": 11,
+    "title": "Remove a Stray Zero",
+    "description": "An empty inbox renders a stray zero. Show a badge only when there are unread messages.",
+    "difficulty": "easy",
+    "category": "conditional rendering",
+    "solution": "export default function App() {\n  const unread = 0;\n  return (\n    <h2>\n      Inbox {unread > 0 && <span>({unread})</span>}\n    </h2>\n  );\n}",
+    "explanation": "A numeric zero is a valid React child. Comparing the count to zero gives a boolean that React can hide.",
+    "kind": "Debug",
+    "starter": "export default function App() {\n  const unread = 0;\n  return (\n    <h2>\n      Inbox {unread && <span>({unread})</span>}\n    </h2>\n  );\n}"
+  },
+  {
+    "id": 12,
+    "title": "Make a Checkbox Editable",
+    "description": "Repair a read-only newsletter checkbox so the label reflects the user’s current choice.",
+    "difficulty": "easy",
+    "category": "forms",
+    "solution": "import {useState} from 'react';\n\nexport default function App() {\n  const [subscribed, setSubscribed] = useState(false);\n  return (\n    <label>\n      <input type=\"checkbox\" checked={subscribed}\n        onChange={e => setSubscribed(e.target.checked)} />\n      {subscribed ? 'Subscribed' : 'Subscribe'}\n    </label>\n  );\n}",
+    "explanation": "The checked prop makes this a controlled checkbox. Its change handler must store the boolean checked property.",
+    "kind": "Debug",
+    "starter": "import {useState} from 'react';\n\nexport default function App() {\n  const [subscribed, setSubscribed] = useState(false);\n  return (\n    <label>\n      <input type=\"checkbox\" checked={subscribed}\n         />\n      {subscribed ? 'Subscribed' : 'Subscribe'}\n    </label>\n  );\n}"
+  },
+  {
+    "id": 13,
+    "title": "Temperature Converter",
+    "description": "Convert a typed Celsius value to Fahrenheit. Leave the output empty until there is a number.",
+    "difficulty": "easy",
+    "category": "forms",
+    "solution": "import {useState} from 'react';\n\nexport default function App() {\n  const [c, setC] = useState('');\n  const f = c === '' ? '' : (Number(c) * 1.8 + 32).toFixed(1);\n  return (\n    <label>\n      Celsius <input type=\"number\" step=\"any\" value={c}\n        onChange={e => setC(e.target.value)} />\n      <output>{f && f + ' °F'}</output>\n    </label>\n  );\n}",
+    "explanation": "The input stays a string while editing. Converting only a nonempty value avoids treating a cleared field as zero."
+  },
+  {
+    "id": 14,
+    "title": "Reusable Card Footer",
+    "description": "Create a card that receives a heading, paragraph content and a separate footer link.",
+    "difficulty": "easy",
+    "category": "composition",
+    "solution": "function Card({title, children, footer}) {\n  return (\n    <article>\n      <h2>{title}</h2>\n      {children}\n      <footer>{footer}</footer>\n    </article>\n  );\n}\n\nexport default function App() {\n  return (\n    <Card title=\"Grid\" footer={<small>2 minutes</small>}>\n      <p>Learn tracks and gaps.</p>\n    </Card>\n  );\n}",
+    "explanation": "A named footer prop and the children prop fill different regions of the same layout."
+  },
+  {
+    "id": 15,
+    "title": "Progress Meter",
+    "description": "Count completed tasks and render a labeled native progress bar with a numeric summary.",
+    "difficulty": "easy",
+    "category": "accessibility",
+    "solution": "export default function App() {\n  const tasks = [true, false, true, true];\n  const done = tasks.filter(Boolean).length;\n  return (\n    <label>\n      Tasks {done} of {tasks.length}\n      <progress value={done} max={tasks.length} />\n    </label>\n  );\n}",
+    "explanation": "filter retains the true entries. The same total drives the browser’s progress indicator and its visible label."
+  },
+  {
+    "id": 16,
+    "title": "Choose a Delivery Method",
+    "description": "Offer Pickup and Courier through one radio group. Show the selected fee below it.",
+    "difficulty": "easy",
+    "category": "forms",
+    "solution": "import {useState} from 'react';\n\nexport default function App() {\n  const fees = {Pickup: 0, Courier: 5};\n  const [method, setMethod] = useState('Pickup');\n  return (\n    <fieldset>\n      <legend>Delivery</legend>\n      {Object.keys(fees).map(name => (\n        <label key={name}>\n          <input type=\"radio\" name=\"method\"\n            checked={method === name} onChange={() => setMethod(name)} />\n          {name}\n        </label>\n      ))}\n      <p>Fee: ${fees[method]}</p>\n    </fieldset>\n  );\n}",
+    "explanation": "The selected method is the only state. Reading its fee from a lookup table keeps the amount synchronized."
+  },
+  {
+    "id": 17,
+    "title": "Circular Gallery",
+    "description": "Cycle through three landscape names and wrap to the first after the last.",
+    "difficulty": "easy",
+    "category": "state",
+    "solution": "import {useState} from 'react';\n\nexport default function App() {\n  const views = ['Lake', 'Forest', 'Hill'];\n  const [index, setIndex] = useState(0);\n  return (\n    <>\n      <h2>{views[index]}</h2>\n      <button onClick={() => setIndex(i => (i + 1) % views.length)}>\n        Next view\n      </button>\n    </>\n  );\n}",
+    "explanation": "The remainder after division by three turns the next index after two into zero."
+  },
+  {
+    "id": 18,
+    "title": "Keep Notes with Their Names",
+    "description": "Type a note beside Aya and reverse the list. Fix the identity bug so the note follows Aya.",
+    "difficulty": "medium",
+    "category": "list keys",
+    "solution": "import {useState} from 'react';\n\nexport default function App() {\n  const [names, setNames] = useState(['Aya', 'Jo']);\n  return (\n    <>\n      <button onClick={() => setNames(a => [...a].reverse())}>Reverse</button>\n      {names.map((name, i) => (\n        <label key={name}>\n          {i + 1}. {name} <input />\n        </label>\n      ))}\n    </>\n  );\n}",
+    "explanation": "An uncontrolled field keeps its DOM value. A stable key based on these unique names moves the correct field when rows change position.",
+    "kind": "Debug",
+    "starter": "import {useState} from 'react';\n\nexport default function App() {\n  const [names, setNames] = useState(['Aya', 'Jo']);\n  return (\n    <>\n      <button onClick={() => setNames(a => [...a].reverse())}>Reverse</button>\n      {names.map((name, i) => (\n        <label key={i}>\n          {i + 1}. {name} <input />\n        </label>\n      ))}\n    </>\n  );\n}"
+  },
+  {
+    "id": 19,
+    "title": "Refresh a Stale Estimate",
+    "description": "A cost calculator keeps displaying its first estimate. Make its cache update whenever the quantity changes.",
+    "difficulty": "medium",
+    "category": "memoization",
+    "solution": "import {useMemo, useState} from 'react';\n\nexport default function App() {\n  const [qty, setQty] = useState(1);\n  const cost = useMemo(() => qty * 12, [qty]);\n  return (\n    <button onClick={() => setQty(n => n + 1)}>\n      {qty} units cost {cost}\n    </button>\n  );\n}",
+    "explanation": "The dependency list must include qty. For such a small calculation, computing qty * 12 during each render is also appropriate.",
+    "kind": "Debug",
+    "starter": "import {useMemo, useState} from 'react';\n\nexport default function App() {\n  const [qty, setQty] = useState(1);\n  const cost = useMemo(() => qty * 12, []);\n  return (\n    <button onClick={() => setQty(n => n + 1)}>\n      {qty} units cost {cost}\n    </button>\n  );\n}"
+  },
+  {
+    "id": 20,
+    "title": "Repair a Reversed List",
+    "description": "The reverse control mutates the source list and may leave the screen unchanged. Return a new list for each reversal.",
+    "difficulty": "medium",
+    "category": "immutability",
+    "solution": "import {useState} from 'react';\n\nexport default function App() {\n  const [cities, setCities] = useState(['Pune', 'Delhi', 'Surat']);\n  return (\n    <button onClick={() => setCities(old => [...old].reverse())}>\n      {cities.join(' → ')}\n    </button>\n  );\n}",
+    "explanation": "reverse mutates its receiver. Copying first protects the previous state and gives React a new reference.",
+    "kind": "Debug",
+    "starter": "import {useState} from 'react';\n\nexport default function App() {\n  const [cities, setCities] = useState(['Pune', 'Delhi', 'Surat']);\n  return (\n    <button onClick={() => setCities(old => old.reverse())}>\n      {cities.join(' → ')}\n    </button>\n  );\n}"
+  },
+  {
+    "id": 21,
+    "title": "Seat Reservation",
+    "description": "Toggle four seat choices but prevent a third reservation until an existing selection is released.",
+    "difficulty": "medium",
+    "category": "state",
+    "solution": "import {useState} from 'react';\n\nexport default function App() {\n  const [chosen, setChosen] = useState([]);\n  function toggle(id) {\n    setChosen(old => old.includes(id)\n      ? old.filter(x => x !== id)\n      : old.length < 2 ? [...old, id] : old);\n  }\n  return ['A', 'B', 'C', 'D'].map(id => (\n    <button key={id} aria-pressed={chosen.includes(id)}\n      disabled={chosen.length === 2 && !chosen.includes(id)}\n      onClick={() => toggle(id)}>\n      {id} {chosen.includes(id) ? 'reserved' : 'free'}\n    </button>\n  ));\n}",
+    "explanation": "The state transition checks capacity and always permits deselection. Only unchosen controls become disabled at the limit."
+  },
+  {
+    "id": 22,
+    "title": "Reusable Disclosure IDs",
+    "description": "Build two independent disclosure controls, each identifying its own hidden region to assistive technology.",
+    "difficulty": "medium",
+    "category": "accessibility",
+    "solution": "import {useId, useState} from 'react';\n\nfunction Details({title, children}) {\n  const [open, setOpen] = useState(false);\n  const id = useId();\n  return (\n    <section>\n      <button aria-controls={id} aria-expanded={open}\n        onClick={() => setOpen(v => !v)}>{title}</button>\n      <p id={id} hidden={!open}>{children}</p>\n    </section>\n  );\n}\n\nexport default function App() {\n  return (\n    <>\n      <Details title=\"Room\">Library</Details>\n      <Details title=\"Time\">After lunch</Details>\n    </>\n  );\n}",
+    "explanation": "Each child receives a unique ID and isolated state. aria-controls connects the button to a matching region."
+  },
+  {
+    "id": 23,
+    "title": "Clipboard with Failure Feedback",
+    "description": "Copy an invitation code from a button on a secure web page and tell the user whether the copy succeeded.",
+    "difficulty": "medium",
+    "category": "browser APIs",
+    "solution": "import {useState} from 'react';\n\nexport default function App() {\n  const code = 'ROOM-42';\n  const [status, setStatus] = useState('');\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(code);\n      setStatus('Copied');\n    } catch {\n      setStatus('Select the code and copy it manually');\n    }\n  }\n  return (\n    <>\n      <code>{code}</code>\n      <button onClick={copy}>Copy</button>\n      <p role=\"status\">{status}</p>\n    </>\n  );\n}",
+    "explanation": "The handler awaits the browser permission-sensitive operation. The visible code remains available when automatic copying fails."
+  },
+  {
+    "id": 24,
+    "title": "Currency Context",
+    "description": "Display 24 with either USD or INR formatting according to a preference from context. Keep the number fixed.",
+    "difficulty": "medium",
+    "category": "context",
+    "solution": "import {createContext, useContext, useState} from 'react';\n\nconst Unit = createContext('USD');\nfunction Price({amount}) {\n  const currency = useContext(Unit);\n  const format = new Intl.NumberFormat('en', {style: 'currency', currency});\n  return <p>{format.format(amount)}</p>;\n}\n\nexport default function App() {\n  const [unit, setUnit] = useState('USD');\n  return (\n    <Unit.Provider value={unit}>\n      <button onClick={() => setUnit(u => u === 'USD' ? 'INR' : 'USD')}>\n        Switch unit\n      </button>\n      <Price amount={24} />\n    </Unit.Provider>\n  );\n}",
+    "explanation": "The child takes the amount as a prop and the currency from context. NumberFormat changes presentation without performing an exchange conversion."
+  },
+  {
+    "id": 25,
+    "title": "Paginate Names",
+    "description": "Show five names in groups of two with disabled Previous and Next actions at the ends.",
+    "difficulty": "medium",
+    "category": "lists",
+    "solution": "import {useState} from 'react';\n\nexport default function App() {\n  const data = ['Jia', 'Kai', 'Ana', 'Jo', 'Rae'];\n  const [page, setPage] = useState(0);\n  const start = page * 2;\n  return (\n    <>\n      <p>{data.slice(start, start + 2).join(', ')}</p>\n      <button disabled={page === 0}\n        onClick={() => setPage(n => n - 1)}>Previous</button>\n      <button disabled={start + 2 >= data.length}\n        onClick={() => setPage(n => n + 1)}>Next</button>\n    </>\n  );\n}",
+    "explanation": "The page index determines the slice and both bounds. The last page contains one name and cannot advance."
+  },
+  {
+    "id": 26,
+    "title": "Prevent Outdated Search Results",
+    "description": "Searching for a single letter is deliberately slow. Repair the effect so an earlier request cannot overwrite a later search result.",
+    "difficulty": "hard",
+    "category": "effects",
+    "solution": "import {useEffect, useState} from 'react';\n\nfunction lookup(query) {\n  return new Promise(resolve => {\n    setTimeout(() => resolve(query.toUpperCase()), query.length === 1 ? 900 : 90);\n  });\n}\n\nexport default function App() {\n  const [term, setTerm] = useState('');\n  const [result, setResult] = useState('');\n  useEffect(() => {\n    let current = true;\n    lookup(term).then(text => {\n      if (current) setResult(text);\n    });\n    return () => { current = false; };\n  }, [term]);\n  return (\n    <>\n      <input aria-label=\"Query\" value={term}\n        onChange={e => setTerm(e.target.value)} />\n      <p>{result}</p>\n    </>\n  );\n}",
+    "explanation": "Each effect owns a flag. Cleanup marks superseded effects inactive before a slower promise can publish its response.",
+    "kind": "Debug",
+    "starter": "import {useEffect, useState} from 'react';\n\nfunction lookup(query) {\n  return new Promise(resolve => {\n    setTimeout(() => resolve(query.toUpperCase()), query.length === 1 ? 900 : 90);\n  });\n}\n\nexport default function App() {\n  const [term, setTerm] = useState('');\n  const [result, setResult] = useState('');\n  useEffect(() => {\n    let current = true;\n    lookup(term).then(text => {\n      setResult(text);\n    });\n    return () => { current = false; };\n  }, [term]);\n  return (\n    <>\n      <input aria-label=\"Query\" value={term}\n        onChange={e => setTerm(e.target.value)} />\n      <p>{result}</p>\n    </>\n  );\n}"
+  },
+  {
+    "id": 27,
+    "title": "Debounce a Tag Filter",
+    "description": "Delay a tag search until typing pauses for 300 milliseconds and show a pending hint in the meantime.",
+    "difficulty": "hard",
+    "category": "custom hooks",
+    "solution": "import {useState, useEffect} from 'react';\n\nfunction useDelayed(value, wait) {\n  const [settled, setSettled] = useState(value);\n  useEffect(() => {\n    const id = setTimeout(() => setSettled(value), wait);\n    return () => clearTimeout(id);\n  }, [value, wait]);\n  return settled;\n}\n\nexport default function App() {\n  const [draft, setDraft] = useState('');\n  const query = useDelayed(draft, 300);\n  const hits = ['html', 'http', 'sql'].filter(t => t.includes(query));\n  return (\n    <>\n      <input aria-label=\"Tag\" value={draft}\n        onChange={e => setDraft(e.target.value)} />\n      <p>{draft !== query ? 'Waiting' : hits.join(', ') || 'No matches'}</p>\n    </>\n  );\n}",
+    "explanation": "Each new value cancels the previous timeout. The controlled input uses the immediate value and only the filtered data uses the delayed result."
+  },
+  {
+    "id": 28,
+    "title": "Subscribe to Browser History",
+    "description": "Track the location hash, including changes from browser navigation, while releasing the listener when the view disappears.",
+    "difficulty": "hard",
+    "category": "external stores",
+    "solution": "import {useSyncExternalStore} from 'react';\n\nfunction read() {\n  return window.location.hash;\n}\n\nfunction subscribe(notify) {\n  window.addEventListener('hashchange', notify);\n  return () => window.removeEventListener('hashchange', notify);\n}\n\nexport default function App() {\n  const hash = useSyncExternalStore(subscribe, read);\n  return (\n    <>\n      <a href=\"#plan\">Plan</a>{' '}\n      <a href=\"#notes\">Notes</a>\n      <p>{hash === '#notes' ? 'Your notes' : 'Your plan'}</p>\n    </>\n  );\n}",
+    "explanation": "A browser hash change notifies the subscription. React reads the string snapshot and updates only when it changes. Run this in the browser."
+  },
+  {
+    "id": 29,
+    "title": "Native Dialog Bridge",
+    "description": "Drive a native browser dialog from React state. Support opening, closing by button and dismissal with Escape.",
+    "difficulty": "hard",
+    "category": "refs and effects",
+    "solution": "import {useEffect, useRef, useState} from 'react';\n\nexport default function App() {\n  const ref = useRef(null);\n  const [open, setOpen] = useState(false);\n  useEffect(() => {\n    const dialog = ref.current;\n    if (open && !dialog.open) dialog.showModal();\n    else if (!open && dialog.open) dialog.close();\n  }, [open]);\n  return (\n    <>\n      <button onClick={() => setOpen(true)}>Rules</button>\n      <dialog ref={ref} aria-label=\"Rules\" onClose={() => setOpen(false)}>\n        <p>Take one turn each.</p>\n        <button onClick={() => setOpen(false)}>Done</button>\n      </dialog>\n    </>\n  );\n}",
+    "explanation": "The effect synchronizes an imperative browser API with state. The native close event also handles dismissal outside the React button handler."
+  },
+  {
+    "id": 30,
+    "title": "Quiz Submission Reducer",
+    "description": "Build a one-question quiz with selectable answers, a locked submitted state and a complete retry action.",
+    "difficulty": "hard",
+    "category": "reducers",
+    "solution": "import {useReducer} from 'react';\n\nconst initial = {pick: null, sent: false};\nfunction reducer(state, action) {\n  if (action.type === 'reset') return initial;\n  if (state.sent) return state;\n  if (action.type === 'choose') return {...state, pick: action.n};\n  if (action.type === 'send' && state.pick !== null) return {...state, sent: true};\n  return state;\n}\n\nexport default function App() {\n  const [state, dispatch] = useReducer(reducer, initial);\n  return (\n    <section>\n      <p>What is 7 × 6?</p>\n      {[36, 42, 48].map(n => (\n        <button key={n} disabled={state.sent} aria-pressed={state.pick === n}\n          onClick={() => dispatch({type: 'choose', n})}>\n          {state.pick === n ? '✓ ' : ''}{n}\n        </button>\n      ))}\n      {state.sent && <p>{state.pick === 42 ? 'Correct' : 'Try again'}</p>}\n      <button disabled={state.pick === null}\n        onClick={() => dispatch({type: state.sent ? 'reset' : 'send'})}>\n        {state.sent ? 'Retry' : 'Submit'}\n      </button>\n    </section>\n  );\n}",
+    "explanation": "The reducer rejects edits after submission, and reset restores both the chosen value and the submission flag."
+  },
+  {
+    "id": 31,
+    "title": "Restore an Offline Draft",
+    "description": "Restore a draft from localStorage on first render, persist edits and keep the editor usable if storage is blocked.",
+    "difficulty": "hard",
+    "category": "storage",
+    "solution": "import {useState} from 'react';\n\nexport default function App() {\n  const [draft, setDraft] = useState(() => {\n    try { return localStorage.getItem('essay') ?? ''; }\n    catch { return ''; }\n  });\n  const [status, setStatus] = useState('');\n  function edit(event) {\n    const next = event.target.value;\n    setDraft(next);\n    try {\n      localStorage.setItem('essay', next);\n      setStatus('Saved');\n    } catch {\n      setStatus('Only stored in this tab for now');\n    }\n  }\n  return (\n    <>\n      <textarea aria-label=\"Essay\" value={draft} onChange={edit} />\n      <p role=\"status\">{status}</p>\n    </>\n  );\n}",
+    "explanation": "A lazy initializer reads only at mount. Writing from the change handler preserves the exact edit and avoids replacing an unreadable existing draft on startup. This example is client-rendered."
   }
 ]
